@@ -9,6 +9,10 @@
 //! A pack arrives as an array of `[name, Uint8Array]` pairs with names relative to the module's own
 //! directory, which is the volume a handset gives the app. Saves stay in memory for now: a page
 //! that wants them to survive a reload exports them from the front end.
+//!
+//! The embedded regional fonts are compiled in with `include_bytes!`. Their `.bbf` files are
+//! binary assets and must stay marked `binary` in `.gitattributes`: Git's text/EOL normalisation
+//! would drop CR bytes from the bitmap and `Bbf::parse` would reject the face with `BadBitmap`.
 
 #![cfg(target_arch = "wasm32")]
 
