@@ -1,0 +1,13 @@
+# Source is stored with LF, even on a Windows checkout whose core.autocrlf is true.
+* text eol=lf
+
+# Raster/binary assets: no conversion, or the loader sees a shorter PE resource.
+*.png binary
+*.ico binary
+
+# Fonts are binary containers: Git's text/EOL normalisation would drop CR bytes from
+# bitmap data (a 0D 0A pair in a BBF becomes 0A), truncating embedded faces and making
+# Bbf::parse fail with BadBitmap.
+*.bbf binary
+*.ttf binary
+*.otf binary

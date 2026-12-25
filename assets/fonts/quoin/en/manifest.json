@@ -1,0 +1,41 @@
+{
+  "family": "Quoin EN",
+  "source": {
+    "family": "IBM Plex Sans",
+    "sha256": "975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5",
+    "url": null,
+    "commit": null
+  },
+  "license": "OFL-1.1",
+  "keySpace": "Unicode code points after BREW device encoding conversion",
+  "ranges": [
+    "0x20-0x024f"
+  ],
+  "format": "BBF v2",
+  "files": [
+    {
+      "file": "quoin-en-12.bbf",
+      "size": 12,
+      "bytes": 9284,
+      "sha256": "ab1dc347c98214905d443166ae80f0ef753e733714270c571de13b0d6367e2bf"
+    },
+    {
+      "file": "quoin-en-16.bbf",
+      "size": 16,
+      "bytes": 16452,
+      "sha256": "4c7b1b696c851b14dc9738580f15ab5d43dfc621a644615f268ed821fea78589"
+    },
+    {
+      "file": "quoin-en-24.bbf",
+      "size": 24,
+      "bytes": 36932,
+      "sha256": "543cf49142d6c7d40f02962bd3cba0e336118b34d81cab984e03eb8614c6ebab"
+    },
+    {
+      "file": "quoin-en-32.bbf",
+      "size": 32,
+      "bytes": 65604,
+      "sha256": "0f4180ad0b496c37c4dcc1f488f8fbbff5c82612578caa635e13e6dae65fc18f"
+    }
+  ]
+}

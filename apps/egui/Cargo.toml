@@ -1,0 +1,36 @@
+[package]
+name = "quoin-egui"
+version.workspace = true
+edition = "2021"
+description = "Quoin — the window a run is watched in, drawn with egui"
+license.workspace = true
+
+[lib]
+name = "quoin_egui"
+path = "src/lib.rs"
+
+[features]
+default = []
+script = ["quoin/script"]
+jit = ["quoin/jit"]
+vgmstream = ["quoin/vgmstream"]
+
+[dependencies]
+quoin-ui-fonts = { path = "../../crates/fonts" }
+# Defaults off: this crate forwards exactly what its caller asked for, so a `--no-default-features`
+# build of the command line does not quietly regain the sound card by linking the window.
+quoin = { path = "../../../QuoinHLE", default-features = false }
+quoin-host-audio = { path = "../../crates/audio" }
+# `default-features = false` is not tidiness — the defaults pull in the accessibility stack and the
+# wgpu path, which together are 404 packages against these 277, and `glow` (OpenGL) is the one that
+# still works on a machine with weak or virtualised drivers.
+eframe = { version = "0.31", default-features = false, features = [
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+
+[build-dependencies]
+# The icon is committed as SVG; each crate generates the raster it needs from it.
+image = { version = "0.25", default-features = false, features = ["png"] }

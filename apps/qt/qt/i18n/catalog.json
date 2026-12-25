@@ -1,0 +1,2680 @@
+{
+  "Main": {
+    "Library": {
+      "zh_CN": "游戏库",
+      "zh_TW": "遊戲庫",
+      "ko": "라이브러리",
+      "ja": "ライブラリ"
+    },
+    "Key mapping": {
+      "zh_CN": "按键映射",
+      "zh_TW": "按鍵對應",
+      "ko": "키 매핑",
+      "ja": "キーマッピング"
+    },
+    "Graphics": {
+      "zh_CN": "图形设置",
+      "zh_TW": "圖形設定",
+      "ko": "그래픽 설정",
+      "ja": "グラフィック設定"
+    },
+    "Log": {
+      "zh_CN": "运行日志",
+      "zh_TW": "執行日誌",
+      "ko": "실행 로그",
+      "ja": "実行ログ"
+    },
+    "About": {
+      "zh_CN": "关于",
+      "zh_TW": "關於",
+      "ko": "정보",
+      "ja": "情報"
+    },
+    "%1 games": {
+      "zh_CN": "%1 个游戏",
+      "zh_TW": "%1 個遊戲",
+      "ko": "게임 %1개",
+      "ja": "ゲーム %1 本"
+    },
+    "Loading the module…": {
+      "zh_CN": "正在装载模块…",
+      "zh_TW": "正在載入模組…",
+      "ko": "모듈을 불러오는 중…",
+      "ja": "モジュールを読み込み中…"
+    },
+    "Starting the HLE core…": {
+      "zh_CN": "正在初始化 HLE 核心…",
+      "zh_TW": "正在初始化 HLE 核心…",
+      "ko": "HLE 코어를 초기화하는 중…",
+      "ja": "HLE コアを初期化中…"
+    },
+    "Mounting the ROM image…": {
+      "zh_CN": "挂载 ROM 镜像…",
+      "zh_TW": "掛載 ROM 映像…",
+      "ko": "ROM 이미지를 마운트하는 중…",
+      "ja": "ROM イメージをマウント中…"
+    },
+    "Resolving symbols and native jumps…": {
+      "zh_CN": "解析符号表与原生跳转…",
+      "zh_TW": "解析符號表與原生跳轉…",
+      "ko": "심볼과 네이티브 점프를 해석하는 중…",
+      "ja": "シンボルとネイティブジャンプを解析中…"
+    },
+    "Warming up the graphics pipeline…": {
+      "zh_CN": "预热图形管线…",
+      "zh_TW": "預熱圖形管線…",
+      "ko": "그래픽 파이프라인을 준비하는 중…",
+      "ja": "グラフィックスパイプラインを準備中…"
+    },
+    "Entering the event loop…": {
+      "zh_CN": "进入事件循环…",
+      "zh_TW": "進入事件迴圈…",
+      "ko": "이벤트 루프에 진입하는 중…",
+      "ja": "イベントループに入ります…"
+    },
+    "Choose a library folder": {
+      "zh_CN": "选择库目录",
+      "zh_TW": "選擇媒體庫資料夾",
+      "ko": "라이브러리 폴더 선택",
+      "ja": "ライブラリフォルダーを選択"
+    },
+    "The library folder could not be read: %1": {
+      "zh_CN": "无法读取游戏库目录：%1",
+      "zh_TW": "無法讀取遊戲庫目錄：%1",
+      "ko": "라이브러리 폴더를 읽을 수 없습니다: %1",
+      "ja": "ライブラリフォルダーを読み込めません: %1"
+    },
+    "Search games…": {
+      "zh_CN": "搜索游戏名称…",
+      "zh_TW": "搜尋遊戲名稱…",
+      "ko": "게임 검색…",
+      "ja": "ゲームを検索…"
+    },
+    "Settings": {
+      "zh_CN": "基本设置",
+      "zh_TW": "基本設定",
+      "ko": "기본 설정",
+      "ja": "基本設定"
+    },
+    "Device profile": {
+      "zh_CN": "设备档案",
+      "zh_TW": "裝置檔案",
+      "ko": "기기 프로필",
+      "ja": "デバイスプロファイル"
+    },
+    "Restart": {
+      "zh_CN": "重启",
+      "zh_TW": "重新啟動",
+      "ko": "다시 시작",
+      "ja": "再起動"
+    },
+    "Exit": {
+      "zh_CN": "退出",
+      "zh_TW": "結束",
+      "ko": "종료",
+      "ja": "終了"
+    },
+    "Sort by name": {
+      "zh_CN": "按名称排序",
+      "zh_TW": "依名稱排序",
+      "ko": "이름순 정렬",
+      "ja": "名前順に並べ替え"
+    },
+    "Sort by recency": {
+      "zh_CN": "按最近排序",
+      "zh_TW": "依最近排序",
+      "ko": "최근순 정렬",
+      "ja": "最近順に並べ替え"
+    },
+    "Built-in handset": {
+      "zh_CN": "内置机型",
+      "zh_TW": "內建機型",
+      "ko": "내장 기기",
+      "ja": "内蔵端末"
+    },
+    "Handset": {
+      "zh_CN": "掌机",
+      "zh_TW": "掌機",
+      "ko": "휴대기기",
+      "ja": "端末"
+    }
+  },
+  "LibraryView": {
+    "Default resolution": {
+      "zh_CN": "默认分辨率",
+      "zh_TW": "預設解析度",
+      "ko": "기본 해상도",
+      "ja": "既定の解像度"
+    },
+    "Continue playing": {
+      "zh_CN": "继续游玩",
+      "zh_TW": "繼續遊玩",
+      "ko": "이어서 플레이",
+      "ja": "プレイを続ける"
+    },
+    "All games": {
+      "zh_CN": "全部游戏",
+      "zh_TW": "全部遊戲",
+      "ko": "모든 게임",
+      "ja": "すべてのゲーム"
+    },
+    "Refresh library": {
+      "zh_CN": "刷新库",
+      "zh_TW": "重新整理媒體庫",
+      "ko": "라이브러리 새로 고침",
+      "ja": "ライブラリを更新"
+    },
+    "Folder": {
+      "zh_CN": "目录",
+      "zh_TW": "資料夾",
+      "ko": "폴더",
+      "ja": "フォルダー"
+    },
+    "Reading %1 of %2": {
+      "zh_CN": "正在读取 %1 / %2",
+      "zh_TW": "正在讀取 %1 / %2",
+      "ko": "%1 / %2 읽는 중",
+      "ja": "%1 / %2 を読み込み中"
+    },
+    "No game matches": {
+      "zh_CN": "没有匹配的游戏",
+      "zh_TW": "沒有符合的遊戲",
+      "ko": "일치하는 게임이 없습니다",
+      "ja": "一致するゲームがありません"
+    },
+    "New window": {
+      "zh_CN": "新窗口",
+      "zh_TW": "新視窗",
+      "ko": "새 창",
+      "ja": "新しいウィンドウ"
+    },
+    "No games found": {
+      "zh_CN": "未找到游戏",
+      "zh_TW": "找不到遊戲",
+      "ko": "게임을 찾지 못했습니다",
+      "ja": "ゲームが見つかりません"
+    },
+    "The library reads the folder below. Put packs there, or choose another folder.": {
+      "zh_CN": "游戏库读取下面这个文件夹。把包放进去，或者换一个文件夹。",
+      "zh_TW": "遊戲庫讀取下面這個資料夾。把包放進去，或換一個資料夾。",
+      "ko": "라이브러리가 아래 폴더를 읽습니다. 팩을 넣거나 다른 폴더를 고르세요.",
+      "ja": "ライブラリは下のフォルダーを読みます。パッケージを置くか、別のフォルダーを選んでください。"
+    },
+    "Choose folder…": {
+      "zh_CN": "选择文件夹…",
+      "zh_TW": "選擇資料夾…",
+      "ko": "폴더 선택…",
+      "ja": "フォルダーを選ぶ…"
+    }
+  },
+  "LogView": {
+    "All": {
+      "zh_CN": "全部",
+      "zh_TW": "全部",
+      "ko": "전체",
+      "ja": "すべて"
+    },
+    "Info": {
+      "zh_CN": "信息",
+      "zh_TW": "資訊",
+      "ko": "정보",
+      "ja": "情報"
+    },
+    "Warning": {
+      "zh_CN": "警告",
+      "zh_TW": "警告",
+      "ko": "경고",
+      "ja": "警告"
+    },
+    "Error": {
+      "zh_CN": "错误",
+      "zh_TW": "錯誤",
+      "ko": "오류",
+      "ja": "エラー"
+    },
+    "No log entries yet": {
+      "zh_CN": "暂无日志",
+      "zh_TW": "尚無日誌",
+      "ko": "아직 로그가 없습니다",
+      "ja": "ログはまだありません"
+    },
+    "Copy": {
+      "zh_CN": "复制",
+      "zh_TW": "複製",
+      "ko": "복사",
+      "ja": "コピー"
+    },
+    "Export log": {
+      "zh_CN": "导出日志",
+      "zh_TW": "匯出日誌",
+      "ko": "로그 내보내기",
+      "ja": "ログを書き出す"
+    },
+    "Clear log": {
+      "zh_CN": "清空日志",
+      "zh_TW": "清空日誌",
+      "ko": "로그 지우기",
+      "ja": "ログを消去"
+    },
+    "Clear log?": {
+      "zh_CN": "确认清空？",
+      "zh_TW": "確認清空？",
+      "ko": "로그를 지울까요?",
+      "ja": "ログを消去しますか?"
+    },
+    "Showing %1 of %2 entries": {
+      "zh_CN": "显示 %1 条 / 共 %2 条",
+      "zh_TW": "顯示 %1 條 / 共 %2 條",
+      "ko": "%1 / %2개 표시",
+      "ja": "%1 / %2 件を表示中"
+    },
+    "Wrap lines": {
+      "zh_CN": "自动换行",
+      "zh_TW": "自動換行",
+      "ko": "줄 바꿈",
+      "ja": "折り返し"
+    },
+    "Following": {
+      "zh_CN": "跟随最新",
+      "zh_TW": "跟隨最新",
+      "ko": "최신 따라가기",
+      "ja": "最新に追従中"
+    },
+    "Follow": {
+      "zh_CN": "跟随",
+      "zh_TW": "跟隨",
+      "ko": "따라가기",
+      "ja": "追従"
+    },
+    "%1 new entries": {
+      "zh_CN": "%1 条新日志",
+      "zh_TW": "%1 條新日誌",
+      "ko": "새 로그 %1개",
+      "ja": "新しいログ %1 件"
+    },
+    "Search log…": {
+      "zh_CN": "搜索日志…",
+      "zh_TW": "搜尋日誌…",
+      "ko": "로그 검색…",
+      "ja": "ログを検索…"
+    },
+    "No entry matches the filter": {
+      "zh_CN": "没有匹配的日志",
+      "zh_TW": "沒有符合的日誌",
+      "ko": "조건에 맞는 로그가 없습니다",
+      "ja": "条件に合うログがありません"
+    },
+    "Copied %1 line(s)": {
+      "zh_CN": "已复制 %1 行",
+      "zh_TW": "已複製 %1 行",
+      "ko": "%1줄 복사했습니다",
+      "ja": "%1 行をコピーしました"
+    },
+    "Nothing to copy": {
+      "zh_CN": "没有可复制的内容",
+      "zh_TW": "沒有可複製的內容",
+      "ko": "복사할 내용이 없습니다",
+      "ja": "コピーする内容がありません"
+    },
+    "Exported to %1": {
+      "zh_CN": "已导出到 %1",
+      "zh_TW": "已匯出到 %1",
+      "ko": "%1(으)로 내보냈습니다",
+      "ja": "%1 に書き出しました"
+    },
+    "Export failed: %1": {
+      "zh_CN": "导出失败：%1",
+      "zh_TW": "匯出失敗：%1",
+      "ko": "내보내기 실패: %1",
+      "ja": "書き出しに失敗: %1"
+    },
+    "Log files (*.log)": {
+      "zh_CN": "日志文件 (*.log)",
+      "zh_TW": "日誌檔案 (*.log)",
+      "ko": "로그 파일 (*.log)",
+      "ja": "ログファイル (*.log)"
+    },
+    "Text files (*.txt)": {
+      "zh_CN": "文本文件 (*.txt)",
+      "zh_TW": "文字檔案 (*.txt)",
+      "ko": "텍스트 파일 (*.txt)",
+      "ja": "テキストファイル (*.txt)"
+    },
+    "%1 line(s) selected": {
+      "zh_CN": "%1 行已选中",
+      "zh_TW": "%1 行已選取",
+      "ko": "%1줄 선택됨",
+      "ja": "%1 行を選択中"
+    },
+    "Select all": {
+      "zh_CN": "全选",
+      "zh_TW": "全選",
+      "ko": "모두 선택",
+      "ja": "すべて選択"
+    },
+    "Clear selection": {
+      "zh_CN": "取消选择",
+      "zh_TW": "取消選取",
+      "ko": "선택 해제",
+      "ja": "選択を解除"
+    },
+    "Ctrl/Shift-click to select several": {
+      "zh_CN": "Ctrl/Shift 点击可多选",
+      "zh_TW": "Ctrl/Shift 點擊可多選",
+      "ko": "Ctrl/Shift+클릭으로 여러 줄 선택",
+      "ja": "Ctrl/Shift+クリックで複数選択"
+    }
+  },
+  "AboutView": {
+    "Version": {
+      "zh_CN": "版本",
+      "zh_TW": "版本",
+      "ko": "버전",
+      "ja": "バージョン"
+    },
+    "Desktop front end": {
+      "zh_CN": "桌面界面",
+      "zh_TW": "桌面介面",
+      "ko": "데스크톱 프런트 엔드",
+      "ja": "デスクトップ版"
+    },
+    "HLE core": {
+      "zh_CN": "HLE 核心",
+      "zh_TW": "HLE 核心",
+      "ko": "HLE 코어",
+      "ja": "HLE コア"
+    },
+    "ARM interpreter plus optional native hot-path compilation": {
+      "zh_CN": "ARM 解释执行 + 可选原生热路径编译",
+      "zh_TW": "ARM 解譯執行 + 可選原生熱路徑編譯",
+      "ko": "ARM 인터프리터 + 선택적 네이티브 핫패스 컴파일",
+      "ja": "ARM インタープリター + 任意のネイティブホットパスコンパイル"
+    },
+    "Graphics backend": {
+      "zh_CN": "图形后端",
+      "zh_TW": "圖形後端",
+      "ko": "그래픽 백엔드",
+      "ja": "グラフィックスバックエンド"
+    },
+    "Qt Quick scene graph · nearest-neighbour integer scaling": {
+      "zh_CN": "Qt Quick 场景图 · 最近邻整数缩放",
+      "zh_TW": "Qt Quick 場景圖 · 最近鄰整數縮放",
+      "ko": "Qt Quick 씬 그래프 · 최근접 정수 배율",
+      "ja": "Qt Quick シーングラフ · 最近傍の整数倍拡大"
+    },
+    "Data directory": {
+      "zh_CN": "数据目录",
+      "zh_TW": "資料目錄",
+      "ko": "데이터 디렉터리",
+      "ja": "データディレクトリ"
+    },
+    "Where the configuration, screenshots and saves live": {
+      "zh_CN": "配置、截图与存档位置",
+      "zh_TW": "設定、截圖與存檔位置",
+      "ko": "설정, 스크린샷, 저장 파일 위치",
+      "ja": "設定・スクリーンショット・セーブの場所"
+    },
+    "Input mapping": {
+      "zh_CN": "输入映射",
+      "zh_TW": "輸入對應",
+      "ko": "입력 매핑",
+      "ja": "入力マッピング"
+    },
+    "Where keys and chords are saved": {
+      "zh_CN": "按键与联合按键的保存位置",
+      "zh_TW": "按鍵與組合鍵的儲存位置",
+      "ko": "키와 조합 키를 저장하는 위치",
+      "ja": "キーと同時押しの保存先"
+    },
+    "Notes": {
+      "zh_CN": "说明",
+      "zh_TW": "說明",
+      "ko": "설명",
+      "ja": "説明"
+    },
+    "This build exercises the interface and the render path: the library reads real .mod metadata and the running picture comes from a synthetic session. A real HLE session is not wired in yet; the launch button starts the demo.": {
+      "zh_CN": "当前版本用于验证界面与渲染链路：游戏库读取真实 .mod 元数据，运行画面由合成会话提供。真实 HLE 会话尚未接入，启动按钮会进入演示模式。",
+      "zh_TW": "目前版本用於驗證介面與算繪鏈路：遊戲庫讀取真實 .mod 中繼資料，執行畫面由合成工作階段提供。真實 HLE 工作階段尚未接入，啟動按鈕會進入示範模式。",
+      "ko": "이 빌드는 인터페이스와 렌더 경로를 검증합니다: 라이브러리는 실제 .mod 메타데이터를 읽고 실행 화면은 합성 세션에서 나옵니다. 실제 HLE 세션은 아직 연결되지 않았고 시작 버튼은 데모를 실행합니다.",
+      "ja": "このビルドはインターフェースと描画経路の検証用です。ライブラリは実際の .mod メタデータを読み、実行画面は合成セッションが供給します。実際の HLE セッションはまだ接続されておらず、起動ボタンはデモを開始します。"
+    }
+  },
+  "PackDrawer": {
+    "Version %1": {
+      "zh_CN": "版本 %1",
+      "zh_TW": "版本 %1",
+      "ko": "버전 %1",
+      "ja": "バージョン %1"
+    },
+    "Local BREW app": {
+      "zh_CN": "本地 BREW 应用",
+      "zh_TW": "本機 BREW 應用程式",
+      "ko": "로컬 BREW 앱",
+      "ja": "ローカル BREW アプリ"
+    },
+    "Source": {
+      "zh_CN": "来源",
+      "zh_TW": "來源",
+      "ko": "출처",
+      "ja": "ソース"
+    },
+    "Local library": {
+      "zh_CN": "本地库",
+      "zh_TW": "本機媒體庫",
+      "ko": "로컬 라이브러리",
+      "ja": "ローカルライブラリ"
+    },
+    "▶ Launch": {
+      "zh_CN": "▶ 启动游戏",
+      "zh_TW": "▶ 啟動遊戲",
+      "ko": "▶ 게임 시작",
+      "ja": "▶ ゲームを起動"
+    },
+    "Keys": {
+      "zh_CN": "按键",
+      "zh_TW": "按鍵",
+      "ko": "키",
+      "ja": "キー"
+    },
+    "Close": {
+      "zh_CN": "关闭",
+      "zh_TW": "關閉",
+      "ko": "닫기",
+      "ja": "閉じる"
+    },
+    "Clone": {
+      "zh_CN": "克隆",
+      "zh_TW": "複製",
+      "ko": "복제",
+      "ja": "クローン"
+    },
+    "Clone spaces": {
+      "zh_CN": "克隆空间",
+      "zh_TW": "複製空間",
+      "ko": "복제 공간",
+      "ja": "クローン空間"
+    },
+    "Each space keeps this game's own saves; start one to play alongside the other window.": {
+      "zh_CN": "每个空间保存这个游戏自己的存档；启动一个就能和另一个窗口同时玩。",
+      "zh_TW": "每個空間保存這個遊戲自己的存檔；啟動一個就能和另一個視窗同時玩。",
+      "ko": "각 공간은 이 게임의 저장을 따로 보관합니다. 하나를 시작하면 다른 창과 함께 플레이할 수 있습니다.",
+      "ja": "各空間はこのゲーム専用のセーブを保ちます。1 つ起動すれば別ウィンドウと同時に遊べます。"
+    },
+    "Continue": {
+      "zh_CN": "继续",
+      "zh_TW": "繼續",
+      "ko": "계속",
+      "ja": "続ける"
+    },
+    "Delete": {
+      "zh_CN": "删除",
+      "zh_TW": "刪除",
+      "ko": "삭제",
+      "ja": "削除"
+    },
+    "New clone": {
+      "zh_CN": "新建克隆",
+      "zh_TW": "新增複製",
+      "ko": "새 복제",
+      "ja": "新規クローン"
+    },
+    "No clone yet": {
+      "zh_CN": "还没有克隆",
+      "zh_TW": "還沒有複製",
+      "ko": "복제가 없습니다",
+      "ja": "クローンはまだありません"
+    },
+    "Its manifest declares no applet: this is a library module, not a game": {
+      "zh_CN": "清单没有声明 applet：这是库模块，不是游戏",
+      "zh_TW": "清單沒有宣告 applet：這是函式庫模組，不是遊戲",
+      "ko": "매니페스트에 applet 선언이 없습니다. 게임이 아니라 라이브러리 모듈입니다",
+      "ja": "マニフェストに applet の宣言がありません。ゲームではなくライブラリモジュールです"
+    },
+    "Run settings": {
+      "zh_CN": "运行设置",
+      "zh_TW": "執行設定",
+      "ko": "실행 설정",
+      "ja": "実行設定"
+    },
+    "Screen size": {
+      "zh_CN": "屏幕尺寸",
+      "zh_TW": "螢幕尺寸",
+      "ko": "화면 크기",
+      "ja": "画面サイズ"
+    },
+    "Colour depth": {
+      "zh_CN": "颜色位深",
+      "zh_TW": "色彩深度",
+      "ko": "색 심도",
+      "ja": "色深度"
+    },
+    "Upscale": {
+      "zh_CN": "放大方式",
+      "zh_TW": "放大方式",
+      "ko": "업스케일",
+      "ja": "拡大方式"
+    },
+    "Nearest": {
+      "zh_CN": "最近邻",
+      "zh_TW": "最近鄰",
+      "ko": "최근접",
+      "ja": "ニアレスト"
+    },
+    "Linear": {
+      "zh_CN": "线性",
+      "zh_TW": "線性",
+      "ko": "선형",
+      "ja": "リニア"
+    },
+    "Enhanced": {
+      "zh_CN": "增强",
+      "zh_TW": "增強",
+      "ko": "강화",
+      "ja": "強調"
+    },
+    "Pixel art": {
+      "zh_CN": "像素艺术",
+      "zh_TW": "像素藝術",
+      "ko": "픽셀 아트",
+      "ja": "ピクセルアート"
+    },
+    "Rotation": {
+      "zh_CN": "旋转",
+      "zh_TW": "旋轉",
+      "ko": "회전",
+      "ja": "回転"
+    },
+    "Follow the pack": {
+      "zh_CN": "随包",
+      "zh_TW": "隨包",
+      "ko": "팩 설정 따르기",
+      "ja": "パッケージに従う"
+    },
+    "Handset": {
+      "zh_CN": "机型",
+      "zh_TW": "機型",
+      "ko": "기기",
+      "ja": "機種"
+    },
+    "Follow settings": {
+      "zh_CN": "跟随设置",
+      "zh_TW": "跟隨設定",
+      "ko": "설정 따르기",
+      "ja": "設定に従う"
+    },
+    "Reference machine": {
+      "zh_CN": "参考机型",
+      "zh_TW": "參考機型",
+      "ko": "참조 기기",
+      "ja": "参照機種"
+    },
+    "Font sizes": {
+      "zh_CN": "字体尺寸",
+      "zh_TW": "字型尺寸",
+      "ko": "글꼴 크기",
+      "ja": "フォントサイズ"
+    },
+    "Normal px": {
+      "zh_CN": "常规 px",
+      "zh_TW": "一般 px",
+      "ko": "일반 px",
+      "ja": "標準 px"
+    },
+    "Large px": {
+      "zh_CN": "大号 px",
+      "zh_TW": "大號 px",
+      "ko": "큰 px",
+      "ja": "大 px"
+    },
+    "Cell height in pixels; empty follows the handset": {
+      "zh_CN": "字格高度（像素）；留空则跟随机型",
+      "zh_TW": "字格高度（像素）；留空則跟隨機型",
+      "ko": "셀 높이(픽셀). 비우면 기기 설정을 따릅니다",
+      "ja": "セル高さ（ピクセル）。空欄なら端末設定に従います"
+    },
+    "BREWFONTS px (11, comma-separated)": {
+      "zh_CN": "BREWFONTS px（11 个，逗号分隔）",
+      "zh_TW": "BREWFONTS px（11 個，逗號分隔）",
+      "ko": "BREWFONTS px (11개, 쉼표 구분)",
+      "ja": "BREWFONTS px（11 個、カンマ区切り）"
+    },
+    "Import…": {
+      "zh_CN": "导入…",
+      "zh_TW": "匯入…",
+      "ko": "가져오기…",
+      "ja": "読み込み…"
+    },
+    "Reset": {
+      "zh_CN": "重置",
+      "zh_TW": "重設",
+      "ko": "초기화",
+      "ja": "リセット"
+    },
+    "Import font sizes": {
+      "zh_CN": "导入字体尺寸",
+      "zh_TW": "匯入字型尺寸",
+      "ko": "글꼴 크기 가져오기",
+      "ja": "フォントサイズを読み込む"
+    },
+    "Font size profiles (*.json)": {
+      "zh_CN": "字体尺寸配置 (*.json)",
+      "zh_TW": "字型尺寸設定 (*.json)",
+      "ko": "글꼴 크기 프로필 (*.json)",
+      "ja": "フォントサイズ設定 (*.json)"
+    },
+    "Imported font sizes": {
+      "zh_CN": "已导入字体尺寸",
+      "zh_TW": "已匯入字型尺寸",
+      "ko": "글꼴 크기를 가져왔습니다",
+      "ja": "フォントサイズを読み込みました"
+    },
+    "That file has no font sizes": {
+      "zh_CN": "该文件没有字体尺寸",
+      "zh_TW": "該檔案沒有字型尺寸",
+      "ko": "이 파일에는 글꼴 크기가 없습니다",
+      "ja": "このファイルにはフォントサイズがありません"
+    },
+    "Font sizes are 4–128 px": {
+      "zh_CN": "字体尺寸范围是 4–128 px",
+      "zh_TW": "字型尺寸範圍是 4–128 px",
+      "ko": "글꼴 크기는 4–128px입니다",
+      "ja": "フォントサイズは 4–128 px です"
+    },
+    "BREWFONTS takes up to 11 values, 0–128 px": {
+      "zh_CN": "BREWFONTS 最多 11 个值，0–128 px",
+      "zh_TW": "BREWFONTS 最多 11 個值，0–128 px",
+      "ko": "BREWFONTS는 최대 11개 값, 0–128px",
+      "ja": "BREWFONTS は最大 11 個、0–128 px"
+    },
+    "Advance px": {
+      "zh_CN": "字宽 px",
+      "zh_TW": "字寬 px",
+      "ko": "가로 폭 px",
+      "ja": "字幅 px"
+    },
+    "Platform": {
+      "zh_CN": "平台",
+      "zh_TW": "平台",
+      "ko": "플랫폼",
+      "ja": "プラットフォーム"
+    },
+    "Default (follow settings)": {
+      "zh_CN": "默认（跟随设置）",
+      "zh_TW": "預設（跟隨設定）",
+      "ko": "기본 (설정 따름)",
+      "ja": "既定（設定に従う）"
+    },
+    "KTF BREW": {
+      "zh_CN": "KTF BREW",
+      "zh_TW": "KTF BREW",
+      "ko": "KTF BREW",
+      "ja": "KTF BREW"
+    },
+    "EZ BREW": {
+      "zh_CN": "EZ BREW",
+      "zh_TW": "EZ BREW",
+      "ko": "EZ BREW",
+      "ja": "EZ BREW"
+    },
+    "Load iPremium": {
+      "zh_CN": "载入 iPremium",
+      "zh_TW": "載入 iPremium",
+      "ko": "iPremium 로드",
+      "ja": "iPremium を読み込む"
+    },
+    "None": {
+      "zh_CN": "无",
+      "zh_TW": "無",
+      "ko": "없음",
+      "ja": "なし"
+    },
+    "Built-in": {
+      "zh_CN": "内置",
+      "zh_TW": "內建",
+      "ko": "내장",
+      "ja": "内蔵"
+    },
+    "File…": {
+      "zh_CN": "文件…",
+      "zh_TW": "檔案…",
+      "ko": "파일…",
+      "ja": "ファイル…"
+    },
+    "Choose file…": {
+      "zh_CN": "选择文件…",
+      "zh_TW": "選擇檔案…",
+      "ko": "파일 선택…",
+      "ja": "ファイルを選択…"
+    },
+    "Choose iPremium middleware": {
+      "zh_CN": "选择 iPremium 中间件",
+      "zh_TW": "選擇 iPremium 中介軟體",
+      "ko": "iPremium 미들웨어 선택",
+      "ja": "iPremium ミドルウェアを選択"
+    },
+    "BREW modules (*.mod)": {
+      "zh_CN": "BREW 模块 (*.mod)",
+      "zh_TW": "BREW 模組 (*.mod)",
+      "ko": "BREW 모듈 (*.mod)",
+      "ja": "BREW モジュール (*.mod)"
+    },
+    "No file chosen": {
+      "zh_CN": "未选择文件",
+      "zh_TW": "尚未選擇檔案",
+      "ko": "선택한 파일 없음",
+      "ja": "ファイル未選択"
+    }
+  },
+  "RunView": {
+    "Typing": {
+      "zh_CN": "输入中",
+      "zh_TW": "輸入中",
+      "ko": "입력 중",
+      "ja": "入力中"
+    },
+    "Input": {
+      "zh_CN": "输入",
+      "zh_TW": "輸入",
+      "ko": "입력",
+      "ja": "入力"
+    },
+    "Resume": {
+      "zh_CN": "继续",
+      "zh_TW": "繼續",
+      "ko": "재개",
+      "ja": "再開"
+    },
+    "Pause": {
+      "zh_CN": "暂停",
+      "zh_TW": "暫停",
+      "ko": "일시정지",
+      "ja": "一時停止"
+    },
+    "Screenshot": {
+      "zh_CN": "截图",
+      "zh_TW": "截圖",
+      "ko": "스크린샷",
+      "ja": "スクリーンショット"
+    },
+    "Exit": {
+      "zh_CN": "退出",
+      "zh_TW": "結束",
+      "ko": "종료",
+      "ja": "終了"
+    },
+    "Paused": {
+      "zh_CN": "已暂停",
+      "zh_TW": "已暫停",
+      "ko": "일시정지됨",
+      "ja": "一時停止中"
+    }
+  },
+  "KeyLabels": {
+    "Unbound": {
+      "zh_CN": "未绑定",
+      "zh_TW": "未綁定",
+      "ko": "지정 안 됨",
+      "ja": "未割り当て"
+    }
+  },
+  "GraphicsView": {
+    "Picture": {
+      "zh_CN": "画面",
+      "zh_TW": "畫面",
+      "ko": "화면",
+      "ja": "画面"
+    },
+    "Nearest neighbour": {
+      "zh_CN": "最近邻",
+      "zh_TW": "最近鄰",
+      "ko": "최근접",
+      "ja": "最近傍"
+    },
+    "Linear": {
+      "zh_CN": "线性",
+      "zh_TW": "線性",
+      "ko": "선형",
+      "ja": "リニア"
+    },
+    "Enhanced": {
+      "zh_CN": "增强",
+      "zh_TW": "增強",
+      "ko": "강화",
+      "ja": "強化"
+    },
+    "Sharpness": {
+      "zh_CN": "锐度",
+      "zh_TW": "銳度",
+      "ko": "선명도",
+      "ja": "シャープネス"
+    },
+    "Off": {
+      "zh_CN": "关闭",
+      "zh_TW": "關閉",
+      "ko": "끔",
+      "ja": "オフ"
+    },
+    "Low": {
+      "zh_CN": "低",
+      "zh_TW": "低",
+      "ko": "낮음",
+      "ja": "低"
+    },
+    "Medium": {
+      "zh_CN": "中",
+      "zh_TW": "中",
+      "ko": "중간",
+      "ja": "中"
+    },
+    "High": {
+      "zh_CN": "高",
+      "zh_TW": "高",
+      "ko": "높음",
+      "ja": "高"
+    },
+    "Pixel art": {
+      "zh_CN": "像素艺术",
+      "zh_TW": "像素藝術",
+      "ko": "픽셀 아트",
+      "ja": "ピクセルアート"
+    },
+    "Colour": {
+      "zh_CN": "颜色",
+      "zh_TW": "顏色",
+      "ko": "색상",
+      "ja": "色"
+    },
+    "Saturation": {
+      "zh_CN": "饱和度",
+      "zh_TW": "飽和度",
+      "ko": "채도",
+      "ja": "彩度"
+    },
+    "Contrast": {
+      "zh_CN": "对比度",
+      "zh_TW": "對比度",
+      "ko": "대비",
+      "ja": "コントラスト"
+    },
+    "Gamma": {
+      "zh_CN": "伽马",
+      "zh_TW": "伽瑪",
+      "ko": "감마",
+      "ja": "ガンマ"
+    },
+    "Bright": {
+      "zh_CN": "亮",
+      "zh_TW": "亮",
+      "ko": "밝게",
+      "ja": "明るめ"
+    },
+    "Dark": {
+      "zh_CN": "暗",
+      "zh_TW": "暗",
+      "ko": "어둡게",
+      "ja": "暗め"
+    },
+    "Standard": {
+      "zh_CN": "标准",
+      "zh_TW": "標準",
+      "ko": "표준",
+      "ja": "標準"
+    },
+    "Filters": {
+      "zh_CN": "滤镜",
+      "zh_TW": "濾鏡",
+      "ko": "필터",
+      "ja": "フィルター"
+    },
+    "Scanline strength": {
+      "zh_CN": "扫描线强度",
+      "zh_TW": "掃描線強度",
+      "ko": "주사선 강도",
+      "ja": "走査線の強さ"
+    },
+    "Vignette": {
+      "zh_CN": "暗角",
+      "zh_TW": "暗角",
+      "ko": "비네트",
+      "ja": "ビネット"
+    },
+    "Reset picture settings": {
+      "zh_CN": "恢复画面默认值",
+      "zh_TW": "恢復畫面預設值",
+      "ko": "화면 설정 초기화",
+      "ja": "画面設定をリセット"
+    },
+    "Processing": {
+      "zh_CN": "处理方式",
+      "zh_TW": "處理方式",
+      "ko": "처리 방식",
+      "ja": "処理方式"
+    },
+    "Device bit depth": {
+      "zh_CN": "设备显示位色",
+      "zh_TW": "裝置顯示位色",
+      "ko": "기기 표시 비트 심도",
+      "ja": "端末の表示ビット数"
+    },
+    "32 avoids magenta in keyed art; 16 and 8 suit older titles": {
+      "zh_CN": "32 位防洋红；16/8 位适合老游戏",
+      "zh_TW": "32 位防洋紅；16/8 位適合老遊戲",
+      "ko": "32비트는 마젠타를 막고, 16/8비트는 옛 게임용",
+      "ja": "32 ビットはマゼンタを防ぎ、16/8 ビットは旧作向け"
+    },
+    "Upscale": {
+      "zh_CN": "放大方式",
+      "zh_TW": "放大方式",
+      "ko": "확대 방식",
+      "ja": "拡大方式"
+    },
+    "Enhancement": {
+      "zh_CN": "画面增强",
+      "zh_TW": "畫面增強",
+      "ko": "화면 개선",
+      "ja": "画面補正"
+    },
+    "Frame overlay": {
+      "zh_CN": "帧率叠层",
+      "zh_TW": "幀率疊層",
+      "ko": "프레임 오버레이",
+      "ja": "フレーム表示"
+    },
+    "Show frame rate": {
+      "zh_CN": "显示帧率",
+      "zh_TW": "顯示幀率",
+      "ko": "프레임레이트 표시",
+      "ja": "フレームレート表示"
+    },
+    "Live FPS, top right corner": {
+      "zh_CN": "右上角实时 FPS",
+      "zh_TW": "右上角即時 FPS",
+      "ko": "오른쪽 위에 실시간 FPS",
+      "ja": "右上にリアルタイム FPS"
+    },
+    "Enhanced mode only": {
+      "zh_CN": "仅增强模式",
+      "zh_TW": "僅增強模式",
+      "ko": "개선 모드 전용",
+      "ja": "補正モードのみ"
+    },
+    "No DLSS or frame interpolation: the game gives no depth or motion data": {
+      "zh_CN": "无 DLSS 与插帧：游戏不给深度与运动数据",
+      "zh_TW": "無 DLSS 與插幀：遊戲不給深度與運動資料",
+      "ko": "DLSS·프레임 보간 없음: 게임이 깊이·모션 데이터를 주지 않음",
+      "ja": "DLSS・フレーム補間なし：ゲームが深度と動きのデータを持たない"
+    },
+    "Nearest keeps pixels, linear smooths, enhanced sharpens, pixel art rounds diagonals": {
+      "zh_CN": "最近邻保像素，线性平滑，增强锐化，像素艺术修斜线",
+      "zh_TW": "最近鄰保像素，線性平滑，增強銳化，像素藝術修斜線",
+      "ko": "최근접은 픽셀 유지, 선형은 부드럽게, 개선은 선명하게, 픽셀 아트는 대각선 정리",
+      "ja": "最近傍は画素を保ち、線形は滑らかに、補正は鮮明に、ピクセルアートは斜めを整える"
+    },
+    "Game colours to greyscale": {
+      "zh_CN": "游戏原色到黑白",
+      "zh_TW": "遊戲原色到黑白",
+      "ko": "게임 색에서 흑백까지",
+      "ja": "ゲームの色から白黒まで"
+    },
+    "Separation of dark and light": {
+      "zh_CN": "明暗分离程度",
+      "zh_TW": "明暗分離程度",
+      "ko": "명암 분리 정도",
+      "ja": "明暗の分離"
+    },
+    "Dark, game curve, or bright": {
+      "zh_CN": "暗、游戏曲线、亮",
+      "zh_TW": "暗、遊戲曲線、亮",
+      "ko": "어둡게·게임 곡선·밝게",
+      "ja": "暗・ゲームの曲線・明"
+    },
+    "Handheld-on-TV scanlines": {
+      "zh_CN": "掌机接电视的扫描线",
+      "zh_TW": "掌機接電視的掃描線",
+      "ko": "휴대기를 TV에 물린 느낌의 주사선",
+      "ja": "携帯機をテレビに繋いだ走査線"
+    },
+    "How deep the lines go": {
+      "zh_CN": "扫描线深浅",
+      "zh_TW": "掃描線深淺",
+      "ko": "선의 진하기",
+      "ja": "線の濃さ"
+    },
+    "Darkens the four edges": {
+      "zh_CN": "压暗四角",
+      "zh_TW": "壓暗四角",
+      "ko": "네 모서리를 어둡게",
+      "ja": "四隅を暗く"
+    },
+    "Everything above returns to defaults": {
+      "zh_CN": "以上全部回到默认",
+      "zh_TW": "以上全部回到預設",
+      "ko": "위 설정 모두 기본값으로",
+      "ja": "上記すべて既定値へ"
+    },
+    "CPU: pass by pass. GPU: one shader": {
+      "zh_CN": "CPU 逐道处理，GPU 一个着色器",
+      "zh_TW": "CPU 逐道處理，GPU 一個著色器",
+      "ko": "CPU는 단계별, GPU는 셰이더 하나",
+      "ja": "CPU は段階ごと、GPU はシェーダー1回"
+    },
+    "No GPU shader on this machine; drawing on the CPU": {
+      "zh_CN": "本机建不出 GPU 着色器，改用 CPU",
+      "zh_TW": "本機建不出 GPU 著色器，改用 CPU",
+      "ko": "이 기기에서 GPU 셰이더를 못 만들어 CPU로 그림",
+      "ja": "この環境では GPU シェーダーを作れず CPU で描画"
+    }
+  },
+  "InputView": {
+    "Soft keys": {
+      "zh_CN": "软键",
+      "zh_TW": "軟鍵",
+      "ko": "소프트 키",
+      "ja": "ソフトキー"
+    },
+    "Navigation": {
+      "zh_CN": "导航",
+      "zh_TW": "導覽",
+      "ko": "탐색",
+      "ja": "ナビゲーション"
+    },
+    "System": {
+      "zh_CN": "系统",
+      "zh_TW": "系統",
+      "ko": "시스템",
+      "ja": "システム"
+    },
+    "Digits": {
+      "zh_CN": "数字",
+      "zh_TW": "數字",
+      "ko": "숫자",
+      "ja": "数字"
+    },
+    "Soft key 1": {
+      "zh_CN": "软键 1",
+      "zh_TW": "軟鍵 1",
+      "ko": "소프트 키 1",
+      "ja": "ソフトキー 1"
+    },
+    "Soft key 2": {
+      "zh_CN": "软键 2",
+      "zh_TW": "軟鍵 2",
+      "ko": "소프트 키 2",
+      "ja": "ソフトキー 2"
+    },
+    "Up": {
+      "zh_CN": "向上",
+      "zh_TW": "向上",
+      "ko": "위로",
+      "ja": "上"
+    },
+    "Down": {
+      "zh_CN": "向下",
+      "zh_TW": "向下",
+      "ko": "아래로",
+      "ja": "下"
+    },
+    "Left": {
+      "zh_CN": "向左",
+      "zh_TW": "向左",
+      "ko": "왼쪽",
+      "ja": "左"
+    },
+    "Right": {
+      "zh_CN": "向右",
+      "zh_TW": "向右",
+      "ko": "오른쪽",
+      "ja": "右"
+    },
+    "Select": {
+      "zh_CN": "选择",
+      "zh_TW": "選擇",
+      "ko": "선택",
+      "ja": "選択"
+    },
+    "Clear / Back": {
+      "zh_CN": "清除 / 返回",
+      "zh_TW": "清除 / 返回",
+      "ko": "지우기 / 뒤로",
+      "ja": "クリア / 戻る"
+    },
+    "Menu": {
+      "zh_CN": "菜单",
+      "zh_TW": "選單",
+      "ko": "메뉴",
+      "ja": "メニュー"
+    },
+    "End": {
+      "zh_CN": "结束",
+      "zh_TW": "結束",
+      "ko": "종료",
+      "ja": "終了"
+    },
+    "Send": {
+      "zh_CN": "发送",
+      "zh_TW": "發送",
+      "ko": "보내기",
+      "ja": "送信"
+    },
+    "Asterisk": {
+      "zh_CN": "星号",
+      "zh_TW": "星號",
+      "ko": "별표",
+      "ja": "アスタリスク"
+    },
+    "Hash": {
+      "zh_CN": "井号",
+      "zh_TW": "井號",
+      "ko": "우물정",
+      "ja": "シャープ"
+    },
+    "Unbound": {
+      "zh_CN": "未绑定",
+      "zh_TW": "未綁定",
+      "ko": "지정 안 됨",
+      "ja": "未割り当て"
+    },
+    "Exported to %1": {
+      "zh_CN": "已导出到 %1",
+      "zh_TW": "已匯出到 %1",
+      "ko": "%1(으)로 내보냈습니다",
+      "ja": "%1 に書き出しました"
+    },
+    "Export failed: %1": {
+      "zh_CN": "导出失败：%1",
+      "zh_TW": "匯出失敗：%1",
+      "ko": "내보내기 실패: %1",
+      "ja": "書き出しに失敗: %1"
+    },
+    "Could not read: %1": {
+      "zh_CN": "无法读取：%1",
+      "zh_TW": "無法讀取：%1",
+      "ko": "읽을 수 없습니다: %1",
+      "ja": "読み取れません: %1"
+    },
+    "Not valid JSON: %1": {
+      "zh_CN": "不是有效的 JSON：%1",
+      "zh_TW": "不是有效的 JSON：%1",
+      "ko": "올바른 JSON이 아닙니다: %1",
+      "ja": "有効な JSON ではありません: %1"
+    },
+    "Not a key-mapping file (no keys): %1": {
+      "zh_CN": "这不是按键配置文件（缺少 keys）：%1",
+      "zh_TW": "這不是按鍵設定檔（缺少 keys）：%1",
+      "ko": "키 매핑 파일이 아닙니다(keys 없음): %1",
+      "ja": "キーマッピングファイルではありません(keys なし): %1"
+    },
+    "Imported: %1": {
+      "zh_CN": "已导入：%1",
+      "zh_TW": "已匯入：%1",
+      "ko": "가져왔습니다: %1",
+      "ja": "読み込みました: %1"
+    },
+    "“%1” is already bound to %2 · %3 — change that one first, or reset to defaults": {
+      "zh_CN": "「%1」已经绑给 %2 · %3，先改那一项，或恢复默认",
+      "zh_TW": "「%1」已經綁給 %2 · %3，先改那一項，或恢復預設",
+      "ko": "“%1”은(는) 이미 %2 · %3에 바인딩되어 있습니다. 그것을 먼저 바꾸거나 기본값으로 되돌리세요",
+      "ja": "「%1」はすでに %2 · %3 に割り当てられています。そちらを先に変えるか、既定に戻してください"
+    },
+    "“%1” is already the extra key of %2 · %3; one key can send only one AVK": {
+      "zh_CN": "「%1」已经是 %2 · %3 的附加按键，一个按键只能发一个 AVK",
+      "zh_TW": "「%1」已經是 %2 · %3 的附加按鍵，一個按鍵只能送出一個 AVK",
+      "ko": "“%1”은(는) 이미 %2 · %3의 추가 키입니다. 한 키는 하나의 AVK만 보낼 수 있습니다",
+      "ja": "「%1」はすでに %2 · %3 の追加キーです。1 つのキーが送れる AVK は 1 つだけです"
+    },
+    "%1 duplicate bindings: only the first of a group fires — fix them one by one": {
+      "zh_CN": "检测到 %1 处重复绑定：同一组按键只会发出第一条，请逐项改掉",
+      "zh_TW": "偵測到 %1 處重複綁定：同一組按鍵只會送出第一條，請逐項改掉",
+      "ko": "중복 바인딩 %1개: 같은 키 조합에서는 첫 번째만 동작합니다. 하나씩 고치세요",
+      "ja": "%1 件の重複割り当て: 同じキーの組では最初の 1 件だけが有効です。1 つずつ直してください"
+    },
+    "Converted %1 binding(s) from the old format": {
+      "zh_CN": "已把 %1 条旧格式绑定转换为新格式",
+      "zh_TW": "已把 %1 條舊格式綁定轉換為新格式",
+      "ko": "이전 형식 바인딩 %1개를 변환했습니다",
+      "ja": "旧形式の割り当て %1 件を変換しました"
+    },
+    "%1 of them were unrecognised and were reset to the defaults": {
+      "zh_CN": "其中 %1 条无法识别，已重置为默认",
+      "zh_TW": "其中 %1 條無法辨識，已重設為預設",
+      "ko": "그중 %1개는 인식할 수 없어 기본값으로 되돌렸습니다",
+      "ja": "うち %1 件は認識できず既定に戻しました"
+    },
+    "The mapping file could not be parsed; showing the defaults": {
+      "zh_CN": "映射文件无法解析，当前显示的是默认值",
+      "zh_TW": "對應檔無法解析，目前顯示的是預設值",
+      "ko": "매핑 파일을 해석할 수 없어 기본값을 표시합니다",
+      "ja": "マッピングファイルを解析できないため既定値を表示しています"
+    },
+    "Could not write the mapping file; this change may not be saved": {
+      "zh_CN": "写入映射文件失败，这次改动可能没有保存",
+      "zh_TW": "寫入對應檔失敗，這次變更可能沒有儲存",
+      "ko": "매핑 파일을 쓰지 못했습니다. 이 변경은 저장되지 않았을 수 있습니다",
+      "ja": "マッピングファイルを書き込めませんでした。この変更は保存されていない可能性があります"
+    },
+    "This game (select one in the library first)": {
+      "zh_CN": "本游戏（先在游戏库选中一款）",
+      "zh_TW": "本遊戲（先在遊戲庫選中一款）",
+      "ko": "이 게임(라이브러리에서 먼저 선택하세요)",
+      "ja": "このゲーム(先にライブラリで選択してください)"
+    },
+    "Selected game": {
+      "zh_CN": "已选游戏",
+      "zh_TW": "已選遊戲",
+      "ko": "선택한 게임",
+      "ja": "選択中のゲーム"
+    },
+    "This game: %1 · configured": {
+      "zh_CN": "本游戏：%1 · 已配置",
+      "zh_TW": "本遊戲：%1 · 已設定",
+      "ko": "이 게임: %1 · 설정됨",
+      "ja": "このゲーム: %1 · 設定済み"
+    },
+    "This game: %1": {
+      "zh_CN": "本游戏：%1",
+      "zh_TW": "本遊戲：%1",
+      "ko": "이 게임: %1",
+      "ja": "このゲーム: %1"
+    },
+    "Cleaned up %1 mapping(s) whose game is no longer in the library": {
+      "zh_CN": "已清理 %1 条没有对应游戏的配置",
+      "zh_TW": "已清理 %1 條沒有對應遊戲的設定",
+      "ko": "게임이 라이브러리에 없는 매핑 %1개를 정리했습니다",
+      "ja": "ライブラリにないゲームの割り当て %1 件を整理しました"
+    },
+    "→ %1 · %2 (extra key)": {
+      "zh_CN": "→ %1 · %2（附加按键）",
+      "zh_TW": "→ %1 · %2（附加按鍵）",
+      "ko": "→ %1 · %2(추가 키)",
+      "ja": "→ %1 · %2(追加キー)"
+    },
+    "→ %1 · %2 (primary)": {
+      "zh_CN": "→ %1 · %2（主绑定）",
+      "zh_TW": "→ %1 · %2（主要綁定）",
+      "ko": "→ %1 · %2(기본 바인딩)",
+      "ja": "→ %1 · %2(主割り当て)"
+    },
+    "→ unbound: this table sends no AVK for it": {
+      "zh_CN": "→ 未绑定：这张表不会为它发任何 AVK",
+      "zh_TW": "→ 未綁定：這張表不會為它送出任何 AVK",
+      "ko": "→ 지정 안 됨: 이 표는 해당 키에 AVK를 보내지 않습니다",
+      "ja": "→ 未割り当て: この表はそのキーに AVK を送りません"
+    },
+    "Press a key, or modifier + key, e.g. C or Ctrl + K": {
+      "zh_CN": "请按一个键，或 修饰键 + 主键，例如 C 或 Ctrl + K",
+      "zh_TW": "請按一個鍵，或 修飾鍵 + 主鍵，例如 C 或 Ctrl + K",
+      "ko": "키를 누르거나 수정자 + 키를 누르세요. 예: C 또는 Ctrl + K",
+      "ja": "キー、または修飾キー + キーを押してください。例: C または Ctrl + K"
+    },
+    "“%1” is already bound to %2 · %3; an extra key preempts it — change that one first": {
+      "zh_CN": "「%1」已经绑给 %2 · %3，附加按键会抢在它前面，请先改那一项",
+      "zh_TW": "「%1」已經綁給 %2 · %3，附加按鍵會搶在它前面，請先改那一項",
+      "ko": "“%1”은(는) 이미 %2 · %3에 바인딩되어 있습니다. 추가 키가 먼저 동작하므로 그것을 먼저 바꾸세요",
+      "ja": "「%1」はすでに %2 · %3 に割り当てられています。追加キーが優先されるので、そちらを先に変えてください"
+    },
+    "Export key mapping": {
+      "zh_CN": "导出按键配置",
+      "zh_TW": "匯出按鍵設定",
+      "ko": "키 매핑 내보내기",
+      "ja": "キーマッピングを書き出す"
+    },
+    "Import key mapping": {
+      "zh_CN": "导入按键配置",
+      "zh_TW": "匯入按鍵設定",
+      "ko": "키 매핑 가져오기",
+      "ja": "キーマッピングを読み込む"
+    },
+    "JSON files (*.json)": {
+      "zh_CN": "JSON 文件 (*.json)",
+      "zh_TW": "JSON 檔案 (*.json)",
+      "ko": "JSON 파일 (*.json)",
+      "ja": "JSON ファイル (*.json)"
+    },
+    "Key mapping": {
+      "zh_CN": "键盘映射",
+      "zh_TW": "鍵盤對應",
+      "ko": "키보드 매핑",
+      "ja": "キーボードマッピング"
+    },
+    "CURRENT MAPPINGS · this game": {
+      "zh_CN": "CURRENT MAPPINGS · 本游戏",
+      "zh_TW": "CURRENT MAPPINGS · 本遊戲",
+      "ko": "CURRENT MAPPINGS · 이 게임",
+      "ja": "CURRENT MAPPINGS · このゲーム"
+    },
+    "CURRENT MAPPINGS · default": {
+      "zh_CN": "CURRENT MAPPINGS · 默认",
+      "zh_TW": "CURRENT MAPPINGS · 預設",
+      "ko": "CURRENT MAPPINGS · 기본",
+      "ja": "CURRENT MAPPINGS · 既定"
+    },
+    "Reset to defaults": {
+      "zh_CN": "恢复默认",
+      "zh_TW": "恢復預設",
+      "ko": "기본값으로 되돌리기",
+      "ja": "既定に戻す"
+    },
+    "Default (all games)": {
+      "zh_CN": "默认（所有游戏）",
+      "zh_TW": "預設（所有遊戲）",
+      "ko": "기본(모든 게임)",
+      "ja": "既定(すべてのゲーム)"
+    },
+    "%1 mapping(s) belong to games that are no longer in the library:": {
+      "zh_CN": "有 %1 条配置对应的游戏已不在库中：",
+      "zh_TW": "有 %1 條設定對應的遊戲已不在媒體庫中：",
+      "ko": "게임이 라이브러리에 없는 매핑이 %1개 있습니다:",
+      "ja": "ライブラリにないゲームの割り当てが %1 件あります:"
+    },
+    " etc.": {
+      "zh_CN": " 等",
+      "zh_TW": " 等",
+      "ko": " 외",
+      "ja": " ほか"
+    },
+    "Confirm cleanup": {
+      "zh_CN": "确认清理",
+      "zh_TW": "確認清理",
+      "ko": "정리 확인",
+      "ja": "整理を確認"
+    },
+    "Clean up unused mappings": {
+      "zh_CN": "清理无用配置",
+      "zh_TW": "清理無用設定",
+      "ko": "사용하지 않는 매핑 정리",
+      "ja": "未使用の割り当てを整理"
+    },
+    "Search name / AVK / key": {
+      "zh_CN": "搜索 键名 / AVK / 按键",
+      "zh_TW": "搜尋 鍵名 / AVK / 按鍵",
+      "ko": "이름 / AVK / 키 검색",
+      "ja": "名前 / AVK / キーを検索"
+    },
+    "Clear search": {
+      "zh_CN": "清除搜索",
+      "zh_TW": "清除搜尋",
+      "ko": "검색 지우기",
+      "ja": "検索をクリア"
+    },
+    "No matching keys": {
+      "zh_CN": "没有匹配的按键",
+      "zh_TW": "沒有符合的按鍵",
+      "ko": "일치하는 키가 없습니다",
+      "ja": "一致するキーがありません"
+    },
+    "Import": {
+      "zh_CN": "导入",
+      "zh_TW": "匯入",
+      "ko": "가져오기",
+      "ja": "読み込む"
+    },
+    "Export": {
+      "zh_CN": "导出",
+      "zh_TW": "匯出",
+      "ko": "내보내기",
+      "ja": "書き出す"
+    },
+    "Press a key…": {
+      "zh_CN": "按下按键…",
+      "zh_TW": "按下按鍵…",
+      "ko": "키를 누르세요…",
+      "ja": "キーを押してください…"
+    },
+    "Clear": {
+      "zh_CN": "清除",
+      "zh_TW": "清除",
+      "ko": "지우기",
+      "ja": "クリア"
+    },
+    "Cancel": {
+      "zh_CN": "取消",
+      "zh_TW": "取消",
+      "ko": "취소",
+      "ja": "キャンセル"
+    },
+    "Change": {
+      "zh_CN": "更改",
+      "zh_TW": "變更",
+      "ko": "변경",
+      "ja": "変更"
+    },
+    "Extra keys": {
+      "zh_CN": "附加按键",
+      "zh_TW": "附加按鍵",
+      "ko": "추가 키",
+      "ja": "追加キー"
+    },
+    "Give an AVK a second key (modifiers allowed)": {
+      "zh_CN": "给一个 AVK 增加第二个按键（可带修饰键）",
+      "zh_TW": "給一個 AVK 增加第二個按鍵（可帶修飾鍵）",
+      "ko": "AVK에 두 번째 키를 추가합니다(수정자 허용)",
+      "ja": "AVK に 2 つ目のキーを追加します(修飾キー可)"
+    },
+    "+ Add an extra key": {
+      "zh_CN": "+ 添加附加按键",
+      "zh_TW": "+ 新增附加按鍵",
+      "ko": "+ 추가 키 넣기",
+      "ja": "+ 追加キーを追加"
+    },
+    "Click to record a key": {
+      "zh_CN": "点击录入按键",
+      "zh_TW": "點擊錄入按鍵",
+      "ko": "클릭하여 키 입력",
+      "ja": "クリックしてキーを記録"
+    },
+    "Save": {
+      "zh_CN": "保存",
+      "zh_TW": "儲存",
+      "ko": "저장",
+      "ja": "保存"
+    },
+    "Delete": {
+      "zh_CN": "删除",
+      "zh_TW": "刪除",
+      "ko": "삭제",
+      "ja": "削除"
+    },
+    "A key or chord, e.g. C or Ctrl + K": {
+      "zh_CN": "按键或组合键，例如 C 或 Ctrl + K",
+      "zh_TW": "按鍵或組合鍵，例如 C 或 Ctrl + K",
+      "ko": "키 또는 조합 키. 예: C 또는 Ctrl + K",
+      "ja": "キーまたは組み合わせ。例: C または Ctrl + K"
+    },
+    "No extra keys yet": {
+      "zh_CN": "尚未添加附加按键",
+      "zh_TW": "尚未新增附加按鍵",
+      "ko": "아직 추가 키가 없습니다",
+      "ja": "追加キーはまだありません"
+    },
+    "Key test": {
+      "zh_CN": "按键测试",
+      "zh_TW": "按鍵測試",
+      "ko": "키 테스트",
+      "ja": "キーテスト"
+    },
+    "Click to start testing": {
+      "zh_CN": "点击开始测试",
+      "zh_TW": "點擊開始測試",
+      "ko": "클릭하여 테스트 시작",
+      "ja": "クリックしてテスト開始"
+    },
+    "Press Esc, or click again, to stop": {
+      "zh_CN": "按 Esc 或再点一次结束",
+      "zh_TW": "按 Esc 或再點一次結束",
+      "ko": "Esc를 누르거나 다시 클릭하면 끝납니다",
+      "ja": "Esc を押すか、もう一度クリックすると終了します"
+    },
+    "Tests the default table; nothing is sent to the game": {
+      "zh_CN": "测试当前「默认」表，不会发给游戏",
+      "zh_TW": "測試目前「預設」表，不會送給遊戲",
+      "ko": "기본 표를 테스트합니다. 게임으로는 전송되지 않습니다",
+      "ja": "既定の表をテストします。ゲームには送られません"
+    },
+    "“%1” already has an extra key bound to %2 · %3": {
+      "zh_CN": "「%1」已经有一条附加按键绑给 %2 · %3",
+      "zh_TW": "「%1」已經有一條附加按鍵綁給 %2 · %3",
+      "ko": "“%1”에는 이미 %2 · %3에 바인딩된 추가 키가 있습니다",
+      "ja": "「%1」にはすでに %2 · %3 に割り当てた追加キーがあります"
+    },
+    "Tests this game’s table; nothing is sent to the game": {
+      "zh_CN": "测试当前这张「本游戏」表，不会发给游戏",
+      "zh_TW": "測試目前這張「本遊戲」表，不會送給遊戲",
+      "ko": "이 게임의 표를 테스트합니다. 게임으로는 전송되지 않습니다",
+      "ja": "このゲームの表をテストします。ゲームには送られません"
+    },
+    "Delete this game’s mapping": {
+      "zh_CN": "删除本游戏配置",
+      "zh_TW": "刪除本遊戲設定",
+      "ko": "이 게임의 매핑 삭제",
+      "ja": "このゲームの割り当てを削除"
+    },
+    "Removed this game’s own mapping; it follows the defaults again": {
+      "zh_CN": "已删除本游戏的单独配置，改为跟随默认",
+      "zh_TW": "已刪除本遊戲的個別設定，改為跟隨預設",
+      "ko": "이 게임의 개별 매핑을 지웠습니다. 다시 기본값을 따릅니다",
+      "ja": "このゲーム専用の割り当てを削除しました。既定に従います"
+    },
+    "Window shortcuts": {
+      "zh_CN": "窗口快捷键",
+      "zh_TW": "視窗快速鍵",
+      "ko": "창 단축키",
+      "ja": "ウィンドウのショートカット"
+    },
+    "Rotate the screen": {
+      "zh_CN": "旋转屏幕",
+      "zh_TW": "旋轉螢幕",
+      "ko": "화면 회전",
+      "ja": "画面を回転"
+    },
+    "Pause / resume": {
+      "zh_CN": "暂停 / 继续",
+      "zh_TW": "暫停 / 繼續",
+      "ko": "일시정지 / 계속",
+      "ja": "一時停止 / 再開"
+    },
+    "Screenshot": {
+      "zh_CN": "截图",
+      "zh_TW": "截圖",
+      "ko": "스크린샷",
+      "ja": "スクリーンショット"
+    },
+    "Exit the game": {
+      "zh_CN": "退出游戏",
+      "zh_TW": "結束遊戲",
+      "ko": "게임 종료",
+      "ja": "ゲームを終了"
+    },
+    "That key already triggers another window shortcut": {
+      "zh_CN": "这个按键已经绑定了其它窗口快捷键",
+      "zh_TW": "這個按鍵已經綁定了其它視窗快速鍵",
+      "ko": "이 키는 이미 다른 창 단축키에 사용됩니다",
+      "ja": "このキーは別のウィンドウショートカットに割り当てられています"
+    },
+    "Shortcuts belong to the window and work while a game is running; they are never sent to the game": {
+      "zh_CN": "快捷键属于窗口，只在游戏运行时生效，不会发送给游戏",
+      "zh_TW": "快速鍵屬於視窗，只在遊戲執行時生效，不會傳送給遊戲",
+      "ko": "단축키는 창에 속하며 게임 실행 중에만 동작하고 게임으로 전달되지 않습니다",
+      "ja": "ショートカットはウィンドウ側の機能で、ゲーム実行中にのみ働き、ゲームには送られません"
+    }
+  },
+  "SettingsView": {
+    "Language": {
+      "zh_CN": "语言",
+      "zh_TW": "語言",
+      "ko": "언어",
+      "ja": "言語"
+    },
+    "Interface language": {
+      "zh_CN": "界面语言",
+      "zh_TW": "介面語言",
+      "ko": "인터페이스 언어",
+      "ja": "表示言語"
+    },
+    "Follow system": {
+      "zh_CN": "跟随系统",
+      "zh_TW": "跟隨系統",
+      "ko": "시스템 따르기",
+      "ja": "システムに従う"
+    },
+    "Sound": {
+      "zh_CN": "声音",
+      "zh_TW": "聲音",
+      "ko": "소리",
+      "ja": "サウンド"
+    },
+    "Enable sound": {
+      "zh_CN": "启用声音",
+      "zh_TW": "啟用聲音",
+      "ko": "소리 켜기",
+      "ja": "サウンドを有効にする"
+    },
+    "Decoder": {
+      "zh_CN": "解码器",
+      "zh_TW": "解碼器",
+      "ko": "디코더",
+      "ja": "デコーダー"
+    },
+    "Sound bank": {
+      "zh_CN": "音色库",
+      "zh_TW": "音色庫",
+      "ko": "사운드 뱅크",
+      "ja": "サウンドバンク"
+    },
+    "Startup and data": {
+      "zh_CN": "启动与数据",
+      "zh_TW": "啟動與資料",
+      "ko": "시작 및 데이터",
+      "ja": "起動とデータ"
+    },
+    "Scan the library at start": {
+      "zh_CN": "启动时扫描游戏库",
+      "zh_TW": "啟動時掃描遊戲庫",
+      "ko": "시작할 때 라이브러리 스캔",
+      "ja": "起動時にライブラリをスキャン"
+    },
+    "Data folder": {
+      "zh_CN": "数据目录",
+      "zh_TW": "資料目錄",
+      "ko": "데이터 폴더",
+      "ja": "データフォルダー"
+    },
+    "Key mapping file": {
+      "zh_CN": "按键映射文件",
+      "zh_TW": "按鍵對應檔案",
+      "ko": "키 매핑 파일",
+      "ja": "キーマッピングファイル"
+    },
+    "Open": {
+      "zh_CN": "打开",
+      "zh_TW": "開啟",
+      "ko": "열기",
+      "ja": "開く"
+    },
+    "Manage…": {
+      "zh_CN": "管理…",
+      "zh_TW": "管理…",
+      "ko": "관리…",
+      "ja": "管理…"
+    },
+    "Built-in tone tables": {
+      "zh_CN": "内置音色表",
+      "zh_TW": "內建音色表",
+      "ko": "내장 음색표",
+      "ja": "内蔵音色テーブル"
+    },
+    "Built-in": {
+      "zh_CN": "内置",
+      "zh_TW": "內建",
+      "ko": "내장",
+      "ja": "内蔵"
+    },
+    "Font": {
+      "zh_CN": "字体",
+      "zh_TW": "字型",
+      "ko": "글꼴",
+      "ja": "フォント"
+    },
+    "Guest font": {
+      "zh_CN": "游戏字体",
+      "zh_TW": "遊戲字型",
+      "ko": "게임 글꼴",
+      "ja": "ゲームのフォント"
+    },
+    "System font": {
+      "zh_CN": "系统字体",
+      "zh_TW": "系統字型",
+      "ko": "시스템 글꼴",
+      "ja": "システムフォント"
+    },
+    "Wireless": {
+      "zh_CN": "无线",
+      "zh_TW": "無線",
+      "ko": "무선",
+      "ja": "ワイヤレス"
+    },
+    "Wi-Fi": {
+      "zh_CN": "Wi-Fi",
+      "zh_TW": "Wi-Fi",
+      "ko": "Wi-Fi",
+      "ja": "Wi-Fi"
+    },
+    "Off": {
+      "zh_CN": "禁止",
+      "zh_TW": "禁止",
+      "ko": "사용 안 함",
+      "ja": "オフ"
+    },
+    "Bluetooth": {
+      "zh_CN": "蓝牙",
+      "zh_TW": "藍牙",
+      "ko": "블루투스",
+      "ja": "Bluetooth"
+    },
+    "Direct": {
+      "zh_CN": "直连",
+      "zh_TW": "直連",
+      "ko": "직접",
+      "ja": "ダイレクト"
+    },
+    "Internal": {
+      "zh_CN": "内连",
+      "zh_TW": "內連",
+      "ko": "내부",
+      "ja": "内部"
+    },
+    "Connected to %1": {
+      "zh_CN": "已连接 %1",
+      "zh_TW": "已連線 %1",
+      "ko": "%1에 연결됨",
+      "ja": "%1 に接続済み"
+    },
+    "Connected": {
+      "zh_CN": "已连接",
+      "zh_TW": "已連線",
+      "ko": "연결됨",
+      "ja": "接続済み"
+    },
+    "Not connected": {
+      "zh_CN": "未连接",
+      "zh_TW": "未連線",
+      "ko": "연결 안 됨",
+      "ja": "未接続"
+    },
+    "Internal connection": {
+      "zh_CN": "内部连接",
+      "zh_TW": "內部連線",
+      "ko": "내부 연결",
+      "ja": "内部接続"
+    },
+    "Open system network settings": {
+      "zh_CN": "打开系统网络设置",
+      "zh_TW": "開啟系統網路設定",
+      "ko": "시스템 네트워크 설정 열기",
+      "ja": "システムのネットワーク設定を開く"
+    },
+    "Instance name": {
+      "zh_CN": "实例名",
+      "zh_TW": "實例名",
+      "ko": "인스턴스 이름",
+      "ja": "インスタンス名"
+    },
+    "Window text only; the log stays English": {
+      "zh_CN": "只换窗口文字，日志始终英文",
+      "zh_TW": "只換視窗文字，日誌始終英文",
+      "ko": "창 글자만 바뀜, 로그는 영어",
+      "ja": "ウィンドウの文字のみ、ログは英語のまま"
+    },
+    "Takes effect on the next launch": {
+      "zh_CN": "下次启动游戏时生效",
+      "zh_TW": "下次啟動遊戲時生效",
+      "ko": "다음 실행부터 적용",
+      "ja": "次回起動から反映"
+    },
+    "Re-reads every folder on open": {
+      "zh_CN": "打开窗口时重读全部目录",
+      "zh_TW": "開啟視窗時重讀全部目錄",
+      "ko": "창을 열 때 모든 폴더를 다시 읽음",
+      "ja": "起動時に全フォルダーを読み直す"
+    },
+    "Screenshots, saves and run files": {
+      "zh_CN": "截图、存档与运行文件",
+      "zh_TW": "截圖、存檔與執行檔案",
+      "ko": "스크린샷·세이브·실행 파일",
+      "ja": "スクリーンショット・セーブ・実行ファイル"
+    },
+    "The file the key mapping page edits": {
+      "zh_CN": "按键映射页编辑的文件",
+      "zh_TW": "按鍵對應頁編輯的檔案",
+      "ko": "키 매핑 페이지가 편집하는 파일",
+      "ja": "キー割り当てページが編集するファイル"
+    },
+    "Import .sf2, or bundle several into one": {
+      "zh_CN": "导入 .sf2，或把多个打包成一个",
+      "zh_TW": "匯入 .sf2，或把多個打包成一個",
+      "ko": ".sf2 가져오기, 또는 여러 개를 하나로 묶기",
+      "ja": ".sf2 を取り込むか、複数を1つにまとめる"
+    },
+    "How game audio is decoded": {
+      "zh_CN": "游戏音频的解码方式",
+      "zh_TW": "遊戲音訊的解碼方式",
+      "ko": "게임 오디오 해독 방식",
+      "ja": "ゲーム音声のデコード方式"
+    },
+    "Bold and large stay on the system face": {
+      "zh_CN": "粗体与大号仍用系统字体",
+      "zh_TW": "粗體與大號仍用系統字型",
+      "ko": "굵게·큰 글자는 시스템 글꼴",
+      "ja": "太字と大サイズはシステム書体"
+    },
+    "Direct: this machine. Internal: only here. Off: no radio": {
+      "zh_CN": "直连用本机网络，内连只在内部，禁止＝无无线",
+      "zh_TW": "直連用本機網路，內連只在內部，禁止＝無無線",
+      "ko": "직접: 이 PC. 내부: 여기만. 끔: 무선 없음",
+      "ja": "直接：この PC。内部：内部のみ。オフ：無線なし"
+    },
+    "Direct: paired devices. Internal: only here. Off: no radio": {
+      "zh_CN": "直连用已配对设备，内连只在内部，禁止＝无无线",
+      "zh_TW": "直連用已配對裝置，內連只在內部，禁止＝無無線",
+      "ko": "직접: 페어링 기기. 내부: 여기만. 끔: 무선 없음",
+      "ja": "直接：ペアリング済み。内部：内部のみ。オフ：無線なし"
+    },
+    "Chosen in the system; passed on to the game": {
+      "zh_CN": "在系统里选，这里只转告游戏",
+      "zh_TW": "在系統裡選，這裡只轉告遊戲",
+      "ko": "시스템에서 선택, 게임에 전달만",
+      "ja": "システムで選び、ゲームに伝えるだけ"
+    },
+    "127.0.0.1; only this machine's instances": {
+      "zh_CN": "127.0.0.1，仅本机实例互通",
+      "zh_TW": "127.0.0.1，僅本機實例互通",
+      "ko": "127.0.0.1, 이 PC의 인스턴스만",
+      "ja": "127.0.0.1、この PC のインスタンスのみ"
+    },
+    "Another instance reaches it on the same port": {
+      "zh_CN": "另一实例连同端口即可到达",
+      "zh_TW": "另一實例連同埠即可到達",
+      "ko": "다른 인스턴스가 같은 포트로 접속",
+      "ja": "別インスタンスが同じポートで届く"
+    },
+    "The game sees no Wi-Fi": {
+      "zh_CN": "游戏会认为没有 Wi-Fi",
+      "zh_TW": "遊戲會認為沒有 Wi-Fi",
+      "ko": "게임에는 Wi-Fi가 없는 것으로 보임",
+      "ja": "ゲームには Wi-Fi なしと伝える"
+    },
+    "From the system; passed on to the game": {
+      "zh_CN": "来自系统设置，这里只转告游戏",
+      "zh_TW": "來自系統設定，這裡只轉告遊戲",
+      "ko": "시스템 설정에서 가져와 게임에 전달",
+      "ja": "システム設定から取得しゲームに伝える"
+    },
+    "Adapter QuoinHLE; stays local": {
+      "zh_CN": "适配器 QuoinHLE，只在本机内部",
+      "zh_TW": "適配器 QuoinHLE，只在本機內部",
+      "ko": "어댑터 QuoinHLE, 내부에만",
+      "ja": "アダプター QuoinHLE、内部のみ"
+    },
+    "The game sees no Bluetooth": {
+      "zh_CN": "游戏会认为没有蓝牙",
+      "zh_TW": "遊戲會認為沒有藍牙",
+      "ko": "게임에는 블루투스가 없는 것으로 보임",
+      "ja": "ゲームには Bluetooth なしと伝える"
+    },
+    "Saved; restart to apply": {
+      "zh_CN": "已保存，重启后生效",
+      "zh_TW": "已儲存，重新啟動後生效",
+      "ko": "저장됨, 재시작 후 적용",
+      "ja": "保存しました。再起動で反映"
+    },
+    "Game library": {
+      "zh_CN": "游戏库",
+      "zh_TW": "遊戲庫",
+      "ko": "게임 라이브러리",
+      "ja": "ゲームライブラリ"
+    },
+    "Folder": {
+      "zh_CN": "文件夹",
+      "zh_TW": "資料夾",
+      "ko": "폴더",
+      "ja": "フォルダー"
+    },
+    "Where the library looks for packs": {
+      "zh_CN": "游戏库查找包的位置",
+      "zh_TW": "遊戲庫尋找包的位置",
+      "ko": "라이브러리가 팩을 찾는 위치",
+      "ja": "ライブラリがパッケージを探す場所"
+    },
+    "Change…": {
+      "zh_CN": "更改…",
+      "zh_TW": "變更…",
+      "ko": "변경…",
+      "ja": "変更…"
+    },
+    "Use default": {
+      "zh_CN": "用默认",
+      "zh_TW": "用預設",
+      "ko": "기본값 사용",
+      "ja": "既定を使う"
+    }
+  },
+  "Bridge": {
+    "Built-in handset": {
+      "zh_CN": "内置机型",
+      "zh_TW": "內建機型",
+      "ko": "내장 기기",
+      "ja": "内蔵機種"
+    },
+    "Built-in tone tables": {
+      "zh_CN": "内置音色表",
+      "zh_TW": "內建音色表",
+      "ko": "내장 음색표",
+      "ja": "内蔵音色テーブル"
+    },
+    "System font": {
+      "zh_CN": "系统字体",
+      "zh_TW": "系統字型",
+      "ko": "시스템 글꼴",
+      "ja": "システムフォント"
+    },
+    "built-in": {
+      "zh_CN": "内置",
+      "zh_TW": "內建",
+      "ko": "내장",
+      "ja": "内蔵"
+    },
+    "device profile": {
+      "zh_CN": "设备档案",
+      "zh_TW": "裝置檔案",
+      "ko": "기기 프로필",
+      "ja": "デバイスプロファイル"
+    }
+  },
+  "SoundBankView": {
+    "Back": {
+      "zh_CN": "返回",
+      "zh_TW": "返回",
+      "ko": "뒤로",
+      "ja": "戻る"
+    },
+    "Import…": {
+      "zh_CN": "导入…",
+      "zh_TW": "匯入…",
+      "ko": "가져오기…",
+      "ja": "読み込む…"
+    },
+    "Import a bundle…": {
+      "zh_CN": "导入压缩包…",
+      "zh_TW": "匯入壓縮檔…",
+      "ko": "압축 파일 가져오기…",
+      "ja": "バンドルを読み込む…"
+    },
+    "Export the bundle…": {
+      "zh_CN": "导出压缩包…",
+      "zh_TW": "匯出壓縮檔…",
+      "ko": "압축 파일 내보내기…",
+      "ja": "バンドルを書き出す…"
+    },
+    "Built in": {
+      "zh_CN": "内置",
+      "zh_TW": "內建",
+      "ko": "내장",
+      "ja": "内蔵"
+    },
+    "Remove": {
+      "zh_CN": "移除",
+      "zh_TW": "移除",
+      "ko": "삭제",
+      "ja": "削除"
+    },
+    "Using the built-in tone tables": {
+      "zh_CN": "已改用内置音色表",
+      "zh_TW": "已改用內建音色表",
+      "ko": "내장 음색표를 사용합니다",
+      "ja": "内蔵音色テーブルを使用します"
+    },
+    "Using %1": {
+      "zh_CN": "正在使用 %1",
+      "zh_TW": "正在使用 %1",
+      "ko": "%1 사용 중",
+      "ja": "%1 を使用中"
+    },
+    "Imported %1 file(s)": {
+      "zh_CN": "已导入 %1 个文件",
+      "zh_TW": "已匯入 %1 個檔案",
+      "ko": "%1개 파일을 가져왔습니다",
+      "ja": "%1 件を読み込みました"
+    },
+    "Nothing was imported": {
+      "zh_CN": "没有导入任何文件",
+      "zh_TW": "沒有匯入任何檔案",
+      "ko": "가져온 파일이 없습니다",
+      "ja": "読み込んだファイルはありません"
+    },
+    "Imported %1 file(s) from the bundle": {
+      "zh_CN": "已从压缩包导入 %1 个文件",
+      "zh_TW": "已從壓縮檔匯入 %1 個檔案",
+      "ko": "압축 파일에서 %1개를 가져왔습니다",
+      "ja": "バンドルから %1 件を読み込みました"
+    },
+    "The bundle could not be read": {
+      "zh_CN": "无法读取该压缩包",
+      "zh_TW": "無法讀取該壓縮檔",
+      "ko": "압축 파일을 읽을 수 없습니다",
+      "ja": "バンドルを読み取れません"
+    },
+    "Exported %1 bank(s)": {
+      "zh_CN": "已导出 %1 个音色库",
+      "zh_TW": "已匯出 %1 個音色庫",
+      "ko": "뱅크 %1개를 내보냈습니다",
+      "ja": "%1 件のバンクを書き出しました"
+    },
+    "Nothing was exported": {
+      "zh_CN": "没有导出任何内容",
+      "zh_TW": "沒有匯出任何內容",
+      "ko": "내보낸 항목이 없습니다",
+      "ja": "書き出した項目はありません"
+    },
+    "Removed %1": {
+      "zh_CN": "已移除 %1",
+      "zh_TW": "已移除 %1",
+      "ko": "%1을(를) 삭제했습니다",
+      "ja": "%1 を削除しました"
+    },
+    "Import sound banks": {
+      "zh_CN": "导入音色库",
+      "zh_TW": "匯入音色庫",
+      "ko": "사운드 뱅크 가져오기",
+      "ja": "サウンドバンクを読み込む"
+    },
+    "Sound banks (*.sf2)": {
+      "zh_CN": "音色库 (*.sf2)",
+      "zh_TW": "音色庫 (*.sf2)",
+      "ko": "사운드 뱅크 (*.sf2)",
+      "ja": "サウンドバンク (*.sf2)"
+    },
+    "All files (*)": {
+      "zh_CN": "所有文件 (*)",
+      "zh_TW": "所有檔案 (*)",
+      "ko": "모든 파일 (*)",
+      "ja": "すべてのファイル (*)"
+    },
+    "Import a bundle": {
+      "zh_CN": "导入压缩包",
+      "zh_TW": "匯入壓縮檔",
+      "ko": "압축 파일 가져오기",
+      "ja": "バンドルを読み込む"
+    },
+    "Sound-bank bundles (*.zip)": {
+      "zh_CN": "音色库压缩包 (*.zip)",
+      "zh_TW": "音色庫壓縮檔 (*.zip)",
+      "ko": "사운드 뱅크 압축 파일 (*.zip)",
+      "ja": "サウンドバンクのバンドル (*.zip)"
+    },
+    "Export the bundle": {
+      "zh_CN": "导出压缩包",
+      "zh_TW": "匯出壓縮檔",
+      "ko": "압축 파일 내보내기",
+      "ja": "バンドルを書き出す"
+    },
+    "Export": {
+      "zh_CN": "导出",
+      "zh_TW": "匯出",
+      "ko": "내보내기",
+      "ja": "書き出す"
+    },
+    "Export the bank": {
+      "zh_CN": "导出音色库",
+      "zh_TW": "匯出音色庫",
+      "ko": "사운드 뱅크 내보내기",
+      "ja": "サウンドバンクを書き出す"
+    },
+    "Exported %1": {
+      "zh_CN": "已导出到 %1",
+      "zh_TW": "已匯出到 %1",
+      "ko": "%1(으)로 내보냈습니다",
+      "ja": "%1 に書き出しました"
+    },
+    "Pick the bank to play, or bundle files for another machine": {
+      "zh_CN": "选播放用的音色库，或打包带到别的机器",
+      "zh_TW": "選播放用的音色庫，或打包帶到別的機器",
+      "ko": "재생할 뱅크 선택, 또는 다른 기기로 가져갈 파일 묶기",
+      "ja": "再生するバンクを選ぶか、他の機体へ持っていくファイルをまとめる"
+    }
+  },
+  "FontView": {
+    "%1 is not a font this build can read": {
+      "zh_CN": "%1 不是本版本能读取的字体",
+      "zh_TW": "%1 不是本版本能讀取的字型",
+      "ko": "%1은(는) 이 빌드에서 읽을 수 없는 글꼴입니다",
+      "ja": "%1 はこのビルドで読めないフォントです"
+    },
+    "%1 px": {
+      "zh_CN": "%1 px",
+      "zh_TW": "%1 px",
+      "ko": "%1 px",
+      "ja": "%1 px"
+    },
+    "All files (*)": {
+      "zh_CN": "所有文件 (*)",
+      "zh_TW": "所有檔案 (*)",
+      "ko": "모든 파일 (*)",
+      "ja": "すべてのファイル (*)"
+    },
+    "Back": {
+      "zh_CN": "返回",
+      "zh_TW": "返回",
+      "ko": "뒤로",
+      "ja": "戻る"
+    },
+    "Built in": {
+      "zh_CN": "内置",
+      "zh_TW": "內建",
+      "ko": "내장",
+      "ja": "内蔵"
+    },
+    "Converting %1 font(s)…": {
+      "zh_CN": "正在转换 %1 个字体…",
+      "zh_TW": "正在轉換 %1 個字型…",
+      "ko": "%1개 글꼴 변환 중…",
+      "ja": "%1 個のフォントを変換中…"
+    },
+    "Export": {
+      "zh_CN": "导出",
+      "zh_TW": "匯出",
+      "ko": "내보내기",
+      "ja": "書き出し"
+    },
+    "Export the bundle": {
+      "zh_CN": "导出压缩包",
+      "zh_TW": "匯出壓縮包",
+      "ko": "묶음 내보내기",
+      "ja": "まとめて書き出し"
+    },
+    "Export the bundle…": {
+      "zh_CN": "导出压缩包…",
+      "zh_TW": "匯出壓縮包…",
+      "ko": "묶음 내보내기…",
+      "ja": "まとめて書き出し…"
+    },
+    "Export the font": {
+      "zh_CN": "导出字体",
+      "zh_TW": "匯出字型",
+      "ko": "글꼴 내보내기",
+      "ja": "フォントを書き出し"
+    },
+    "Exported %1": {
+      "zh_CN": "已导出到 %1",
+      "zh_TW": "已匯出至 %1",
+      "ko": "%1(으)로 내보냈습니다",
+      "ja": "%1 に書き出しました"
+    },
+    "Exported %1 font(s)": {
+      "zh_CN": "已导出 %1 个字体",
+      "zh_TW": "已匯出 %1 個字型",
+      "ko": "글꼴 %1개를 내보냈습니다",
+      "ja": "%1 個のフォントを書き出しました"
+    },
+    "Font bundles (*.zip)": {
+      "zh_CN": "字体压缩包 (*.zip)",
+      "zh_TW": "字型壓縮包 (*.zip)",
+      "ko": "글꼴 묶음 (*.zip)",
+      "ja": "フォントのまとめ (*.zip)"
+    },
+    "Fonts (*.bbf)": {
+      "zh_CN": "字体 (*.bbf)",
+      "zh_TW": "字型 (*.bbf)",
+      "ko": "글꼴 (*.bbf)",
+      "ja": "フォント (*.bbf)"
+    },
+    "Import a bundle…": {
+      "zh_CN": "导入压缩包…",
+      "zh_TW": "匯入壓縮包…",
+      "ko": "묶음 가져오기…",
+      "ja": "まとめて読み込み…"
+    },
+    "Import a font bundle": {
+      "zh_CN": "导入字体压缩包",
+      "zh_TW": "匯入字型壓縮包",
+      "ko": "글꼴 묶음 가져오기",
+      "ja": "フォントのまとめを読み込み"
+    },
+    "Import fonts": {
+      "zh_CN": "导入字体",
+      "zh_TW": "匯入字型",
+      "ko": "글꼴 가져오기",
+      "ja": "フォントを読み込み"
+    },
+    "Imported %1 file(s) from the bundle": {
+      "zh_CN": "从压缩包导入 %1 个文件",
+      "zh_TW": "從壓縮包匯入 %1 個檔案",
+      "ko": "묶음에서 %1개 파일을 가져왔습니다",
+      "ja": "まとめから %1 個のファイルを読み込みました"
+    },
+    "Imported %1 font(s)": {
+      "zh_CN": "已导入 %1 个字体",
+      "zh_TW": "已匯入 %1 個字型",
+      "ko": "글꼴 %1개를 가져왔습니다",
+      "ja": "%1 個のフォントを読み込みました"
+    },
+    "Import…": {
+      "zh_CN": "导入…",
+      "zh_TW": "匯入…",
+      "ko": "가져오기…",
+      "ja": "読み込み…"
+    },
+    "Nothing was exported": {
+      "zh_CN": "没有导出任何内容",
+      "zh_TW": "沒有匯出任何內容",
+      "ko": "내보낸 것이 없습니다",
+      "ja": "書き出したものはありません"
+    },
+    "Nothing was imported": {
+      "zh_CN": "没有导入任何内容",
+      "zh_TW": "沒有匯入任何內容",
+      "ko": "가져온 것이 없습니다",
+      "ja": "読み込んだものはありません"
+    },
+    "Remove": {
+      "zh_CN": "移除",
+      "zh_TW": "移除",
+      "ko": "제거",
+      "ja": "削除"
+    },
+    "Removed %1": {
+      "zh_CN": "已移除 %1",
+      "zh_TW": "已移除 %1",
+      "ko": "%1을(를) 제거했습니다",
+      "ja": "%1 を削除しました"
+    },
+    "The bundle could not be read": {
+      "zh_CN": "无法读取该压缩包",
+      "zh_TW": "無法讀取該壓縮包",
+      "ko": "묶음을 읽을 수 없습니다",
+      "ja": "まとめを読み込めませんでした"
+    },
+    "Unreadable": {
+      "zh_CN": "无法读取",
+      "zh_TW": "無法讀取",
+      "ko": "읽을 수 없음",
+      "ja": "読み込み不可"
+    },
+    "Using %1": {
+      "zh_CN": "正在使用 %1",
+      "zh_TW": "正在使用 %1",
+      "ko": "%1 사용 중",
+      "ja": "%1 を使用中"
+    },
+    "Using the system font": {
+      "zh_CN": "正在使用系统字体",
+      "zh_TW": "正在使用系統字型",
+      "ko": "시스템 글꼴 사용 중",
+      "ja": "システムフォントを使用中"
+    },
+    "Fonts (*.bbf *.ttf *.otf *.ttc)": {
+      "zh_CN": "字体 (*.bbf *.ttf *.otf)",
+      "zh_TW": "字型 (*.bbf *.ttf *.otf)",
+      "ko": "글꼴 (*.bbf *.ttf *.otf)",
+      "ja": "フォント (*.bbf *.ttf *.otf)"
+    },
+    "Pick a face, or import .bbf/.ttf": {
+      "zh_CN": "选字体，或导入 .bbf/.ttf",
+      "zh_TW": "選字型，或匯入 .bbf/.ttf",
+      "ko": "글꼴 선택 또는 .bbf/.ttf 가져오기",
+      "ja": "書体を選ぶか .bbf/.ttf を取り込む"
+    },
+    "Latin-only faces leave CJK text blank": {
+      "zh_CN": "只有拉丁字母的字体会让中日文空白",
+      "zh_TW": "只有拉丁字母的字型會讓中日文空白",
+      "ko": "라틴 전용 글꼴은 한자·가나가 빈칸이 됨",
+      "ja": "ラテン文字のみの書体は中日韓が空白になる"
+    },
+    "Imported %1; %2 unreadable": {
+      "zh_CN": "已导入 %1 个，%2 个读不了",
+      "zh_TW": "已匯入 %1 個，%2 個讀不了",
+      "ko": "%1개 가져옴, %2개 읽지 못함",
+      "ja": "%1 件取り込み、%2 件は読めません"
+    }
+  },
+  "HandsetView": {
+    "All": {
+      "zh_CN": "全部",
+      "zh_TW": "全部",
+      "ko": "전체",
+      "ja": "すべて"
+    },
+    "Apply firmware preset": {
+      "zh_CN": "按档案应用预设",
+      "zh_TW": "依檔案套用預設",
+      "ko": "프로필 프리셋 적용",
+      "ja": "プロファイルのプリセットを適用"
+    },
+    "Built-in": {
+      "zh_CN": "内置",
+      "zh_TW": "內建",
+      "ko": "내장",
+      "ja": "内蔵"
+    },
+    "Built-in handset": {
+      "zh_CN": "内置机型",
+      "zh_TW": "內建機型",
+      "ko": "내장 기기",
+      "ja": "内蔵端末"
+    },
+    "Cancel": {
+      "zh_CN": "取消",
+      "zh_TW": "取消",
+      "ko": "취소",
+      "ja": "キャンセル"
+    },
+    "Carrier": {
+      "zh_CN": "运营商",
+      "zh_TW": "電信商",
+      "ko": "통신사",
+      "ja": "キャリア"
+    },
+    "Chip": {
+      "zh_CN": "芯片",
+      "zh_TW": "晶片",
+      "ko": "칩",
+      "ja": "チップ"
+    },
+    "Colour depth": {
+      "zh_CN": "色深",
+      "zh_TW": "色深",
+      "ko": "색 심도",
+      "ja": "色深度"
+    },
+    "Copied to %1": {
+      "zh_CN": "已复制为 %1",
+      "zh_TW": "已複製為 %1",
+      "ko": "%1(으)로 복사했습니다",
+      "ja": "%1 にコピーしました"
+    },
+    "Copy": {
+      "zh_CN": "复制",
+      "zh_TW": "複製",
+      "ko": "복사",
+      "ja": "複製"
+    },
+    "Could not write the file": {
+      "zh_CN": "写入失败",
+      "zh_TW": "寫入失敗",
+      "ko": "파일을 쓸 수 없습니다",
+      "ja": "ファイルを書き込めません"
+    },
+    "Delete": {
+      "zh_CN": "删除",
+      "zh_TW": "刪除",
+      "ko": "삭제",
+      "ja": "削除"
+    },
+    "Deleted %1": {
+      "zh_CN": "已删除 %1",
+      "zh_TW": "已刪除 %1",
+      "ko": "%1 을(를) 삭제했습니다",
+      "ja": "%1 を削除しました"
+    },
+    "Edit document": {
+      "zh_CN": "编辑档案",
+      "zh_TW": "編輯檔案",
+      "ko": "프로필 편집",
+      "ja": "プロファイルを編集"
+    },
+    "Edit profile": {
+      "zh_CN": "编辑档案",
+      "zh_TW": "編輯檔案",
+      "ko": "프로필 편집",
+      "ja": "プロファイルを編集"
+    },
+    "Firmware preset applied: %1 / %2": {
+      "zh_CN": "已应用预设：%1 / %2",
+      "zh_TW": "已套用預設：%1 / %2",
+      "ko": "프리셋 적용: %1 / %2",
+      "ja": "プリセットを適用しました: %1 / %2"
+    },
+    "Firmware this window answers as": {
+      "zh_CN": "本窗口答复的固件",
+      "zh_TW": "本視窗回覆的韌體",
+      "ko": "이 창이 응답하는 펌웨어",
+      "ja": "このウィンドウが応答するファームウェア"
+    },
+    "Fonts": {
+      "zh_CN": "字体",
+      "zh_TW": "字型",
+      "ko": "글꼴",
+      "ja": "フォント"
+    },
+    "Handset": {
+      "zh_CN": "掌机",
+      "zh_TW": "掌機",
+      "ko": "휴대기기",
+      "ja": "端末"
+    },
+    "Handset profiles (*.json)": {
+      "zh_CN": "手机构档案 (*.json)",
+      "zh_TW": "手機構檔案 (*.json)",
+      "ko": "기기 프로필 (*.json)",
+      "ja": "端末プロファイル (*.json)"
+    },
+    "Import": {
+      "zh_CN": "导入",
+      "zh_TW": "匯入",
+      "ko": "가져오기",
+      "ja": "インポート"
+    },
+    "Import a handset profile": {
+      "zh_CN": "导入手机构档案",
+      "zh_TW": "匯入手機構檔案",
+      "ko": "기기 프로필 가져오기",
+      "ja": "端末プロファイルをインポート"
+    },
+    "Imported %1": {
+      "zh_CN": "已导入 %1",
+      "zh_TW": "已匯入 %1",
+      "ko": "%1 을(를) 가져왔습니다",
+      "ja": "%1 をインポートしました"
+    },
+    "KDDI · 3.1.2": {
+      "zh_CN": "KDDI · 3.1.2",
+      "zh_TW": "KDDI · 3.1.2",
+      "ko": "KDDI · 3.1.2",
+      "ja": "KDDI · 3.1.2"
+    },
+    "KTF · 1.2.3": {
+      "zh_CN": "KTF · 1.2.3",
+      "zh_TW": "KTF · 1.2.3",
+      "ko": "KTF · 1.2.3",
+      "ja": "KTF · 1.2.3"
+    },
+    "Maker": {
+      "zh_CN": "厂商",
+      "zh_TW": "廠商",
+      "ko": "제조사",
+      "ja": "メーカー"
+    },
+    "Mine": {
+      "zh_CN": "我的",
+      "zh_TW": "我的",
+      "ko": "내 것",
+      "ja": "自分の"
+    },
+    "Model": {
+      "zh_CN": "机型",
+      "zh_TW": "機型",
+      "ko": "모델",
+      "ja": "機種"
+    },
+    "New": {
+      "zh_CN": "新建",
+      "zh_TW": "新建",
+      "ko": "새로 만들기",
+      "ja": "新規"
+    },
+    "New profile": {
+      "zh_CN": "新建档案",
+      "zh_TW": "新建檔案",
+      "ko": "새 프로필",
+      "ja": "新規プロファイル"
+    },
+    "No handset profiles are visible": {
+      "zh_CN": "没有可用的手机构档案",
+      "zh_TW": "沒有可用的手機構檔案",
+      "ko": "사용할 수 있는 기기 프로필이 없습니다",
+      "ja": "利用できる端末プロファイルがありません"
+    },
+    "No model name": {
+      "zh_CN": "未命名机型",
+      "zh_TW": "未命名機型",
+      "ko": "모델 이름 없음",
+      "ja": "機種名なし"
+    },
+    "No profile matches this filter": {
+      "zh_CN": "没有匹配的档案",
+      "zh_TW": "沒有符合的檔案",
+      "ko": "조건에 맞는 프로필이 없습니다",
+      "ja": "条件に合うプロファイルがありません"
+    },
+    "Nothing selected": {
+      "zh_CN": "未选择",
+      "zh_TW": "未選擇",
+      "ko": "선택 없음",
+      "ja": "未選択"
+    },
+    "Open the profile folder": {
+      "zh_CN": "打开档案文件夹",
+      "zh_TW": "開啟檔案資料夾",
+      "ko": "프로필 폴더 열기",
+      "ja": "プロファイルフォルダーを開く"
+    },
+    "Platform": {
+      "zh_CN": "平台版本",
+      "zh_TW": "平台版本",
+      "ko": "플랫폼",
+      "ja": "プラットフォーム"
+    },
+    "Save": {
+      "zh_CN": "保存",
+      "zh_TW": "儲存",
+      "ko": "저장",
+      "ja": "保存"
+    },
+    "Saved %1": {
+      "zh_CN": "已保存 %1",
+      "zh_TW": "已儲存 %1",
+      "ko": "%1 저장됨",
+      "ja": "%1 を保存しました"
+    },
+    "Screen": {
+      "zh_CN": "屏幕",
+      "zh_TW": "螢幕",
+      "ko": "화면",
+      "ja": "画面"
+    },
+    "Search a model or a file name": {
+      "zh_CN": "搜索机型或文件名",
+      "zh_TW": "搜尋機型或檔名",
+      "ko": "모델 또는 파일 이름 검색",
+      "ja": "機種名またはファイル名を検索"
+    },
+    "Shipped": {
+      "zh_CN": "随包",
+      "zh_TW": "隨包",
+      "ko": "동봉",
+      "ja": "同梱"
+    },
+    "Subscriber": {
+      "zh_CN": "用户编号",
+      "zh_TW": "用戶編號",
+      "ko": "가입자 번호",
+      "ja": "加入者番号"
+    },
+    "Text encoding": {
+      "zh_CN": "文本编码",
+      "zh_TW": "文字編碼",
+      "ko": "텍스트 인코딩",
+      "ja": "テキストエンコーディング"
+    },
+    "This window now plays as %1": {
+      "zh_CN": "本窗口现在以 %1 运行",
+      "zh_TW": "本視窗現在以 %1 執行",
+      "ko": "이 창은 이제 %1(으)로 실행합니다",
+      "ja": "このウィンドウは %1 として動作します"
+    },
+    "Use as this window's handset": {
+      "zh_CN": "设为本窗口的机型",
+      "zh_TW": "設為本視窗的機型",
+      "ko": "이 창의 기기로 설정",
+      "ja": "このウィンドウの端末に設定"
+    },
+    "saved under your profiles": {
+      "zh_CN": "保存到你的档案目录",
+      "zh_TW": "儲存到你的檔案目錄",
+      "ko": "프로필 폴더에 저장됩니다",
+      "ja": "プロファイルフォルダーに保存されます"
+    },
+    "the built-in handset": {
+      "zh_CN": "内置机型",
+      "zh_TW": "內建機型",
+      "ko": "내장 기기",
+      "ja": "内蔵端末"
+    },
+    "The reader checks the document before anything is written": {
+      "zh_CN": "写入前先由读取器校验文档",
+      "zh_TW": "寫入前先由讀取器校驗文件",
+      "ko": "기록 전에 리더가 문서를 검사합니다",
+      "ja": "書き込む前にリーダーが文書を検証します"
+    },
+    "Paid-content authorization": {
+      "zh_CN": "付费内容授权",
+      "zh_TW": "付費內容授權",
+      "ko": "유료 콘텐츠 인증",
+      "ja": "有料コンテンツの認証"
+    },
+    "Profile": {
+      "zh_CN": "档案",
+      "zh_TW": "檔案",
+      "ko": "프로필",
+      "ja": "プロファイル"
+    },
+    "None (reference behaviour)": {
+      "zh_CN": "无（参考行为）",
+      "zh_TW": "無（參考行為）",
+      "ko": "없음 (기준 동작)",
+      "ja": "なし（リファレンス動作）"
+    },
+    "%1 · default %2 · %3 titles": {
+      "zh_CN": "%1 · 默认 %2 · %3 个条目",
+      "zh_TW": "%1 · 預設 %2 · %3 個項目",
+      "ko": "%1 · 기본 %2 · %3개 항목",
+      "ja": "%1 · 既定 %2 · %3 件"
+    },
+    "This profile is no longer on disk": {
+      "zh_CN": "这个档案已不在磁盘上",
+      "zh_TW": "這個檔案已不在磁碟上",
+      "ko": "이 프로필은 더 이상 디스크에 없습니다",
+      "ja": "このプロファイルはディスク上にありません"
+    },
+    "Edit": {
+      "zh_CN": "编辑",
+      "zh_TW": "編輯",
+      "ko": "편집",
+      "ja": "編集"
+    },
+    "New authorization profile": {
+      "zh_CN": "新建授权档案",
+      "zh_TW": "新增授權檔案",
+      "ko": "새 인증 프로필",
+      "ja": "認証プロファイルを新規作成"
+    },
+    "Edit authorization profile": {
+      "zh_CN": "编辑授权档案",
+      "zh_TW": "編輯授權檔案",
+      "ko": "인증 프로필 편집",
+      "ja": "認証プロファイルを編集"
+    },
+    "This window now authorizes from %1": {
+      "zh_CN": "本窗口现在按 %1 授权",
+      "zh_TW": "本視窗現在依 %1 授權",
+      "ko": "이 창은 이제 %1 에서 인증합니다",
+      "ja": "このウィンドウは %1 で認証します"
+    },
+    "Form": {
+      "zh_CN": "表单",
+      "zh_TW": "表單",
+      "ko": "양식",
+      "ja": "フォーム"
+    },
+    "JSON": {
+      "zh_CN": "JSON",
+      "zh_TW": "JSON",
+      "ko": "JSON",
+      "ja": "JSON"
+    },
+    "kddi- presets KDDI 3.1.2, ktf- presets KTF 1.2.3, anything else stays auto": {
+      "zh_CN": "kddi- 预设 KDDI 3.1.2，ktf- 预设 KTF 1.2.3，其余 auto",
+      "zh_TW": "kddi- 預設 KDDI 3.1.2，ktf- 預設 KTF 1.2.3，其餘 auto",
+      "ko": "kddi- 는 KDDI 3.1.2, ktf- 는 KTF 1.2.3, 나머지는 auto",
+      "ja": "kddi- は KDDI 3.1.2、ktf- は KTF 1.2.3、他は auto"
+    },
+    "Applies to the next launch": {
+      "zh_CN": "改动下次启动生效",
+      "zh_TW": "改動下次啟動生效",
+      "ko": "다음 실행부터 적용",
+      "ja": "次回起動から反映"
+    },
+    "Screen, fonts and private classes from the profile; firmware from generation and carrier": {
+      "zh_CN": "屏幕、字体与私有类来自档案；固件来自平台版本与运营商",
+      "zh_TW": "螢幕、字型與私有類別來自檔案；韌體來自平台版本與電信商",
+      "ko": "화면·글꼴·전용 클래스는 프로필, 펌웨어는 세대와 통신사",
+      "ja": "画面・書体・専用クラスはプロファイル、ファームは世代と通信事業者"
+    },
+    "No profile: paid content is refused, as without a subscription": {
+      "zh_CN": "未选档案：付费内容按未订阅处理",
+      "zh_TW": "未選檔案：付費內容按未訂閱處理",
+      "ko": "프로필 없음: 유료 콘텐츠는 구독 없는 실기처럼 거부",
+      "ja": "プロファイルなし：有料コンテンツは購読なしの実機同様に拒否"
+    },
+    "Names the titles it may open and the subscriber; not a key, not a store": {
+      "zh_CN": "只写明可开哪些游戏与订阅者，不是密钥，也不连商店",
+      "zh_TW": "只寫明可開哪些遊戲與訂閱者，不是金鑰，也不連商店",
+      "ko": "열 수 있는 게임과 구독자만 적음. 키도 상점 연결도 아님",
+      "ja": "開けるゲームと購読者だけを記す。鍵でもストア接続でもない"
+    }
+  },
+  "DeviceFields": {
+    "This document does not read as JSON; edit it in the JSON tab": {
+      "zh_CN": "这个文档读不成 JSON，请到 JSON 页签里编辑",
+      "zh_TW": "這份文件讀不成 JSON，請到 JSON 頁籤裡編輯",
+      "ko": "이 문서를 JSON 으로 읽을 수 없습니다. JSON 탭에서 편집하십시오",
+      "ja": "この文書は JSON として読めません。JSON タブで編集してください"
+    }
+  },
+  "GameCard": {
+    "Library": {
+      "zh_CN": "库",
+      "zh_TW": "庫",
+      "ko": "라이브러리",
+      "ja": "ライブラリ"
+    }
+  }
+}

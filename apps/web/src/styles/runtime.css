@@ -1,0 +1,501 @@
+/* Runtime layout and guest input geometry. Visual chrome lives in app.css. */
+.game-viewport { position: relative; flex-shrink: 0; }
+.game-viewport canvas { position: absolute; top: 50%; left: 50%; max-width: none; max-height: none; transform-origin: center; }
+.fullscreen-actions { position: absolute; top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); z-index: 30; display: flex; gap: 8px; }
+.fullscreen-actions button { min-height: 37px; color: var(--text); background: var(--panel); border: 1px solid var(--line); }
+.stage-wrap {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+      }
+      .stage-wrap:fullscreen {
+        background: #000;
+      }
+      .stage-wrap.hidden {
+        display: none;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        background: #000;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        outline: none;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .pad {
+        --pad-btn: calc(3.25rem * var(--pad-scale, 1));
+        --pad-gap: 0.12rem;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        touch-action: none;
+      }
+      .pad .cluster {
+        position: absolute;
+        display: grid;
+        gap: var(--pad-gap);
+        pointer-events: none;
+      }
+      .pad button {
+        pointer-events: auto;
+        width: var(--pad-btn);
+        height: var(--pad-btn);
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(26, 26, 32, 0.5);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        color: #ececf0;
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        opacity: var(--pad-opacity, 1);
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.08s ease, border-color 0.08s ease, filter 0.08s ease;
+      }
+      .pad button.pressed {
+        background: rgba(91, 200, 164, 0.62);
+        border-color: rgba(170, 245, 215, 0.9);
+        color: #08130f;
+        filter: brightness(1.12);
+      }
+      /* D-pad: a cross with a recessed hub where the four arms meet. */
+      .pad .dpad {
+        grid-template-columns: repeat(3, var(--pad-btn));
+        grid-template-rows: repeat(3, var(--pad-btn));
+        grid-template-areas:
+          ". up ."
+          "left hub right"
+          ". down .";
+      }
+      .pad .dpad .hub {
+        grid-area: hub;
+        align-self: center;
+        justify-self: center;
+        width: 70%;
+        height: 70%;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .pad .dpad button {
+        border-radius: 0.95rem;
+        background: rgba(26, 26, 32, 0.58);
+        font-size: 0.78rem;
+      }
+      .pad .dpad .up {
+        grid-area: up;
+      }
+      .pad .dpad .left {
+        grid-area: left;
+      }
+      .pad .dpad .down {
+        grid-area: down;
+      }
+      .pad .dpad .right {
+        grid-area: right;
+      }
+      /* Face buttons: a diamond - soft1 on top, soft2 left, OK right, back at the bottom. */
+      .pad .actions {
+        grid-template-columns: repeat(3, var(--pad-btn));
+        grid-template-rows: repeat(3, var(--pad-btn));
+        grid-template-areas:
+          ". soft1 ."
+          "soft2 . ok"
+          ". back .";
+      }
+      .pad .actions .soft1 {
+        grid-area: soft1;
+        font-size: 0.85rem;
+      }
+      .pad .actions .soft2 {
+        grid-area: soft2;
+        font-size: 0.85rem;
+      }
+      .pad .actions .ok {
+        grid-area: ok;
+        border-color: rgba(91, 200, 164, 0.7);
+        color: var(--accent);
+      }
+      .pad .actions .back {
+        grid-area: back;
+        font-size: 0.85rem;
+      }
+      /* The phone keypad panel sits under the picture instead of over it. */
+      .stage-wrap.in-play.with-keypad {
+        --kp-h: calc(19rem * var(--pad-scale, 1));
+        padding-bottom: calc(var(--kp-h) + env(safe-area-inset-bottom) + 0.3rem);
+      }
+      .keypad {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(var(--kp-h, 19rem) + env(safe-area-inset-bottom));
+        padding: 0.3rem 0.45rem calc(0.3rem + env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: repeat(5, 1fr);
+        gap: 0.22rem 0.28rem;
+        background: linear-gradient(to top, rgba(14, 14, 18, 0.97), rgba(14, 14, 18, 0.86));
+        border-top: 1px solid var(--line);
+        pointer-events: none;
+        touch-action: none;
+        opacity: var(--pad-opacity, 1);
+      }
+      .keypad button {
+        pointer-events: auto;
+        padding: 0;
+        border-radius: 0.65rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(34, 34, 42, 0.86);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        color: #ececf0;
+        font-weight: 600;
+        font-size: 1rem;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.07s ease, border-color 0.07s ease, filter 0.07s ease;
+      }
+      .keypad button.pressed {
+        background: rgba(91, 200, 164, 0.62);
+        border-color: rgba(170, 245, 215, 0.9);
+        color: #08130f;
+        filter: brightness(1.12);
+      }
+      .keypad .kp-soft {
+        font-size: 0.72rem;
+        letter-spacing: 0.03em;
+        color: #cfd2d8;
+      }
+      .keypad .kp-soft1 {
+        grid-area: 1 / 1 / 2 / 4;
+      }
+      .keypad .kp-soft2 {
+        grid-area: 1 / 4 / 2 / 7;
+      }
+      .keypad .kp-up {
+        grid-area: 2 / 2 / 3 / 3;
+        font-size: 0.8rem;
+      }
+      .keypad .kp-left {
+        grid-area: 3 / 1 / 4 / 2;
+        font-size: 0.8rem;
+      }
+      .keypad .kp-ok {
+        grid-area: 3 / 2 / 4 / 3;
+        border-color: rgba(91, 200, 164, 0.7);
+        color: var(--accent);
+        font-size: 0.9rem;
+      }
+      .keypad .kp-right {
+        grid-area: 3 / 3 / 4 / 4;
+        font-size: 0.8rem;
+      }
+      .keypad .kp-down {
+        grid-area: 4 / 2 / 5 / 3;
+        font-size: 0.8rem;
+      }
+      .keypad .kp-clear {
+        grid-area: 5 / 1 / 6 / 4;
+        font-size: 0.78rem;
+        color: #e6b9b9;
+      }
+      .keypad .kp-n1 {
+        grid-area: 2 / 4;
+      }
+      .keypad .kp-n2 {
+        grid-area: 2 / 5;
+      }
+      .keypad .kp-n3 {
+        grid-area: 2 / 6;
+      }
+      .keypad .kp-n4 {
+        grid-area: 3 / 4;
+      }
+      .keypad .kp-n5 {
+        grid-area: 3 / 5;
+      }
+      .keypad .kp-n6 {
+        grid-area: 3 / 6;
+      }
+      .keypad .kp-n7 {
+        grid-area: 4 / 4;
+      }
+      .keypad .kp-n8 {
+        grid-area: 4 / 5;
+      }
+      .keypad .kp-n9 {
+        grid-area: 4 / 6;
+      }
+      .keypad .kp-n0 {
+        grid-area: 5 / 5;
+      }
+      .keypad .kp-star {
+        grid-area: 5 / 4;
+      }
+      .keypad .kp-pound {
+        grid-area: 5 / 6;
+      }
+      .stage-wrap.in-play.with-keypad .player-hint {
+        bottom: calc(var(--kp-h, 19rem) + env(safe-area-inset-bottom) + 0.45rem);
+      }
+      @media (max-height: 480px) {
+        .pad {
+          --pad-btn: calc(2.9rem * var(--pad-scale, 1));
+        }
+      }
+      /* In landscape the phone keypad moves to two side strips (soft keys + D-pad + CLR on the
+         left, the number pad on the right) so the picture keeps the full height instead of
+         giving most of it to a bottom panel. */
+      @media (orientation: landscape) and (max-height: 520px) {
+        .stage-wrap.in-play.with-keypad {
+          --kp-side: calc(11.5rem * var(--pad-scale, 1));
+          --kp-h: 0px;
+          padding-left: calc(var(--kp-side) + 0.5rem);
+          padding-right: calc(var(--kp-side) + 0.5rem);
+          padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+        }
+        .keypad {
+          top: 0;
+          height: auto;
+          padding: calc(3.3rem + env(safe-area-inset-top)) 0.3rem calc(0.35rem + env(safe-area-inset-bottom));
+          background: none;
+          border-top: none;
+          grid-template-columns: repeat(3, calc(var(--kp-side) / 3 - 0.15rem)) minmax(0, 1fr) repeat(3, calc(var(--kp-side) / 3 - 0.15rem));
+          grid-template-rows: repeat(5, minmax(0, 1fr));
+          column-gap: 0.25rem;
+          row-gap: 0.2rem;
+        }
+        .keypad .kp-soft1 {
+          grid-area: 1 / 1 / 2 / 4;
+        }
+        .keypad .kp-soft2 {
+          grid-area: 1 / 5 / 2 / 8;
+        }
+        .keypad .kp-up {
+          grid-area: 2 / 2 / 3 / 3;
+        }
+        .keypad .kp-left {
+          grid-area: 3 / 1 / 4 / 2;
+        }
+        .keypad .kp-ok {
+          grid-area: 3 / 2 / 4 / 3;
+        }
+        .keypad .kp-right {
+          grid-area: 3 / 3 / 4 / 4;
+        }
+        .keypad .kp-down {
+          grid-area: 4 / 2 / 5 / 3;
+        }
+        .keypad .kp-clear {
+          grid-area: 5 / 1 / 6 / 4;
+        }
+        .keypad .kp-n1 {
+          grid-area: 2 / 5;
+        }
+        .keypad .kp-n2 {
+          grid-area: 2 / 6;
+        }
+        .keypad .kp-n3 {
+          grid-area: 2 / 7;
+        }
+        .keypad .kp-n4 {
+          grid-area: 3 / 5;
+        }
+        .keypad .kp-n5 {
+          grid-area: 3 / 6;
+        }
+        .keypad .kp-n6 {
+          grid-area: 3 / 7;
+        }
+        .keypad .kp-n7 {
+          grid-area: 4 / 5;
+        }
+        .keypad .kp-n8 {
+          grid-area: 4 / 6;
+        }
+        .keypad .kp-n9 {
+          grid-area: 4 / 7;
+        }
+        .keypad .kp-star {
+          grid-area: 5 / 5;
+        }
+        .keypad .kp-n0 {
+          grid-area: 5 / 6;
+        }
+        .keypad .kp-pound {
+          grid-area: 5 / 7;
+        }
+      }
+      .hud {
+        position: absolute;
+        top: 0.6rem;
+        left: 0.6rem;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        background: rgba(20, 20, 24, 0.78);
+        color: #bfe8d8;
+        font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+        pointer-events: none;
+        white-space: pre;
+      }
+      
+.control-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.85rem;
+      }
+      .control-keys {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        justify-content: flex-end;
+      }
+      .kbd {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.1rem 0.4rem;
+        border: 1px solid var(--line);
+        border-radius: 0.3rem;
+        background: var(--panel-2);
+        font: 12px ui-monospace, Menlo, Consolas, monospace;
+        color: var(--text);
+      }
+      .kbd-x {
+        padding: 0 0.2rem;
+        border: none;
+        background: none;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1;
+      }
+      .kbd-add {
+        padding: 0.15rem 0.45rem;
+        font-size: 12px;
+      }
+      .pad-map-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.2rem 0.8rem;
+      }
+      .pad-map-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem;
+        padding: 0.25rem 0;
+        font-size: 0.8rem;
+      }
+      .pad-map-row select {
+        max-width: 8.5rem;
+      }
+      .pad-preview {
+        position: relative;
+        height: 150px;
+        margin: 0.5rem 0;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        background: #0d0d10;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .pad-preview .knob {
+        position: absolute;
+        width: 3.2rem;
+        height: 3.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.15;
+        border-radius: 0.9rem;
+        border: 1px solid var(--accent);
+        background: rgba(91, 200, 164, 0.18);
+        color: var(--text);
+        font-size: 11px;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .pad-preview .knob.actions-knob {
+        border-radius: 50%;
+      }
+      
+.stage-wrap.in-play {
+        padding-top: calc(3.1rem + env(safe-area-inset-top));
+      }
+      .stage-wrap.in-play:fullscreen {
+        padding-top: 0.5rem;
+      }
+      .stage-wrap.in-play .hud {
+        top: calc(3.4rem + env(safe-area-inset-top));
+      }
+      .player-hint {
+        position: absolute;
+        bottom: 0.45rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(20, 20, 24, 0.55);
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      @media (max-width: 600px) {
+        .player-bar {
+          gap: 0.25rem;
+        }
+        .player-bar button {
+          padding: 0.25rem 0.4rem;
+          font-size: 11px;
+        }
+        .player-bar .bar-title {
+          max-width: 18vw;
+        }
+        .player-bar .bar-status {
+          display: none;
+        }
+      }
+      @media (pointer: coarse) {
+        .player-hint {
+          display: none;
+        }
+        .player-bar button {
+          min-height: 2.75rem;
+        }
+        .player-bar .bar-back {
+          width: 2.75rem;
+        }
+      }
+      

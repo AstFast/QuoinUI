@@ -1,0 +1,35 @@
+# Build output and Rust artifacts
+/out/
+/target/
+**/target/
+**/dist/
+
+# JavaScript dependencies and tool caches
+**/node_modules/
+**/.vite/
+**/.cache/
+**/coverage/
+
+# Local scratch and temporary files
+**/_scratch/
+*.tmp
+*.bak
+*.log
+*.swp
+*.swo
+*~
+
+# Local environment and IDE settings
+.env
+.env.*
+!.env.example
+!.env.template
+*.user
+*.user.*
+CMakeUserPresets.json
+.idea/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

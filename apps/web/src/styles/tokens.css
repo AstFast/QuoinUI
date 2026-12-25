@@ -1,0 +1,19 @@
+/* Quoin console: graphite surfaces, cyan accents and technical typography. */
+:root {
+  color-scheme: dark;
+  --bg: #0b1118;
+  --panel: #111b25;
+  --panel-2: #192632;
+  --line: #2a3d4e;
+  --text: #e0ebf5;
+  --muted: #99afc1;
+  --accent: #67d8fa;
+  --accent-2: #153748;
+  --danger: #ff8e8e;
+  --warn: #edc178;
+  --ink: #67d8fa;
+  --focus: #67d8fa;
+  --sidebar-width: 210px;
+  --radius: 4px;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}

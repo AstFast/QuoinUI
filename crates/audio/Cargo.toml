@@ -1,0 +1,15 @@
+[package]
+name = "quoin-host-audio"
+version.workspace = true
+edition = "2021"
+description = "QuoinUI — the sound card the hosts own, pulling frames from the kernel's mixer"
+license.workspace = true
+
+[lib]
+name = "quoin_host_audio"
+path = "src/lib.rs"
+
+[dependencies]
+# The mixer and the PCM ring are the kernel's; this crate owns only the device.
+quoin = { path = "../../../QuoinHLE", default-features = false }
+cpal = "0.18.2"

@@ -1,0 +1,86 @@
+name: Deploy Web Emulator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/**'
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'assets/release-notice.json'
+      - 'assets/fonts/**'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out QuoinUI
+        uses: actions/checkout@v4
+        with:
+          path: BREW/QuoinUI
+
+      - name: Check out QuoinHLE
+        uses: actions/checkout@v4
+        with:
+          repository: AstFast/QuoinHLE
+          ref: main
+          path: BREW/QuoinHLE
+          submodules: recursive
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: BREW/QuoinUI/apps/web/package-lock.json
+
+      - name: Install Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Sync release version
+        working-directory: BREW/QuoinUI
+        shell: pwsh
+        run: ./build.ps1 -Version 0.0.1 -ConfigureOnly -NoCore -NoWeb -NoQt
+
+      - name: Install wasm-pack and wasm-bindgen
+        shell: bash
+        run: |
+          cargo install wasm-pack --locked
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: Install Web dependencies
+        working-directory: BREW/QuoinUI/apps/web
+        run: npm ci
+
+      - name: Build Web emulator
+        working-directory: BREW/QuoinUI/apps/web
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: BREW/QuoinUI/out/web
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

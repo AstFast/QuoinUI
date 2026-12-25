@@ -1,0 +1,45 @@
+{
+  "family": "Quoin JA",
+  "source": {
+    "family": "Noto Sans CJK JP",
+    "sha256": "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf",
+    "commit": "523d033d6cb47f4a80c58a35753646f5c3608a78"
+  },
+  "license": "OFL-1.1",
+  "keySpace": "Unicode code points after BREW device encoding conversion",
+  "ranges": [
+    "0x20-0x007e",
+    "0x3000-0x30ff",
+    "0x3400-0x4dbf",
+    "0x4e00-0x9fff",
+    "0xff00-0xffef"
+  ],
+  "format": "BBF v2",
+  "files": [
+    {
+      "file": "quoin-ja-12.bbf",
+      "size": 12,
+      "bytes": 506960,
+      "sha256": "cedc680e6c9d734b2aa4b6d2a01d175a3444b1a9f1d297cfc3dd606c7f15ba43"
+    },
+    {
+      "file": "quoin-ja-16.bbf",
+      "size": 16,
+      "bytes": 901200,
+      "sha256": "ea19063727ed64a70ad70271c8d89a25a173a3302539ce2b14215a6aa5bf4284"
+    },
+    {
+      "file": "quoin-ja-24.bbf",
+      "size": 24,
+      "bytes": 2027600,
+      "sha256": "ff01b942fb80b5ec67783b4883960939b6d69bb28e10748b5d334accf4fd59c2"
+    },
+    {
+      "file": "quoin-ja-32.bbf",
+      "size": 32,
+      "bytes": 3604560,
+      "sha256": "a33440f0b0155196de6c0c68ae62769262083c3574491870dcb55095eacec0df"
+    }
+  ]
+}

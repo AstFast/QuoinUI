@@ -1,0 +1,11 @@
+[package]
+name = "quoin-ui-fonts"
+version = "0.0.1"
+edition = "2021"
+publish = false
+license = "GPL-2.0-or-later"
+description = "QuoinUI font resources and host font selection"
+
+[dependencies]
+quoin = { path = "../../../QuoinHLE", default-features = false }
+ttf-parser = "0.25"

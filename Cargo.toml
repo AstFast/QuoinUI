@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/libretro", "apps/cli", "apps/egui", "crates/audio", "crates/fonts"]
+# `apps/web` is a Vite bundle with its own lock file. `apps/qt/bridge` is the desktop bridge's own workspace,
+# deliberately separate so a Qt build never has to agree with the kernel's feature set.
+exclude = ["apps/web", "apps/qt/bridge"]
+
+[workspace.package]
+version = "0.0.1"
+license = "GPL-2.0-or-later"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

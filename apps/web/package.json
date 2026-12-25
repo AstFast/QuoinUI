@@ -1,0 +1,25 @@
+{
+  "name": "quoin-web",
+  "private": true,
+  "version": "0.0.1",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node build/build.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "wasm": "node build/build.mjs --wasm-only",
+    "build:ui": "node build/build.mjs --ui-only",
+    "test:release": "node tests/release-smoke.mjs",
+    "check:modules": "node build/check-modules.mjs"
+  },
+  "dependencies": {
+    "htm": "^3.1.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.3"
+  }
+}

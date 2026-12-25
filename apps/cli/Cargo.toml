@@ -1,0 +1,36 @@
+[package]
+name = "quoin-cli"
+version.workspace = true
+edition = "2021"
+description = "Quoin — the command line, and the window a run is watched in"
+license.workspace = true
+
+[[bin]]
+name = "quoin"
+path = "src/main.rs"
+
+[features]
+default = ["ui", "script", "jit"]
+# The window a person plays in: `--window egui` draws the screen and a keypad beside it. A build
+# without it is the headless command line, which is what an embedded frontend links. The toolkit
+# lives in its own crate (`apps/egui`), so the core never sees it.
+ui = ["dep:quoin-egui"]
+# The rest are the core's, passed through so a caller can name them against this binary the way it
+# used to against the one package. `#[cfg(feature = "jit")]` in `src/main.rs` turns on the JIT build
+# only when the backend is actually linked, which is why they are forwarded rather than assumed.
+# `quoin-egui?/…` is the weak form: the window picks a feature up only when it is being built.
+script = ["quoin/script", "quoin-egui?/script"]
+jit = ["quoin/jit", "quoin-egui?/jit"]
+vgmstream = ["quoin/vgmstream", "quoin-egui?/vgmstream"]
+
+[dependencies]
+quoin-ui-fonts = { path = "../../crates/fonts" }
+# The binary's features are the ones above; the core is named with its defaults off so that
+# `--no-default-features --features script` means the same thing here as it did before the split.
+quoin = { path = "../../../QuoinHLE", default-features = false }
+quoin-egui = { path = "../egui", optional = true }
+quoin-host-audio = { path = "../../crates/audio" }
+
+[build-dependencies]
+# The icon is committed as SVG; each crate generates the raster it needs from it.
+image = { version = "0.25", default-features = false, features = ["png"] }

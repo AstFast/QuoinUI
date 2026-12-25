@@ -1,0 +1,47 @@
+{
+  "family": "Quoin KO",
+  "source": {
+    "family": "Noto Sans CJK KR",
+    "sha256": "6bcb2a0703aa137e874fc2dffa85f6c21ba9a67fa329e81b8c801663af7e992a",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/Korean/NotoSansCJKkr-Regular.otf",
+    "commit": "523d033d6cb47f4a80c58a35753646f5c3608a78"
+  },
+  "license": "OFL-1.1",
+  "keySpace": "Unicode code points after BREW device encoding conversion",
+  "ranges": [
+    "0x20-0x007e",
+    "0x1100-0x11ff",
+    "0x3130-0x318f",
+    "0x3400-0x4dbf",
+    "0x4e00-0x9fff",
+    "0xac00-0xd7af",
+    "0xf900-0xfaff"
+  ],
+  "format": "BBF v2",
+  "files": [
+    {
+      "file": "quoin-ko-12.bbf",
+      "size": 12,
+      "bytes": 714296,
+      "sha256": "04cf553cf40a1857ad954811ec553fd12b7772b5b2df15689b101ddca19c38eb"
+    },
+    {
+      "file": "quoin-ko-16.bbf",
+      "size": 16,
+      "bytes": 1269816,
+      "sha256": "a23e258fce7dd6033822f4630b827c62bede421b78afca5b31c8e75b0b186218"
+    },
+    {
+      "file": "quoin-ko-24.bbf",
+      "size": 24,
+      "bytes": 2857016,
+      "sha256": "799e4e11854bf9385af95b41f92052364835406ffd90795b855213b4f7ce4ada"
+    },
+    {
+      "file": "quoin-ko-32.bbf",
+      "size": 32,
+      "bytes": 5079096,
+      "sha256": "d1164c0f0b1f9bc162ee4d036ab0c7caa0d4f3fc93bbedf2267eaef21744c16f"
+    }
+  ]
+}

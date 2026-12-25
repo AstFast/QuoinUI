@@ -1,0 +1,13 @@
+{
+  "family": "Quoin regional bitmap fonts",
+  "format": "BBF v2",
+  "keySpace": "Unicode code points after BREW device encoding conversion",
+  "license": "SIL Open Font License 1.1",
+  "locales": {
+    "en": { "family": "IBM Plex Sans", "directory": "en", "license": "OFL-1.1" },
+    "zh": { "family": "Noto Sans CJK SC", "directory": "zh", "license": "OFL-1.1" },
+    "ja": { "family": "Noto Sans CJK JP", "directory": "ja", "license": "OFL-1.1" },
+    "ko": { "family": "Noto Sans CJK KR", "directory": "ko", "license": "OFL-1.1" }
+  },
+  "sizes": [12, 16, 24, 32]
+}

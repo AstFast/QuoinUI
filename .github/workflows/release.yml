@@ -1,0 +1,185 @@
+name: Release Quoin
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: ${{ github.ref_name == 'v0.0.1' && 'ubuntu-latest' || 'windows-latest' }}
+    steps:
+      - name: Download the published Windows package
+        if: github.ref_name == 'v0.0.1'
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          curl --fail --location --retry 3 \
+            'https://github.com/AstFast/QuoinUI/releases/download/v0.0.1/Quoin-0.0.1-Windows-x64.zip' \
+            --output release-assets/Quoin-0.0.1-Windows-x64.zip
+
+      - name: Check out QuoinUI
+        if: github.ref_name != 'v0.0.1'
+        uses: actions/checkout@v4
+        with:
+          path: BREW/QuoinUI
+
+      - name: Check out QuoinHLE
+        if: github.ref_name != 'v0.0.1'
+        uses: actions/checkout@v4
+        with:
+          repository: AstFast/QuoinHLE
+          ref: main
+          path: BREW/QuoinHLE
+          submodules: recursive
+
+      - name: Select supported Python for Qt installer
+        if: github.ref_name != 'v0.0.1'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Qt and MinGW
+        if: github.ref_name != 'v0.0.1'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.12.1
+          host: windows
+          target: desktop
+          arch: win64_mingw
+          tools: tools_mingw,15.1.0
+          setup-python: false
+
+      - name: Install Rust GNU target
+        if: github.ref_name != 'v0.0.1'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+
+      - name: Configure MinGW toolchain
+        if: github.ref_name != 'v0.0.1'
+        shell: pwsh
+        run: |
+          $qt = $env:QT_ROOT_DIR
+          if (-not $qt) { throw 'Qt installation did not set QT_ROOT_DIR.' }
+          $qtBase = Split-Path -Parent (Split-Path -Parent $qt)
+          $mingw = Join-Path $qtBase 'Tools\mingw1510_64'
+          if (-not (Test-Path (Join-Path $mingw 'bin\g++.exe'))) { throw "MinGW toolchain not found: $mingw" }
+          "QUOIN_QT_HOME=$qt" >> $env:GITHUB_ENV
+          "QUOIN_MINGW_HOME=$mingw" >> $env:GITHUB_ENV
+          "CARGO_BUILD_TARGET=x86_64-pc-windows-gnu" >> $env:GITHUB_ENV
+
+      - name: Build Windows release
+        if: github.ref_name != 'v0.0.1'
+        working-directory: BREW/QuoinUI
+        shell: pwsh
+        run: .\build.ps1 -Version 0.0.1 -Target x86_64-pc-windows-gnu -NoWeb -Package
+
+      - name: Package Windows release
+        if: github.ref_name != 'v0.0.1'
+        working-directory: BREW/QuoinUI
+        shell: pwsh
+        run: .\tools\package-release.ps1 -Version 0.0.1 -Target x86_64-pc-windows-gnu -Platform windows
+
+      - name: Copy compiled Windows package
+        if: github.ref_name != 'v0.0.1'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          Copy-Item 'BREW/QuoinUI/out/release/v0.0.1/Quoin-0.0.1-Windows-x64.zip' 'release-assets/Quoin-0.0.1-Windows-x64.zip'
+
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: release-assets/Quoin-0.0.1-Windows-x64.zip
+          if-no-files-found: error
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out QuoinUI
+        uses: actions/checkout@v4
+        with:
+          path: BREW/QuoinUI
+
+      - name: Check out QuoinHLE
+        uses: actions/checkout@v4
+        with:
+          repository: AstFast/QuoinHLE
+          ref: main
+          path: BREW/QuoinHLE
+          submodules: recursive
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: BREW/QuoinUI/apps/web/package-lock.json
+
+      - name: Install Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Sync release version
+        working-directory: BREW/QuoinUI
+        shell: pwsh
+        run: ./build.ps1 -Version 0.0.1 -ConfigureOnly -NoCore -NoWeb -NoQt
+
+      - name: Install WebAssembly tools
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang llvm
+          cargo install wasm-pack --locked
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: Install Web dependencies
+        working-directory: BREW/QuoinUI/apps/web
+        run: npm ci
+
+      - name: Build Web release
+        working-directory: BREW/QuoinUI/apps/web
+        run: npm run build
+
+      - name: Package Web release
+        working-directory: BREW/QuoinUI
+        shell: pwsh
+        run: ./tools/package-release.ps1 -Version 0.0.1 -Platform web
+
+      - name: Upload Web package
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-release
+          path: BREW/QuoinUI/out/release/v0.0.1/Quoin-0.0.1-Web.zip
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, web]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release notes
+        uses: actions/checkout@v4
+
+      - name: Download release packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Write release checksums
+        run: sha256sum release-assets/*.zip > release-assets/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Quoin 0.0.1
+          body_path: docs/releases/v0.0.1.md
+          files: release-assets/*
+          overwrite_files: true
+          draft: false
+          prerelease: false

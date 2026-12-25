@@ -1,0 +1,3 @@
+// The executable's own icon, as Windows reads it from the resource section. The path is filled in by
+// CMake because windres resolves a relative one against its working directory, not against this file.
+IDI_APPICON ICON "@APP_ICON_NATIVE@"

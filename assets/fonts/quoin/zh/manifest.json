@@ -1,0 +1,45 @@
+{
+  "family": "Quoin ZH",
+  "source": {
+    "family": "Noto Sans CJK SC",
+    "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+    "commit": "523d033d6cb47f4a80c58a35753646f5c3608a78"
+  },
+  "license": "OFL-1.1",
+  "keySpace": "Unicode code points after BREW device encoding conversion",
+  "ranges": [
+    "0x20-0x007e",
+    "0x3000-0x303f",
+    "0x3400-0x4dbf",
+    "0x4e00-0x9fff",
+    "0xff00-0xffef"
+  ],
+  "format": "BBF v2",
+  "files": [
+    {
+      "file": "quoin-zh-12.bbf",
+      "size": 12,
+      "bytes": 506952,
+      "sha256": "57261796210203cba24af0170c95f0ad5dcdb26ed48efe2f51421600f5c299de"
+    },
+    {
+      "file": "quoin-zh-16.bbf",
+      "size": 16,
+      "bytes": 901192,
+      "sha256": "a4191775c237323c708a9cf060e77d105d1d93cf877e3250aea027ef8d963dc4"
+    },
+    {
+      "file": "quoin-zh-24.bbf",
+      "size": 24,
+      "bytes": 2027592,
+      "sha256": "8b02fd1a435af9a3543da702e989b700f1eeb1a42d0a121dacc07b577c0e8157"
+    },
+    {
+      "file": "quoin-zh-32.bbf",
+      "size": 32,
+      "bytes": 3604552,
+      "sha256": "8caa1ce8bfd978d962164988281cab0849f1306fd97bd4d5f13a79ba8e5d71ec"
+    }
+  ]
+}
