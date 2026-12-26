@@ -31,6 +31,8 @@ jobs:
           python-version: '3.12'
 
       - name: Install Qt and MinGW
+        id: install-qt
+        continue-on-error: true
         uses: jurplel/install-qt-action@v4
         with:
           version: 6.12.1
@@ -40,6 +42,19 @@ jobs:
           tools: tools_mingw,15.1.0
           setup-python: false
           aqtversion: '==3.3.*'
+
+      - name: Retry Qt and MinGW installation
+        if: steps.install-qt.outcome == 'failure'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.12.1
+          host: windows
+          target: desktop
+          arch: win64_mingw
+          tools: tools_mingw,15.1.0
+          setup-python: false
+          aqtversion: '==3.3.*'
+          dir: ${{ runner.temp }}/qt-retry
 
       - name: Install Rust GNU target
         uses: dtolnay/rust-toolchain@stable
