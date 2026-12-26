@@ -20,6 +20,13 @@ inline int runBridgeSelfTest() {
     qunsetenv("QUOIN_SPACE_DIR");
     QDir().mkpath(home.path() + "/empty");
     Bridge bridge;
+    const QString privateLog = "C:/Users/Alice/private.mod https://example.test/?token=secret";
+    if (!bridge.logPrivacy() || bridge.filterLogText(privateLog).contains("Alice")) return 80;
+    if (!bridge.filterLogText("instruction fetch from 0x00000000 at 0x10001234 (ARM)").contains("0x10001234")) return 81;
+    bridge.setLogPrivacy(false);
+    if (bridge.logPrivacy() || bridge.filterLogText(privateLog) != privateLog || QSettings().value("privacy/logFilter").toBool()) return 82;
+    bridge.setLogPrivacy(true);
+    if (!bridge.logPrivacy() || bridge.filterLogText(privateLog).contains("secret")) return 83;
     if (!bridge.releaseNoticeSource().trimmed().isEmpty() && !QJsonDocument::fromJson(bridge.releaseNoticeSource().toUtf8()).isObject()) return 70;
     const QString noticeState = QStringLiteral("{\"sequence\":1,\"lastShown\":0,\"disabled\":false}");
     if (!bridge.claimReleaseNoticeState(bridge.readReleaseNoticeState(), noticeState)) return 71;

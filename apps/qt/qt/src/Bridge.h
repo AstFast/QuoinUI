@@ -31,6 +31,7 @@ class Bridge : public QObject {
     /// custom mode stores an absolute path. Old libraryRoot settings remain readable.
     Q_PROPERTY(QString libraryRoot READ libraryRoot WRITE setLibraryRoot NOTIFY settingsChanged)
     Q_PROPERTY(bool librarySetupComplete READ librarySetupComplete NOTIFY settingsChanged)
+    Q_PROPERTY(bool logPrivacy READ logPrivacy WRITE setLogPrivacy NOTIFY logPrivacyChanged)
     Q_PROPERTY(QVariantMap appearance READ appearance WRITE setAppearance NOTIFY appearanceChanged)
     Q_PROPERTY(QString inputMapPath READ inputMapPath CONSTANT)
     // Settings the window writes and reads back on the next start. A run reads them when it boots, so
@@ -124,6 +125,10 @@ public:
     QString libraryRoot() const;
     void setLibraryRoot(const QString &path);
     bool librarySetupComplete() const;
+    bool logPrivacy() const;
+    void setLogPrivacy(bool enabled);
+    Q_INVOKABLE QString filterLogText(const QString &text) const;
+    Q_SIGNAL void logPrivacyChanged();
     Q_INVOKABLE QString configureLibrary(const QString &path, bool builtin);
     Q_INVOKABLE QString libraryFolderError(const QString &path, bool builtin) const;
     QVariantMap appearance() const;

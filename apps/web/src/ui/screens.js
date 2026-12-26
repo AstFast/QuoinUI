@@ -1,3 +1,4 @@
+import { RuntimeLog } from './runtime-log.js';
 import { ResetSettings } from './appearance.js';
 import { useState } from "preact/hooks";
 import { html, useT } from "./runtime.js";
@@ -99,7 +100,7 @@ export function AboutScreen({ stats, onExport, noticeAvailable, onNotice, notice
     ["canvas", T("about.canvas"), stats.size ? stats.size.join(" × ") : T("word.none")],
   ];
   const copy = async () => {
-    const text = [T("about.quoinLine", { v: QUOIN_VERSION }), ...rows.map(([, label, value]) => `${label}: ${value}`), T("about.ua", { ua: navigator.userAgent })].join("\n");
+    const text = [T("about.quoinLine", { v: QUOIN_VERSION }), ...rows.map(([, label, value]) => `${label}: ${value}`)].join("\n");
     try { await navigator.clipboard.writeText(text); setCopied(T("about.copied")); }
     catch { setCopied(T("about.copyUnavailable")); }
     setTimeout(() => setCopied(""), 1500);
@@ -109,6 +110,7 @@ export function AboutScreen({ stats, onExport, noticeAvailable, onNotice, notice
     <details class="diagnostic-panel" open><summary><span><${Icon} name="settings" size=${19} />${T("studio.aboutDetails")}</span><${Icon} name="plus" size=${18} /></summary><p class="diagnostic-hint">${T("manager.diagnosticHint")}</p><div class="stat-grid">${rows.map(([id, label, value]) => html`<div class="stat" key=${id}><div class="k">${label}</div><div class="v">${value}</div></div>`)}</div><button class="text-action" onClick=${copy}>${copied || T("about.copy")}<${Icon} name="arrow" size=${17} /></button></details>
     <div class="diagnostic-export"><button disabled=${!noticeAvailable} onClick=${onNotice}>${T("notice.title")}</button><label><input type="checkbox" checked=${noticeEnabled} onChange=${event => onNoticeEnabled(event.target.checked)} />${T("notice.auto")}</label></div>
     ${noticePreferenceError && html`<p role="alert">${T('notice.storageError')}</p>`}
+    <${RuntimeLog} />
     <footer class="about-footer"><span>Quoin · ${QUOIN_VERSION}</span><span>${T("about.licence")}</span></footer>
   </section>`;
 }

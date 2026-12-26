@@ -1,3 +1,4 @@
+import { runtimeLog } from '../shared/runtime-log.js';
 import { isFromWorker, sendToWorker } from "../../public/protocol.js";
 import { makeZip } from "../storage/save-archive.js";
 import { keyOf, cacheDirName } from "../storage/paths.js";
@@ -171,6 +172,7 @@ export function createEngine({ library, translate, download }, platform = global
   }
 
   function emit(event) {
+    runtimeLog.record(event.type,event);
     sink(event);
   }
 
@@ -602,6 +604,7 @@ export function createEngine({ library, translate, download }, platform = global
       pointerDown = false;
       clearSurface();
       setStatus("status.starting");
+      runtimeLog.record('session-start');
       if (!autosaveTimer) autosaveTimer = setInterval(saveInBackground, 4000);
       emit({ type: "library" });
     } finally {

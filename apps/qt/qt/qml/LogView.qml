@@ -33,6 +33,21 @@ Item {
 
     signal clear()
 
+    Dialog {
+        id: disablePrivacyDialog
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        title: "关闭隐私过滤？"
+        modal: true
+        standardButtons: Dialog.Ok | Dialog.Cancel
+        Label {
+            width: 360
+            wrapMode: Text.Wrap
+            text: "关闭后，新日志及导出可能包含路径、游戏名、搜索词和时间。切换会清空已有日志，分享前请自行检查。"
+        }
+        onAccepted: bridge.logPrivacy = false
+    }
+
     ListModel { id: visibleModel }
 
     function levelOf(index) {
@@ -212,9 +227,9 @@ Item {
     function exportText() {
         var head = [
             "QuoinHLE " + bridge.version + " log",
-            "exported: " + new Date().toISOString(),
+            bridge.logPrivacy ? "privacy-filtered: true" : "exported: " + new Date().toISOString() + " (unfiltered)",
             "entries: " + visibleModel.count + " of " + (sourceModel ? sourceModel.count : 0),
-            "filter: " + levelOf(filterIndex) + (searchText !== "" ? "  search: " + searchText : ""),
+            "filter: " + levelOf(filterIndex) + (!bridge.logPrivacy && searchText !== "" ? "  search: " + searchText : ""),
             ""
         ]
         return head.join("\n") + filteredText() + "\n"
@@ -269,6 +284,7 @@ Item {
     }
 
     function defaultExportName() {
+        if (bridge.logPrivacy) return "quoin-runtime.log"
         var stamp = new Date()
         var pad = function (n) { return (n < 10 ? "0" : "") + n }
         return "quoinhle-" + stamp.getFullYear() + pad(stamp.getMonth() + 1) + pad(stamp.getDate())
@@ -351,6 +367,13 @@ Item {
             clearSelection()
             expect("clearing leaves nothing selected", selectedCount === 0)
 
+            expect("filtered export omits searches", !bridge.logPrivacy || exportText().indexOf("search:") < 0)
+            bridge.logPrivacy = false
+            expect("raw mode clears source and view", countAll === 0 && visibleCount === 0)
+            sourceModel.append({t: "0", lvl: "INFO", msg: "private-fixture"})
+            bridge.logPrivacy = true
+            expect("filtering clears raw source and view", countAll === 0 && visibleCount === 0)
+            expect("filtered filename is fixed", defaultExportName() === "quoin-runtime.log")
             clear()
             // Clearing writes its own line, in the language of the window that did it — so the test
             // asks that the old entries are gone, not what the new one says.
@@ -486,6 +509,20 @@ Item {
         anchors.margins: 22
         spacing: 10
 
+    CheckBox {
+        id: privacyToggle
+        width: parent.width
+        height: 36
+        text: bridge.logPrivacy ? "隐私过滤：开启" : "隐私过滤：关闭（原始日志）"
+        checked: bridge.logPrivacy
+        onClicked: {
+            if (!checked) disablePrivacyDialog.open()
+            else bridge.logPrivacy = true
+            checked = Qt.binding(function() { return bridge.logPrivacy })
+        }
+        ToolTip.visible: hovered
+        ToolTip.text: "关闭后日志可能包含路径和游戏名。切换模式会清空已有日志；键盘输入和存档内容不会被新增采集。"
+    }
         // Row one: level chips with their counts, the search field, and the actions that write
         // somewhere outside this window.
         Item {
@@ -708,7 +745,7 @@ Item {
         // The log itself.
         Rectangle {
             width: parent.width
-            height: parent.height - 30 - 28 - 20
+            height: parent.height - 36 - 30 - 28 - 30
             radius: 3
             color: "#0b0d11"
             border.color: Theme.line

@@ -1,3 +1,6 @@
+import { runtimeLog } from './shared/runtime-log.js';
+import { releasePadPointer, clearPadPointers } from './ui/player-input.js';
+import { expandGameFiles } from './storage/game-archive.js';
 import { Appearance } from './ui/appearance.js';
 import { useDialogFocus } from "./ui/dialog-focus.js";
 import { peekReleaseNotice, claimReleaseNotice, changeReleaseNoticePreference } from "./engine/release-notice.js";
@@ -265,6 +268,7 @@ function App() {
   const [route, setRoute] = useState(readRoute);
   const [paused, setPaused] = useState(false);
   const [barShown, setBarShown] = useState(true);
+  const manuallyHiddenBar = useRef(false);
   const [draft, setDraft] = useState(null);
   const [importChoice, setImportChoice] = useState(null);
   const [importResults, setImportResults] = useState([]);
@@ -325,6 +329,8 @@ function App() {
   const viewportRef = useRef(null);
   const stageRef = useRef(null);
   const pickerRef = useRef(null);
+  const archivePickerRef = useRef(null);
+  const [importPickerOpen, setImportPickerOpen] = useState(false);
   const padPointers = useRef(new Map());
   const downCodes = useRef(new Map());
   const canvasPointer = useRef(null);
@@ -349,6 +355,7 @@ function App() {
   viewRef.current = view;
   const modalOpenRef = useRef(false);
   modalOpenRef.current = !!(
+    importPickerOpen ||
     reading ||
     noticeOpen ||
     controlsOpen ||
@@ -361,7 +368,7 @@ function App() {
     importChoice ||
     draft
   );
-  useDialogFocus([reading && "reading", controlsOpen && "controls", fontsOpen && "fonts", appControlsKey && "app-controls", appDialog && "app-settings", manage && "manage", textOpen && "text", importChoice && "import-choice", draft && "draft", saveRecovery && "recovery", noticeOpen && "release"].filter(Boolean).join("|"));
+  useDialogFocus([importPickerOpen && "import-picker", reading && "reading", controlsOpen && "controls", fontsOpen && "fonts", appControlsKey && "app-controls", appDialog && "app-settings", manage && "manage", textOpen && "text", importChoice && "import-choice", draft && "draft", saveRecovery && "recovery", noticeOpen && "release"].filter(Boolean).join("|"));
   const lastView = useRef(view);
   const toggleFullscreenRef = useRef(() => {});
   // The keyboard map a key event sees, from the latest settings; the listeners are added once.
@@ -432,6 +439,7 @@ function App() {
       const map = padPointers.current;
       const entry = map.get(event.pointerId);
       if (!entry) return;
+      if (event.pointerType === "mouse" && event.buttons === 0) { releasePadPointer(map, event.pointerId, code => engine.release(code)); return; }
       const x = event.clientX;
       const y = event.clientY;
       if (entry.code != null && stillOnKey(entry.box, x, y)) return;
@@ -450,21 +458,17 @@ function App() {
       }
     };
     const onEnd = (event) => {
-      const map = padPointers.current;
-      const entry = map.get(event.pointerId);
-      if (!entry) return;
-      map.delete(event.pointerId);
-      if (entry.code != null) engine.release(entry.code);
+      releasePadPointer(padPointers.current, event.pointerId, code => engine.release(code));
     };
     addEventListener("pointermove", onMove);
-    addEventListener("pointerup", onEnd);
-    addEventListener("pointercancel", onEnd);
-    addEventListener("lostpointercapture", onEnd);
+    addEventListener("pointerup", onEnd, true);
+    addEventListener("pointercancel", onEnd, true);
+    addEventListener("lostpointercapture", onEnd, true);
     return () => {
       removeEventListener("pointermove", onMove);
-      removeEventListener("pointerup", onEnd);
-      removeEventListener("pointercancel", onEnd);
-      removeEventListener("lostpointercapture", onEnd);
+      removeEventListener("pointerup", onEnd, true);
+      removeEventListener("pointercancel", onEnd, true);
+      removeEventListener("lostpointercapture", onEnd, true);
     };
   }, []);
 
@@ -566,6 +570,7 @@ function App() {
   // The player bar steps out of the way after two seconds of no input and comes back on the next
   // pointer move, tap or key. A paused game keeps it: the pause notice belongs on screen.
   const wakeBar = useCallback(() => {
+    if (manuallyHiddenBar.current) return;
     setBarShown(true);
     clearTimeout(barTimer.current);
     if (view === "play" && !paused) {
@@ -575,6 +580,7 @@ function App() {
 
   useEffect(() => {
     if (view !== "play") {
+      manuallyHiddenBar.current = false;
       clearTimeout(barTimer.current);
       setBarShown(true);
       return;
@@ -832,7 +838,10 @@ function App() {
   useEffect(() => {
     const onEscape = (event) => {
       if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (reading) {
+      if (importPickerOpen) {
+        setImportPickerOpen(false);
+        event.preventDefault();
+      } else if (reading) {
         if (importAbort.current) importAbort.current.abort();
         event.preventDefault();
       } else if (noticeOpen) {
@@ -871,7 +880,7 @@ function App() {
     };
     addEventListener("keydown", onEscape);
     return () => removeEventListener("keydown", onEscape);
-  }, [reading, controlsOpen, fontsOpen, appControlsKey, appDialog, manage, textOpen, importChoice, draft, saveRecovery, noticeOpen]);
+  }, [importPickerOpen, reading, controlsOpen, fontsOpen, appControlsKey, appDialog, manage, textOpen, importChoice, draft, saveRecovery, noticeOpen]);
 
   useEffect(() => {
     const poll = () => {
@@ -1015,7 +1024,7 @@ function App() {
     } catch (error) {
       if (id !== startId.current) return;
       setStarting(false);
-      setStatus(errorText(error));
+      runtimeLog.record("error", { message: error }); setStatus(errorText(error));
       if (error?.saveFailure) setSaveRecovery(errorText(error));
     }
   };
@@ -1029,6 +1038,7 @@ function App() {
     if (importAbort.current) importAbort.current.abort();
     const controller = new AbortController();
     importAbort.current = controller;
+    runtimeLog.record("import-start");
     setReading({ done: 0, total: files.length });
     setStatus(T("import.reading", { done: 0, total: files.length }));
     try {
@@ -1064,7 +1074,15 @@ function App() {
   };
 
   const beginImport = async (files) => {
-    if (files.length === 0) return;
+    if (files.length === 0 || importAbort.current) return;
+    const controller = new AbortController();
+    importAbort.current = controller;
+    runtimeLog.record("import-start");
+    setReading({ done: 0, total: files.length });
+    try { files = await expandGameFiles(files, controller.signal); }
+    catch (error) { runtimeLog.record("import-error",{message:error}); runtimeLog.record("error", { message: error }); setStatus(errorText(error)); return; }
+    finally { importAbort.current = null; setReading(null); }
+    if (controller.signal.aborted) return;
     const candidates = moduleCandidates(files);
     if (candidates.length === 0) {
       setStatus(errorText("noModule"));
@@ -1078,13 +1096,14 @@ function App() {
       const draft = await readDraft(files, candidates[0]);
       if (draft) setDraft(draft);
     } catch (error) {
-      setStatus(errorText(error));
+      runtimeLog.record("error", { message: error }); setStatus(errorText(error));
     }
   };
 
   const onPick = async (event) => {
     const files = Array.from(event.target.files || []);
     event.target.value = "";
+    setImportPickerOpen(false);
     await beginImport(files);
   };
 
@@ -1095,7 +1114,7 @@ function App() {
       const files = await filesFromDrop(event.dataTransfer);
       await beginImport(files);
     } catch (error) {
-      setStatus(errorText(error));
+      runtimeLog.record("error", { message: error }); setStatus(errorText(error));
     }
   };
 
@@ -1109,10 +1128,12 @@ function App() {
       setReading({ done: 0, total: candidates.length });
       const results = await installBatch(choice.files, candidates, (done, total) => setReading({ done, total }), controller.signal);
       setImportResults(results);
+      runtimeLog.record("import-complete");
+      for (const result of results) if (result.status === "failed") runtimeLog.record("import-error",{message:result.error});
       setStatus(T("batch.result", { imported: results.filter((result) => result.status === "imported").length, skipped: results.filter((result) => result.status === "skipped").length, failed: results.filter((result) => result.status === "failed").length }));
       await refresh();
     } catch (error) {
-      setStatus(errorText(error));
+      runtimeLog.record("error", { message: error }); setStatus(errorText(error));
     } finally {
       importAbort.current = null;
       setReading(null);
@@ -1120,10 +1141,14 @@ function App() {
   };
 
   const exportDiagnostics = () => {
-    const report = diagnosticReport({ version: typeof __QUOIN_VERSION__ !== "undefined" ? __QUOIN_VERSION__ : "dev", stats: engine.stats(), settings, library, status, imports: importResults,
-      environment: { userAgent: navigator.userAgent, language: navigator.language, secureContext: isSecureContext, isolated: crossOriginIsolated, opfs: !!navigator.storage?.getDirectory, webLocks: !!navigator.locks, sharedArrayBuffer: typeof SharedArrayBuffer !== "undefined" } });
-    download(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }), `quoin-diagnostics-${new Date().toISOString().replaceAll(/[:.]/g, "-")}.json`);
+    const report = diagnosticReport({ privacyFiltered: runtimeLog.privacyEnabled(), logs: runtimeLog.snapshot(), version: typeof __QUOIN_VERSION__ !== "undefined" ? __QUOIN_VERSION__ : "dev", stats: engine.stats(), settings, library, status, imports: importResults,
+      environment: { secureContext: isSecureContext, isolated: crossOriginIsolated, opfs: !!navigator.storage?.getDirectory, webLocks: !!navigator.locks, sharedArrayBuffer: typeof SharedArrayBuffer !== "undefined" } });
+    download(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }), "quoin-diagnostics.json");
   };
+
+  useEffect(() => {
+    clearPadPointers(padPointers.current, code => engine.release(code));
+  }, [settings.pad, settings.padLayout, settings.rotation, settings.padMap]);
 
   const onPadDown = (event, code) => {
     if (event.button !== 0) return;
@@ -1218,6 +1243,7 @@ function App() {
       gamepadPerPad.current.clear();
       releaseCanvasPointer();
     }
+    runtimeLog.record(next ? "pause" : "resume");
     engine.setPaused(next);
   };
 
@@ -1264,7 +1290,7 @@ function App() {
         setApps((current) => Object.fromEntries(Object.entries(current).filter(([key]) => !removed.has(key))));
         setStatus(T("bulk.deleted", { count: removed.size, failed: failures.length }) + (failures.length ? ` ${failures.join("; ")}` : ""));
       }
-    } catch (error) { setStatus(errorText(error)); }
+    } catch (error) { runtimeLog.record("error", { message: error }); setStatus(errorText(error)); }
     finally { await refresh(); bulkRunning.current = false; setBulkBusy(false); }
   };
 
@@ -1285,9 +1311,11 @@ function App() {
       <${Appearance} playing=${ready} />
       <${WorkspaceShell} view=${view} count=${library.length} starting=${starting} status=${status} ready=${ready}
         currentName=${currentName} paused=${paused} barShown=${barShown} fullscreen=${fullscreen}
+        onHideBar=${() => { manuallyHiddenBar.current = true; clearTimeout(barTimer.current); setBarShown(false); }}
+        onShowBar=${() => { manuallyHiddenBar.current = false; wakeBar(); }}
         onNavigate=${(name) => name === "library" && ready ? void leaveToLibrary() : go(name)}
         onBack=${view === "play" ? () => void leaveToLibrary() : () => go("library")}
-        onImport=${() => pickerRef.current?.click()} onPause=${togglePause}
+        onImport=${() => setImportPickerOpen(true)} onPause=${togglePause}
         padVisible=${settings.pad} keysVisible=${settings.showPressedKeys}
         onTogglePad=${() => setSettings((current) => ({ ...current, pad: !current.pad }))}
         onToggleKeys=${() => setSettings((current) => ({ ...current, showPressedKeys: !current.showPressedKeys }))}
@@ -1297,7 +1325,7 @@ function App() {
         ${view === "library" && html`<${ApplicationManager}
           library=${library} shown=${shown} libraryReady=${libraryReady} recent=${recent} apps=${apps} settings=${settings}
           query=${query} filter=${filter} starting=${starting || bulkBusy} busy=${bulkBusy} onBulk=${handleBulk} onQuery=${setQuery} onFilter=${setFilter}
-          onImport=${() => pickerRef.current?.click()} onDrop=${onDropFiles}
+          onImport=${() => setImportPickerOpen(true)} onDrop=${onDropFiles}
           onStart=${(meta) => requestStart({ kind: "cached", meta })}
           onSettings=${setAppDialog} onManage=${setManage} onEmulatorSettings=${() => go("settings")} onControls=${() => setControlsOpen(true)} onFonts=${() => setFontsOpen(true)} />`}
         ${view === "library" && importResults.length > 0 && html`<details class="import-results"><summary>${T("batch.result", { imported: importResults.filter((item) => item.status === "imported").length, skipped: importResults.filter((item) => item.status === "skipped").length, failed: importResults.filter((item) => item.status === "failed").length })}</summary><ul>${importResults.map((item) => html`<li><strong>${item.module}</strong><span>${T(`batch.${item.status}`)}${item.error ? ` · ${errorText(item.error)}` : ""}</span></li>`)}</ul></details>`}
@@ -1349,6 +1377,8 @@ function App() {
           ${settings.hud && html`<${Hud} stats=${stats} />`}
         </div>
       <//>
+      ${importPickerOpen && html`<div class="overlay"><section class="modal" role="dialog" aria-modal="true"><h2>导入游戏</h2><p>可选择多个 ZIP、游戏与资源文件，或完整游戏文件夹。ZIP 内的资源目录会保留。</p><div class="actions"><button onClick=${()=>archivePickerRef.current?.click()}>选择 ZIP／文件（可多选）</button><button onClick=${()=>pickerRef.current?.click()}>选择文件夹</button><button onClick=${()=>setImportPickerOpen(false)}>取消</button></div></section></div>`}
+      <input ref=${archivePickerRef} type="file" multiple style="display:none" onChange=${onPick} />
       <input
         ref=${pickerRef}
         type="file"

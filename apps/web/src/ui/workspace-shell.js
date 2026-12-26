@@ -1,12 +1,16 @@
+import { useRef } from 'preact/hooks';
+import { upwardSwipe } from './player-input.js';
 import { html, useT } from "./runtime.js";
 import { Icon, BrandMark } from "./icons.js";
 
 const VERSION = typeof __QUOIN_VERSION__ !== "undefined" ? __QUOIN_VERSION__ : "dev";
 
 export function WorkspaceShell({ view, count, starting, status, ready, currentName, paused, barShown, fullscreen,
-  onNavigate, onBack, onImport, onPause, onText, onFullscreen, rotation, onRotate, padVisible, keysVisible, onTogglePad, onToggleKeys, onDiagnostics, children }) {
+  onHideBar, onShowBar, onNavigate, onBack, onImport, onPause, onText, onFullscreen, rotation, onRotate, padVisible, keysVisible, onTogglePad, onToggleKeys, onDiagnostics, children }) {
   const T = useT();
   const playing = view === "play";
+  const barSwipe = useRef(null);
+  const revealPressed = useRef(false);
   const title = view === "settings" ? T("settings.title") : view === "about" ? T("about.title") : T("lib.title");
   const notice = status && !["status.none", "status.ready", "status.starting"].includes(status);
   return html`<div class=${`workspace ${playing ? "is-playing" : ""}`}>
@@ -23,7 +27,15 @@ export function WorkspaceShell({ view, count, starting, status, ready, currentNa
       <div class="sidebar-footer"><span>QUOIN WEB</span><span>${VERSION}</span></div>
     </aside>`}
     <div class="workspace-body">
-      ${playing ? html`<header class=${`player-bar ${barShown ? "" : "hidden-bar"}`}>
+      ${playing ? html`<header class=${`player-bar ${barShown ? "" : "hidden-bar"}`} inert=${!barShown} aria-hidden=${!barShown}
+        onPointerDown=${event => { if (event.target.closest('button')) return; barSwipe.current={id:event.pointerId,x:event.clientX,y:event.clientY}; event.currentTarget.setPointerCapture?.(event.pointerId); }}
+        onPointerMove=${event => { if(upwardSwipe(barSwipe.current,event)) {barSwipe.current=null;onHideBar();} }}
+        onPointerUp=${()=>{barSwipe.current=null;}} onPointerCancel=${()=>{barSwipe.current=null;}}>
+        <button class="player-bar-handle" aria-label="收起工具栏，可向上滑动" title="上滑或点击收起工具栏"
+          onPointerDown=${event => { barSwipe.current = {id:event.pointerId,x:event.clientX,y:event.clientY}; event.currentTarget.setPointerCapture?.(event.pointerId); }}
+          onPointerMove=${event => { if (upwardSwipe(barSwipe.current,event)) { barSwipe.current=null; onHideBar(); } }}
+          onPointerUp=${() => { barSwipe.current=null; }} onPointerCancel=${() => { barSwipe.current=null; }}
+          onClick=${onHideBar}><span aria-hidden="true">⌃</span></button>
         <button class="icon-button bar-back" onClick=${onBack} aria-label=${T("player.back")} title=${T("player.back")}><${Icon} name="back" /></button>
         <span class="player-divider"></span><span class="bar-title">${currentName}</span><span class=${`dot ${paused ? "paused" : ""}`} title=${paused ? T("player.paused") : T("player.running")}></span><span class="spacer"></span>
         <button onClick=${onPause} aria-label=${paused ? T("player.resume") : T("player.pause")}><${Icon} name=${paused ? "play" : "pause"} size=${17} /><span>${paused ? T("player.resume") : T("player.pause")}</span></button>
@@ -35,6 +47,10 @@ export function WorkspaceShell({ view, count, starting, status, ready, currentNa
         <button onClick=${onFullscreen} aria-label=${fullscreen ? T("player.exitFullscreen") : T("player.fullscreen")} title=${fullscreen ? T("player.exitFullscreen") : T("player.fullscreen")}><${Icon} name="expand" size=${18} /><span>${T("player.fullscreen")}</span></button>
         <button class="icon-button" onClick=${() => onNavigate("settings")} aria-label=${T("player.settings")} title=${T("player.settings")}><${Icon} name="settings" /></button>
       </header>` : html`<header class="topbar"><button class="mobile-brand" aria-label=${T("studio.home")} onClick=${() => onNavigate("library")}><${BrandMark} size=${24} /><b>Quoin</b></button><div class="breadcrumb"><span>${T("manager.console")}</span><span class="breadcrumb-slash">/</span><strong>${title}</strong></div><div class="topbar-right">${starting ? html`<span class="status-badge"><i class="busy-dot"></i>${T("status.starting")}</span>` : html`<span class="status-badge"><i></i>${T("manager.idle")}</span>`}</div></header>`}
+      ${playing && !barShown && html`<button class="player-bar-reveal" aria-label="展开游戏工具栏"
+        onPointerDown=${()=>{revealPressed.current=true;}}
+        onPointerCancel=${()=>{revealPressed.current=false;}}
+        onClick=${event=>{if(event.detail===0 || revealPressed.current) {revealPressed.current=false;onShowBar();}}}>⌄ 工具栏</button>`}
       <main id="main-content" tabindex="-1" class=${playing ? "play-main" : "workspace-main"}>
         ${notice && html`<div class="notice" role="status"><${Icon} name="info" size=${18} /><span>${T(status)}</span></div>`}
         ${children}

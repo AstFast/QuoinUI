@@ -213,6 +213,26 @@ bool Bridge::librarySetupComplete() const {
         || !settings.value(QStringLiteral("libraryRoot")).toString().isEmpty();
 }
 
+bool Bridge::logPrivacy() const { return QSettings().value("privacy/logFilter", true).toBool(); }
+void Bridge::setLogPrivacy(bool enabled) {
+    if (logPrivacy() == enabled) return;
+    QSettings settings; settings.setValue("privacy/logFilter", enabled); settings.sync();
+    emit logPrivacyChanged();
+}
+QString Bridge::filterLogText(const QString &text) const {
+    if (!logPrivacy()) return text.left(2048);
+    static const QRegularExpression fault(QStringLiteral("instruction fetch from (0x[0-9a-fA-F]{1,8}) at (0x[0-9a-fA-F]{1,8}) \\((ARM|Thumb)\\)"));
+    const auto match = fault.match(text);
+    if (match.hasMatch()) return QStringLiteral("Guest instruction fault: address=%1 pc=%2 mode=%3").arg(match.captured(1), match.captured(2), match.captured(3));
+    if (text.startsWith("Starting ")) return QStringLiteral("Session starting");
+    if (text.startsWith("Guest session started:") || text.startsWith("HLE core took over:")) return QStringLiteral("Guest session started");
+    if (text.startsWith("Game exited:") || text == "The game has ended" || text == "Game exited") return QStringLiteral("Guest session ended");
+    if (text == "Simulation paused" || text == "Simulation resumed") return text;
+    if (text.contains("guest fault", Qt::CaseInsensitive)) return QStringLiteral("Guest fault (details filtered)");
+    if (text.contains("Screenshot", Qt::CaseInsensitive)) return QStringLiteral("Screenshot event (details filtered)");
+    return QStringLiteral("Runtime event (details filtered)");
+}
+
 QString Bridge::libraryFolderError(const QString &path, bool builtin) const {
     const QString folder = builtin ? defaultLibraryRoot() : path.trimmed();
     if (folder.isEmpty()) return tr("Choose a library folder first.");
@@ -267,6 +287,7 @@ void Bridge::resetPreferences(bool appearanceOnly) {
     emit appearanceChanged();
     emit settingsChanged();
     emit languageChanged();
+    if (!appearanceOnly) emit logPrivacyChanged();
 }
 
 void Bridge::setAppearance(const QVariantMap &value) {

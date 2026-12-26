@@ -193,3 +193,8 @@ summary::-webkit-details-marker { display: none; }
 :root[data-motion="true"] .workspace::after { animation:workspace-glow 4s ease-in-out infinite alternate; }
 @keyframes workspace-glow { to { opacity:.1; } }
 @media(prefers-reduced-motion:reduce) { .workspace::after { animation:none!important; } }
+
+.player-bar .player-bar-handle { position:absolute; bottom:-23px; left:50%; transform:translateX(-50%); width:72px; min-height:24px; padding:0; border-radius:0 0 12px 12px; touch-action:none; }
+.player-bar-reveal { position:fixed; z-index:41; left:50%; top:env(safe-area-inset-top,0px); transform:translateX(-50%); min-height:28px; padding:3px 16px; font-size:12px; border-radius:0 0 10px 10px; opacity:.8; }
+.player-bar { touch-action:none; }
+.pad button:not(.pressed):hover, .keypad button:not(.pressed):hover { background:rgba(34,34,42,.86); border-color:rgba(255,255,255,.14); filter:none; }

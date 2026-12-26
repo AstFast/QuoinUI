@@ -72,7 +72,7 @@ export function makeZip(entries) {
 
 function safeSaveName(name) {
   const parts = name.replaceAll("\\", "/").split("/");
-  if (name.startsWith("/") || parts.some((p) => p === ".." || /[:\x00]/.test(p))) throw new Error("badZip");
+  if (parts[0] === "" || parts.some((p) => p === ".." || /[:\x00]/.test(p))) throw new Error("badZip");
   const clean = parts.filter((p) => p && p !== ".").join("/");
   if (!clean) throw new Error("badZip");
   return clean;
@@ -103,8 +103,12 @@ export async function readLimited(stream, limit) {
   return output;
 }
 
-export async function readZip(bytes) {
-  if (bytes.byteLength > MAX_ARCHIVE_BYTES) throw new Error("tooBig");
+export async function readZip(bytes, limits = {}) {
+  const maxArchive = limits.archive ?? MAX_ARCHIVE_BYTES;
+  const maxFile = limits.file ?? MAX_SAVE_FILE;
+  const maxTotal = limits.total ?? MAX_SAVE_TOTAL;
+  const maxEntries = limits.entries ?? 4096;
+  if (bytes.byteLength > maxArchive) throw new Error("tooBig");
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const has = (at, len) => Number.isSafeInteger(at) && at >= 0 && at + len <= bytes.length;
   let eocd = -1;
@@ -116,7 +120,7 @@ export async function readZip(bytes) {
   const cdSize = view.getUint32(eocd + 12, true);
   const cdOffset = view.getUint32(eocd + 16, true);
   if (view.getUint16(eocd + 4, true) || view.getUint16(eocd + 6, true) ||
-      view.getUint16(eocd + 8, true) !== count || count > 4096 || cdOffset + cdSize !== eocd) throw new Error("badZip");
+      view.getUint16(eocd + 8, true) !== count || count > maxEntries || cdOffset + cdSize !== eocd) throw new Error("badZip");
   const out = [];
   const names = new Set();
   const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -133,11 +137,14 @@ export async function readZip(bytes) {
     const recordLen = 46 + nameLen + view.getUint16(p + 30, true) + view.getUint16(p + 32, true);
     const localAt = view.getUint32(p + 42, true);
     if (flags & 1 || view.getUint16(p + 34, true) || p + recordLen > eocd) throw new Error("badZip");
+    const kind = (view.getUint32(p + 38, true) >>> 16) & 0xf000;
+    if (kind && kind !== 0x8000 && kind !== 0x4000) throw new Error("badZip");
     const rawName = bytes.subarray(p + 46, p + 46 + nameLen);
     const name = decoder.decode(rawName);
     p += recordLen;
+    safeSaveName(name.replace(/\/$/, ""));
     if (name.endsWith("/") || name.startsWith("__MACOSX/") || name.split("/").pop().startsWith("._")) continue;
-    if (usize > MAX_SAVE_FILE || total + usize > MAX_SAVE_TOTAL) throw new Error("tooBig");
+    if (usize > maxFile || total + usize > maxTotal) throw new Error("tooBig");
     if (!has(localAt, 30) || view.getUint32(localAt, true) !== 0x04034b50 ||
         view.getUint16(localAt + 6, true) !== flags || view.getUint16(localAt + 8, true) !== method) throw new Error("badZip");
     const lName = view.getUint16(localAt + 26, true);
@@ -145,7 +152,7 @@ export async function readZip(bytes) {
     if (!has(dataAt, csize) || dataAt + csize > cdOffset ||
         decoder.decode(bytes.subarray(localAt + 30, localAt + 30 + lName)) !== name) throw new Error("badZip");
     const key = safeSaveName(name);
-    if (names.has(key)) throw new Error("badZip");
+    if (names.has(key.toLowerCase())) throw new Error("badZip");
     const raw = bytes.subarray(dataAt, dataAt + csize);
     let data;
     if (method === 0) {
@@ -153,10 +160,10 @@ export async function readZip(bytes) {
       data = raw.slice();
     } else if (method === 8) {
       const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-      data = await readLimited(stream, Math.min(MAX_SAVE_FILE, MAX_SAVE_TOTAL - total, usize));
+      data = await readLimited(stream, Math.min(maxFile, maxTotal - total, usize));
     } else throw new Error("badZip");
     if (data.length !== usize || crc32(data) !== crc) throw new Error("badZip");
-    names.add(key);
+    names.add(key.toLowerCase());
     total += data.length;
     out.push([key, data]);
   }

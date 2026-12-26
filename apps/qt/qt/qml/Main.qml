@@ -161,10 +161,12 @@ ApplicationWindow {
         return (value < 10 ? "0" : "") + value
     }
 
+    property double logStartedAt: Date.now()
+    Connections { target: bridge; function onLogPrivacyChanged() { logModel.clear(); window.logStartedAt = Date.now() } }
     function pushLog(level, message) {
         var now = new Date()
         var stamp = pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds())
-        logModel.append({ t: stamp, lvl: level, msg: message })
+        logModel.append({ t: bridge.logPrivacy ? "+" + ((Date.now() - logStartedAt) / 1000).toFixed(1) + "s" : stamp, lvl: level, msg: bridge.filterLogText(String(message)) })
         // Deep enough to hold a whole session's worth of a talkative pack; the view filters and
         // exports whatever is here.
         if (logModel.count > 1000)
@@ -898,12 +900,14 @@ ApplicationWindow {
         }
 
         if (window.devLogTest) {
-            // A known set for the log page's own test: one of each level, one match for a search, and
-            // enough lines that the counts have to be computed rather than assumed.
-            window.pushLog("INFO", "log-test needle one")
-            window.pushLog("WARN", "log-test warning")
-            window.pushLog("ERR", "log-test error")
-            window.pushLog("OK", "log-test needle two")
+            // Synthetic view fixtures bypass runtime filtering; no game data is used.
+            logModel.clear()
+            for (var fixture of [
+                {lvl: "INFO", msg: "log-test needle one"},
+                {lvl: "WARN", msg: "log-test warning"},
+                {lvl: "ERR", msg: "log-test error"},
+                {lvl: "OK", msg: "log-test needle two"}
+            ]) logModel.append({t: "+0.0s", lvl: fixture.lvl, msg: fixture.msg})
         }
 
         if (window.devLaunchDemo) {

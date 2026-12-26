@@ -890,12 +890,9 @@ pub unsafe extern "C" fn quoin_session_new(
                     .and_then(|stem| stem.to_str())
                     .unwrap_or("unknown")
                     .to_string();
-                // The decision is written down before the guest runs, in the same words the CLI uses:
-                // a window that answers a paid-content check has to say which profile and subscriber
-                // it answered as, or the reason a title opened would only exist in a debugger.
+                // Keep the authorization decision without subscriber or application identifiers.
                 eprintln!(
-                    "auth: app={app_id} subscriber={} default={} -> {}",
-                    profile.subscriber_number.as_deref().unwrap_or("<unset>"),
+                    "auth: default={} -> {}",
                     profile.default.name(),
                     profile.decision_for(&app_id).name()
                 );
@@ -986,8 +983,8 @@ pub unsafe extern "C" fn quoin_session_new(
             let audio = if sound_enabled {
                 match quoin_host_audio::open_shared(Arc::clone(&shared)) {
                     Ok(output) => Some(output),
-                    Err(error) => {
-                        eprintln!("no sound: {error}");
+                    Err(_) => {
+                        eprintln!("no sound: audio initialization failed");
                         None
                     }
                 }

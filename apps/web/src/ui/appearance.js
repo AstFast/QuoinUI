@@ -37,5 +37,5 @@ export function Appearance({ playing = false }) {
 
 export function ResetSettings() {
   const [error,setError] = useState('');
-  return html`<section class="settings-card"><div class="setting-row"><span><strong>重置设置</strong><small>保留游戏、存档和游戏库</small></span><button onClick=${()=>window.dispatchEvent(new Event('quoin-reset-appearance'))}>重置外观</button><button onClick=${()=>{if(confirm('恢复默认界面及模拟器设置？游戏、存档和单游戏配置会保留，页面将重新加载。')) {try {localStorage.removeItem('quoin.settings');localStorage.removeItem(KEY);location.reload();} catch {setError('无法重置设置。');}}}}>重置模拟器设置</button></div><p role="status">${error}</p></section>`;
+  return html`<section class="settings-card"><div class="setting-row"><span><strong>重置设置</strong><small>保留游戏、存档和游戏库</small></span><button onClick=${()=>window.dispatchEvent(new Event('quoin-reset-appearance'))}>重置外观</button><button onClick=${()=>{if(confirm('恢复默认界面及模拟器设置？游戏、存档和单游戏配置会保留，页面将重新加载。')) {try {localStorage.removeItem('quoin.settings');localStorage.removeItem('quoin.logPrivacy');localStorage.removeItem(KEY);location.reload();} catch {setError('无法重置设置。');}}}}>重置模拟器设置</button></div><p role="status">${error}</p></section>`;
 }

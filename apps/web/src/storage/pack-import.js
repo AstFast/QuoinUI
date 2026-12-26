@@ -181,6 +181,7 @@ export function createImporter(library, platform = globalThis) {
       const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
       out.push({
         name: file.name,
+        size: file.size,
         webkitRelativePath: path,
         arrayBuffer: () => file.arrayBuffer(),
       });
