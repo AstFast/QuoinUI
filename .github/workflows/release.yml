@@ -39,6 +39,8 @@ jobs:
           arch: win64_mingw
           tools: tools_mingw,15.1.0
           setup-python: false
+          aqtversion: '==3.3.*'
+          extra: --verbose
 
       - name: Install Rust GNU target
         uses: dtolnay/rust-toolchain@stable
@@ -87,7 +89,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-release
-          path: release-assets/Quoin-0.0.1-Windows-x64.zip
+          path: release-assets/Quoin-*-Windows-x64.zip
           if-no-files-found: error
 
   web:
@@ -154,11 +156,18 @@ jobs:
           $version = $env:GITHUB_REF_NAME -replace '^v', ''
           ./tools/package-release.ps1 -Version $version -Platform web
 
+      - name: Copy compiled Web package
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          Copy-Item "BREW/QuoinUI/out/release/v$version/Quoin-$version-Web.zip" "release-assets/Quoin-$version-Web.zip"
+
       - name: Upload Web package
         uses: actions/upload-artifact@v4
         with:
           name: web-release
-          path: BREW/QuoinUI/out/release/v0.0.1/Quoin-0.0.1-Web.zip
+          path: release-assets/Quoin-*-Web.zip
           if-no-files-found: error
 
   publish:
