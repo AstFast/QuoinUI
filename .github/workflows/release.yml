@@ -40,7 +40,7 @@ jobs:
           target: desktop
           arch: win64_mingw
           tools: tools_mingw1510
-          modules: qttools qtshadertools qttasktree
+          modules: qtshadertools qttasktree
           setup-python: false
           aqtsource: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
 
@@ -53,7 +53,7 @@ jobs:
           target: desktop
           arch: win64_mingw
           tools: tools_mingw1510
-          modules: qttools qtshadertools qttasktree
+          modules: qtshadertools qttasktree
           setup-python: false
           aqtsource: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
           dir: ${{ runner.temp }}/qt-retry
