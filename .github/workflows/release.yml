@@ -40,7 +40,6 @@ jobs:
           tools: tools_mingw,15.1.0
           setup-python: false
           aqtversion: '==3.3.*'
-          extra: --verbose
 
       - name: Install Rust GNU target
         uses: dtolnay/rust-toolchain@stable
