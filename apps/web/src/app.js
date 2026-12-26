@@ -1,5 +1,5 @@
 import { runtimeLog } from './shared/runtime-log.js';
-import { releasePadPointer, clearPadPointers } from './ui/player-input.js';
+import { releasePadPointer, clearPadPointers, rotatedKey, rotatedPadMap, blocksGameKey } from './ui/player-input.js';
 import { expandGameFiles } from './storage/game-archive.js';
 import { Appearance } from './ui/appearance.js';
 import { useDialogFocus } from "./ui/dialog-focus.js";
@@ -29,7 +29,7 @@ import { keyOf } from "./storage/paths.js";
 
 // Browser application shell: compose services and route UI events through their public APIs.
 import { render } from "preact";
-import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { defaultPadMap, isAltGraph, keyLookup, normalizeKeymap, normalizePadMap, normalizePadPos, PAD_MAP_VERSION, resolveKey, upgradeLegacyPadMap } from "./controls.js";
 import { makeT, resolveLang } from "./i18n.js";
 import { readZip, MAX_ARCHIVE_BYTES } from "./storage/save-archive.js";
@@ -374,7 +374,9 @@ function App() {
   // The keyboard map a key event sees, from the latest settings; the listeners are added once.
   const activeKey = ready && engine.current() ? engine.current().key : null;
   const activeControls = activeKey ? apps[activeKey] || {} : {};
-  const activePadMap = normalizePadMap(activeControls.padMap || settings.padMap);
+  const rotationRef = useRef(0);
+  rotationRef.current = normalizeRotation(settings.rotation);
+  const activePadMap = rotatedPadMap(normalizePadMap(activeControls.padMap || settings.padMap), settings.rotation);
   const activePadPos = normalizePadPos(activeControls.padPos || settings.padPos);
   const keysRef = useRef({});
   keysRef.current = keyLookup(activeControls.keymap || settings.keymap);
@@ -606,17 +608,6 @@ function App() {
 
   useEffect(() => {
     let composing = false;
-    const isTyping = (target) => {
-      if (!target) return false;
-      if (target.isContentEditable) return true;
-      if (/^(INPUT|SELECT|TEXTAREA|BUTTON|A|OPTION)$/.test(target.tagName)) return true;
-      return (
-        typeof target.closest === "function" &&
-        !!target.closest(
-          "button, a, input, select, textarea, [contenteditable], [role='button']",
-        )
-      );
-    };
     const normalizedKey = (key) =>
       typeof key === "string" && key.length === 1 ? key.toLowerCase() : key;
     const keyId = (event) => event.code || normalizedKey(event.key) || "";
@@ -670,12 +661,12 @@ function App() {
       return sent;
     };
     const onKeyDown = (event) => {
-      if (isTyping(event.target) || event.isComposing || modalOpenRef.current) return;
+      if (blocksGameKey(event.target, event.key) || event.isComposing || modalOpenRef.current) return;
       const modifiers = brewModifiers(event);
       const plain = !event.ctrlKey && !event.altKey && !event.metaKey;
       const running = viewRef.current === "play" && engine.isRunning();
       const playing = running && !pausedRef.current;
-      const mapped = running ? resolveKey(keysRef.current, event) : null;
+      const mapped = running ? rotatedKey(resolveKey(keysRef.current, event), rotationRef.current) : null;
       const code = playing ? mapped : null;
       if (code != null) {
         event.preventDefault();
@@ -728,15 +719,15 @@ function App() {
         event.preventDefault();
         return;
       }
-      if (isTyping(event.target) || !engine.isRunning()) return;
+      if (blocksGameKey(event.target, event.key) || !engine.isRunning()) return;
       const code = resolveKey(keysRef.current, event);
       if (code != null) {
-        engine.release(code, brewModifiers(event));
+        // No keyboard hold was acquired; do not release a touch/gamepad owner.
         event.preventDefault();
       }
     };
     const compositionAllowed = (event) =>
-      !isTyping(event.target) &&
+      !blocksGameKey(event.target, event.key) &&
       !modalOpenRef.current &&
       viewRef.current === "play" &&
       engine.isRunning() &&
@@ -1148,7 +1139,17 @@ function App() {
 
   useEffect(() => {
     clearPadPointers(padPointers.current, code => engine.release(code));
-  }, [settings.pad, settings.padLayout, settings.rotation, settings.padMap]);
+  }, [settings.pad, settings.padLayout, settings.padMap]);
+
+  useLayoutEffect(() => {
+    // Both settings and the toolbar can rotate. Drop old-orientation holds before remapping.
+    downCodes.current.clear();
+    engine.releaseAll();
+    gamepadCodes.current.clear();
+    gamepadPerPad.current.clear();
+    padPointers.current.clear();
+    releaseCanvasPointer();
+  }, [settings.rotation]);
 
   const onPadDown = (event, code) => {
     if (event.button !== 0) return;

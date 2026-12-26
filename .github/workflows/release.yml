@@ -3,31 +3,21 @@ name: Release Quoin
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   windows:
-    runs-on: ${{ github.ref_name == 'v0.0.1' && 'ubuntu-latest' || 'windows-latest' }}
+    runs-on: windows-latest
     steps:
-      - name: Download the published Windows package
-        if: github.ref_name == 'v0.0.1'
-        shell: bash
-        run: |
-          mkdir -p release-assets
-          curl --fail --location --retry 3 \
-            'https://github.com/AstFast/QuoinUI/releases/download/v0.0.1/Quoin-0.0.1-Windows-x64.zip' \
-            --output release-assets/Quoin-0.0.1-Windows-x64.zip
-
       - name: Check out QuoinUI
-        if: github.ref_name != 'v0.0.1'
         uses: actions/checkout@v4
         with:
           path: BREW/QuoinUI
 
       - name: Check out QuoinHLE
-        if: github.ref_name != 'v0.0.1'
         uses: actions/checkout@v4
         with:
           repository: AstFast/QuoinHLE
@@ -36,13 +26,11 @@ jobs:
           submodules: recursive
 
       - name: Select supported Python for Qt installer
-        if: github.ref_name != 'v0.0.1'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install Qt and MinGW
-        if: github.ref_name != 'v0.0.1'
         uses: jurplel/install-qt-action@v4
         with:
           version: 6.12.1
@@ -53,13 +41,11 @@ jobs:
           setup-python: false
 
       - name: Install Rust GNU target
-        if: github.ref_name != 'v0.0.1'
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-gnu
 
       - name: Configure MinGW toolchain
-        if: github.ref_name != 'v0.0.1'
         shell: pwsh
         run: |
           $qt = $env:QT_ROOT_DIR
@@ -70,25 +56,32 @@ jobs:
           "QUOIN_QT_HOME=$qt" >> $env:GITHUB_ENV
           "QUOIN_MINGW_HOME=$mingw" >> $env:GITHUB_ENV
           "CARGO_BUILD_TARGET=x86_64-pc-windows-gnu" >> $env:GITHUB_ENV
+          $workspace = $env:GITHUB_WORKSPACE
+          $userHome = $env:USERPROFILE
+          "RUSTFLAGS=--remap-path-prefix=$workspace=/quoin-source --remap-path-prefix=$userHome=/quoin-home" >> $env:GITHUB_ENV
+          $cflags = "-ffile-prefix-map=$workspace=/quoin-source -ffile-prefix-map=$userHome=/quoin-home -fmacro-prefix-map=$workspace=/quoin-source -fmacro-prefix-map=$userHome=/quoin-home"
+          "CFLAGS=$cflags" >> $env:GITHUB_ENV
 
       - name: Build Windows release
-        if: github.ref_name != 'v0.0.1'
         working-directory: BREW/QuoinUI
-        shell: pwsh
-        run: .\build.ps1 -Version 0.0.1 -Target x86_64-pc-windows-gnu -NoWeb -Package
-
-      - name: Package Windows release
-        if: github.ref_name != 'v0.0.1'
-        working-directory: BREW/QuoinUI
-        shell: pwsh
-        run: .\tools\package-release.ps1 -Version 0.0.1 -Target x86_64-pc-windows-gnu -Platform windows
-
-      - name: Copy compiled Windows package
-        if: github.ref_name != 'v0.0.1'
         shell: pwsh
         run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          .\build.ps1 -Version $version -Target x86_64-pc-windows-gnu -NoWeb -Package
+
+      - name: Package Windows release
+        working-directory: BREW/QuoinUI
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          .\tools\package-release.ps1 -Version $version -Target x86_64-pc-windows-gnu -Platform windows
+
+      - name: Copy compiled Windows package
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
           New-Item -ItemType Directory -Force -Path release-assets | Out-Null
-          Copy-Item 'BREW/QuoinUI/out/release/v0.0.1/Quoin-0.0.1-Windows-x64.zip' 'release-assets/Quoin-0.0.1-Windows-x64.zip'
+          Copy-Item "BREW/QuoinUI/out/release/v$version/Quoin-$version-Windows-x64.zip" "release-assets/Quoin-$version-Windows-x64.zip"
 
       - name: Upload Windows package
         uses: actions/upload-artifact@v4
@@ -125,10 +118,18 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
+      - name: Redact build paths from Web artifacts
+        shell: bash
+        run: |
+          echo "RUSTFLAGS=--remap-path-prefix=$GITHUB_WORKSPACE=/quoin-source --remap-path-prefix=$HOME=/quoin-home" >> "$GITHUB_ENV"
+          echo "CFLAGS=-ffile-prefix-map=$GITHUB_WORKSPACE=/quoin-source -ffile-prefix-map=$HOME=/quoin-home -fmacro-prefix-map=$GITHUB_WORKSPACE=/quoin-source -fmacro-prefix-map=$HOME=/quoin-home" >> "$GITHUB_ENV"
+
       - name: Sync release version
         working-directory: BREW/QuoinUI
         shell: pwsh
-        run: ./build.ps1 -Version 0.0.1 -ConfigureOnly -NoCore -NoWeb -NoQt
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          ./build.ps1 -Version $version -ConfigureOnly -NoCore -NoWeb -NoQt
 
       - name: Install WebAssembly tools
         shell: bash
@@ -149,7 +150,9 @@ jobs:
       - name: Package Web release
         working-directory: BREW/QuoinUI
         shell: pwsh
-        run: ./tools/package-release.ps1 -Version 0.0.1 -Platform web
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          ./tools/package-release.ps1 -Version $version -Platform web
 
       - name: Upload Web package
         uses: actions/upload-artifact@v4
@@ -177,8 +180,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: Quoin 0.0.1
-          body_path: docs/releases/v0.0.1.md
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && 'v0.0.1-fixed' || github.ref_name }}
+          name: Quoin 0.0.1-fixed
           files: release-assets/*
           overwrite_files: true
           draft: false
