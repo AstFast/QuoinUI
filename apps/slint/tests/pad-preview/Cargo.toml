@@ -1,0 +1,16 @@
+[package]
+name = "quoin-pad-preview-tests"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[profile.dev.package.quoin-pad-preview-tests]
+debug = 0
+
+[dependencies]
+slint = { version = "=1.19.0", default-features = false, features = ["std", "renderer-software", "compat-1-2"] }
+
+[build-dependencies]
+slint-build = "=1.19.0"

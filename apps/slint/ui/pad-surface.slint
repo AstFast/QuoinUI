@@ -2,6 +2,20 @@ import {Palette,Key,PadRegistry} from "components.slint";
 
 export global PadEditorRegistry {callback region(int,float,float,float,float);}
 
+export global GameLayout {
+    out property<length> side-padding:8px;
+    out property<length> top-padding:6px;
+    out property<length> bottom-padding:8px;
+    out property<length> row-spacing:12px;
+    out property<length> input-height:16px;
+    public pure function viewport-width(window-width:length)->length {
+        return max(1px,window-width - 2*GameLayout.side-padding);
+    }
+    public pure function viewport-height(window-height:length,safe-top:length,safe-bottom:length,show-input:bool)->length {
+        return max(1px,window-height - safe-top - safe-bottom - GameLayout.top-padding - GameLayout.bottom-padding - (show-input ? GameLayout.input-height + GameLayout.row-spacing : 0px));
+    }
+}
+
 export struct PadKey {
     code:int, label:string, cx:float, cy:float, scale:float, alpha:float, shown:bool,
 }
@@ -13,6 +27,9 @@ export component PadSurface inherits Rectangle {
     in property<bool> active;
     in property<int> selected;
     in property<bool> grid:true;
+    in property<length> reference-width:root.width;
+    in property<length> reference-height:root.height;
+    property<float> canvas-scale:min(root.width/max(1px,root.reference-width),root.height/max(1px,root.reference-height));
     callback edge(int,bool,int);
     callback select(int);
     callback reposition(int,float,float,bool);
@@ -25,10 +42,10 @@ export component PadSurface inherits Rectangle {
         for col in 9: Rectangle {y:0px;x:(col+1)*parent.width/10;height:parent.height;width:1px;background:Palette.line;opacity:0.3;}
     }
     for item[index] in root.keys: Rectangle {
-        property<length> side:max(28px,min(88px,min(root.width,root.height)*0.13*item.scale));
-        x:max(0px,min(root.width - self.width,item.cx*root.width - self.width/2));
-        y:max(0px,min(root.height - self.height,item.cy*root.height - self.height/2));
-        width:self.side*1.08;height:self.side;
+        property<length> reference-side:max(28px,min(88px,min(root.reference-width,root.reference-height)*0.13*item.scale));
+        x:max(0px,min(root.reference-width - self.reference-side*1.08,item.cx*root.reference-width - self.reference-side*0.54))*root.canvas-scale;
+        y:max(0px,min(root.reference-height - self.reference-side,item.cy*root.reference-height - self.reference-side/2))*root.canvas-scale;
+        width:self.reference-side*1.08*root.canvas-scale;height:self.reference-side*root.canvas-scale;
         visible:item.shown || root.editing;
         opacity:root.editing ? item.shown ? 1 : 0.32 : item.alpha;
         property<int> geometry-tick:PadRegistry.tick;
@@ -39,10 +56,10 @@ export component PadSurface inherits Rectangle {
             edge(c,d,f)=>{root.edge(c,d,f);}
         }
         if root.editing: Rectangle {
-            width:parent.width;height:parent.height;border-radius:12px;
+            width:parent.width;height:parent.height;border-radius:12px*root.canvas-scale;
             background:root.selected==index ? Palette.accent : Palette.panel;
             border-width:root.selected==index ? 2px : 1px;border-color:root.selected==index ? Palette.accent : Palette.muted;
-            Text {text:item.label;color:root.selected==index ? Palette.ink : Palette.text;font-size:14px;font-weight:600;horizontal-alignment:center;vertical-alignment:center;}
+            Text {text:item.label;color:root.selected==index ? Palette.ink : Palette.text;font-size:(item.label=="OK" ? 13px : 18px)*root.canvas-scale;font-weight:600;horizontal-alignment:center;vertical-alignment:center;}
         }
     }
     if root.editing: TouchArea {

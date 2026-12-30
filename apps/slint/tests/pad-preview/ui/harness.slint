@@ -1,0 +1,24 @@
+import {PadKey,PadSurface,GameLayout} from "../../../ui/pad-surface.slint";
+import {PadEditor} from "../../../ui/pad-editor.slint";
+export {PadEditorRegistry} from "../../../ui/pad-surface.slint";
+export {PadRegistry} from "../../../ui/components.slint";
+
+export component PadPreviewTestWindow inherits Window {
+    preferred-width:420px;preferred-height:860px;
+    in property<[PadKey]> keys;
+    in property<bool> editing;
+    in property<bool> show-input:true;
+    in property<int> orientation;
+    property<bool> landscape:root.width>root.height;
+    if !root.editing: PadSurface {
+        x:GameLayout.side-padding;y:GameLayout.top-padding;
+        width:GameLayout.viewport-width(root.width);
+        height:GameLayout.viewport-height(root.height,0px,0px,root.show-input);
+        keys:root.keys;
+    }
+    if root.editing: PadEditor {
+        width:parent.width;height:parent.height;keys:root.keys;orientation:root.orientation;
+        reference-width:GameLayout.viewport-width(root.landscape==(root.orientation==1) ? root.width : root.height);
+        reference-height:GameLayout.viewport-height(root.landscape==(root.orientation==1) ? root.height : root.width,0px,0px,root.show-input);
+    }
+}

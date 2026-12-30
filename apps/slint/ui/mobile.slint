@@ -1,6 +1,6 @@
 export {PadRegistry} from "components.slint";
 export {PadKey,PadEditorRegistry} from "pad-surface.slint";
-import {PadKey,PadSurface} from "pad-surface.slint";
+import {PadKey,PadSurface,GameLayout} from "pad-surface.slint";
 import {PadEditor} from "pad-editor.slint";
 import {SessionMenu,GameMenuButton} from "session-menu.slint";
 import {DiagnosticsPage,DiagnosticMetric} from "diagnostics.slint";
@@ -116,7 +116,7 @@ export component MobileWindow inherits Window {
         width:parent.width;height:parent.height;
         key-pressed(event)=>{if root.navigation-key(event.text,true){accept}else if root.playing && !root.session-menu && !root.pad-editing && !root.run-settings && !root.run-diagnostics && root.confirm-action==""{root.host-key(event.text,true);accept}else{reject}}
         key-released(event)=>{if root.navigation-key(event.text,false){accept}else if root.playing && !root.run-settings && !root.run-diagnostics{root.host-key(event.text,false);accept}else{reject}}
-        VBox {x:0px;y:0px;width:parent.width;height:parent.height;padding-top:root.safe-area-insets.top + (root.playing && !root.run-settings && !root.run-diagnostics ? 6px : 8px);padding-bottom:root.safe-area-insets.bottom + 8px;padding-left:root.playing && !root.run-settings && !root.run-diagnostics ? 8px : 12px;padding-right:self.padding-left;spacing:8px;
+        VBox {x:0px;y:0px;width:parent.width;height:parent.height;padding-top:root.safe-area-insets.top + (root.playing && !root.run-settings && !root.run-diagnostics ? GameLayout.top-padding : 8px);padding-bottom:root.safe-area-insets.bottom + GameLayout.bottom-padding;padding-left:root.playing && !root.run-settings && !root.run-diagnostics ? GameLayout.side-padding : 12px;padding-right:self.padding-left;spacing:8px;
             if !root.playing || root.run-settings || root.run-diagnostics: HBox {height:44px;spacing:8px;
                 if !root.playing: Rectangle {width:24px;Image {source:@image-url("../../../assets/app-icon.png");width:24px;height:24px;y:(parent.height - self.height)/2;image-fit:contain;}}
                 if root.playing: IconButton {icon:"back";width:40px;height:40px;clicked=>{root.navigate-back();}}
@@ -286,7 +286,7 @@ export component MobileWindow inherits Window {
                 export=>{root.export-diagnostics();}clear=>{root.clear-logs();}
                 privacy-settings=>{root.settings-tab=3;if root.playing{root.run-diagnostics=false;root.run-settings=true;}else{root.page=1;}}
             }
-            if root.playing && !root.run-settings && !root.run-diagnostics: VBox {spacing:12px;
+            if root.playing && !root.run-settings && !root.run-diagnostics: VBox {spacing:GameLayout.row-spacing;
                 viewport := Rectangle {
                     property<float> fit-scale:min(self.width/1px/(mod(root.rotation,2)==1 ? root.frame-height : root.frame-width),self.height/1px/(mod(root.rotation,2)==1 ? root.frame-width : root.frame-height));
                     property<float> draw-scale:root.integer-scale && self.fit-scale*root.pixel-ratio>=1 ? floor(self.fit-scale*root.pixel-ratio)/root.pixel-ratio : self.fit-scale;
@@ -304,7 +304,7 @@ export component MobileWindow inherits Window {
                     if root.custom-pad && root.pad-visible: PadSurface {width:parent.width;height:parent.height;keys:root.pad-buttons;key-states:root.key-states;active:!root.paused && !root.session-menu;edge(c,d,f)=>{root.key-edge(c,d,f);}}
                     GameMenuButton {x:12px;y:8px;opacity:root.menu-opacity/100;clicked=>{root.session-action(0);}}
                 }
-                if root.show-keys: HBox {height:16px;Text {text:"INPUT";color:Palette.subtle;font-size:8px;letter-spacing:1px;}Text {text:root.monitor=="" ? "—" : root.monitor;color:Palette.accent;font-size:10px;horizontal-alignment:right;}}
+                if root.show-keys: HBox {height:GameLayout.input-height;Text {text:"INPUT";color:Palette.subtle;font-size:8px;letter-spacing:1px;}Text {text:root.monitor=="" ? "—" : root.monitor;color:Palette.accent;font-size:10px;horizontal-alignment:right;}}
                 if root.pad-visible && !root.custom-pad: pad-control := HBox {
                     height:194px*root.pad-scale/100;spacing:12px;opacity:root.pad-opacity/100;
                     if root.pad-layout==2: VBox {spacing:6px;for row in 4: HBox {spacing:6px;for col in 3: Key {text:row==3 ? col==0 ? "*" : col==1 ? "0" : "#" : "\{row*3+col+1}";code:row==3 ? col==0 ? 57387 : col==1 ? 57377 : 57388 : 57378+row*3+col;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}}}
@@ -377,6 +377,10 @@ export component MobileWindow inherits Window {
     if root.pad-editing: PadEditor {
         x:0px;y:root.safe-area-insets.top;width:parent.width;height:parent.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
         keys:root.pad-buttons;frame:root.frame;selected:root.pad-selected;orientation:root.pad-orientation;error:root.pad-error;
+        reference-width:GameLayout.viewport-width(root.landscape==(root.pad-orientation==1) ? root.width : root.height);
+        reference-height:GameLayout.viewport-height(root.landscape==(root.pad-orientation==1) ? root.height : root.width,root.safe-area-insets.top,root.safe-area-insets.bottom,root.show-keys);
+        frame-width:root.frame-width;frame-height:root.frame-height;rotation:root.rotation;
+        integer-scale:root.integer-scale;smooth:root.smooth;pixel-ratio:root.pixel-ratio;
         scale<=>root.selected-scale;alpha<=>root.selected-alpha;shown<=>root.selected-shown;
         panel<=>root.pad-panel;grid<=>root.pad-snap;edit-pointer(a,x,y)=>{root.pad-edit-pointer(a,x,y);}
         action(a,v)=>{root.pad-action(a,v);}reposition(i,x,y,s)=>{root.pad-reposition(i,x,y,s);}adjust(s,a,v)=>{root.pad-adjust(s,a,v);}

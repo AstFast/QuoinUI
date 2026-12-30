@@ -67,7 +67,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: AstFast/QuoinHLE
-          ref: a98f69bacff6ad5c73d3a11d4986d168d4bf13df # Compatible QuoinHLE revision
+          ref: df9d75d1e605f290c665018446ad62cfb026a5fa # Compatible QuoinHLE revision
           path: BREW/QuoinHLE
           submodules: recursive
 
@@ -105,7 +105,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: AstFast/QuoinHLE
-          ref: a98f69bacff6ad5c73d3a11d4986d168d4bf13df # Compatible QuoinHLE revision
+          ref: df9d75d1e605f290c665018446ad62cfb026a5fa # Compatible QuoinHLE revision
           path: BREW/QuoinHLE
           submodules: recursive
 
