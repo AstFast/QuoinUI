@@ -220,7 +220,7 @@ void Bridge::setLogPrivacy(bool enabled) {
     emit logPrivacyChanged();
 }
 QString Bridge::filterLogText(const QString &text) const {
-    if (!logPrivacy()) return text.left(2048);
+    if (!logPrivacy()) return text.left(16384);
     static const QRegularExpression fault(QStringLiteral("instruction fetch from (0x[0-9a-fA-F]{1,8}) at (0x[0-9a-fA-F]{1,8}) \\((ARM|Thumb)\\)"));
     const auto match = fault.match(text);
     if (match.hasMatch()) return QStringLiteral("Guest instruction fault: address=%1 pc=%2 mode=%3").arg(match.captured(1), match.captured(2), match.captured(3));
@@ -695,6 +695,7 @@ int Bridge::rotation() const {
 void Bridge::setRotation(int degrees) {
     const int normalised = ((degrees % 360) + 360) % 360;
     const int chosen = (normalised / 90) * 90;
+    if (rotation()!=chosen) releaseAllKeys();
     QSettings().setValue(QStringLiteral("rotation"), chosen);
     emit settingsChanged();
 }
@@ -2041,9 +2042,12 @@ void Bridge::pollBoot() {
         return;
     }
     m_session = session;
+    m_paused=false;
     m_last = 0;
+    m_paused=false;m_pointerActive=false;
     m_lastFrame = QImage();
     m_heldKeys.clear();
+    m_directKeys.clear();
     m_buffer.assign(static_cast<size_t>(m_bootWidth) * m_bootHeight * 4, 0);
     m_timer.start();
     emit runningChanged();
@@ -2054,6 +2058,7 @@ void Bridge::pollBoot() {
 bool Bridge::startDemo(int width, int height) {
     if (m_shutdown) return false;
     stop();
+    m_paused=false;
     m_demo = quoin_demo_new(static_cast<uint32_t>(qBound(1, width, 4096)),
                             static_cast<uint32_t>(qBound(1, height, 4096)));
     if (!m_demo) {
@@ -2061,8 +2066,10 @@ bool Bridge::startDemo(int width, int height) {
         return false;
     }
     m_last = 0;
+    m_paused=false;m_pointerActive=false;
     m_lastFrame = QImage();
     m_heldKeys.clear();
+    m_directKeys.clear();
     m_buffer.clear();
     m_timer.start();
     emit runningChanged();
@@ -2096,8 +2103,10 @@ void Bridge::stop() {
         m_demo = nullptr;
     }
     m_last = 0;
+    m_paused=false;m_pointerActive=false;
     m_lastFrame = QImage();
     m_heldKeys.clear();
+    m_directKeys.clear();
     // The session is going away, so a release still waiting for its turn has nothing left to reach.
     m_pointerUpTimer.stop();
     m_pointerUpPending = false;
@@ -2121,6 +2130,13 @@ void Bridge::finishSession() {
 }
 
 void Bridge::pause(bool paused) {
+    if (paused) {
+        releaseAllKeys();
+        flushPointerMove();
+        flushPointerUp();
+        if (m_pointerActive) sendPointer("up",m_lastPointerX,m_lastPointerY,true);
+    }
+    m_paused=paused;
     if (m_session) {
         quoin_session_pause(m_session, paused ? 1 : 0);
         return;
@@ -2146,8 +2162,15 @@ bool Bridge::saveFrameTo(const QString &path) const {
     return !m_lastFrame.isNull() && m_lastFrame.save(path, "PNG");
 }
 
-void Bridge::keyEvent(int key, int modifiers, bool down, bool external) {
-    if (key <= 0 || (!m_demo && !m_session))
+bool Bridge::avkHeld(const QString &avk) const {
+    if (m_directKeys.contains(avk)) return true;
+    for (const auto &held : m_heldKeys) if (held.avk == avk) return true;
+    return false;
+}
+
+void Bridge::keyEvent(int key, int modifiers, bool down, bool external, quint32 scanCode) {
+    const QString identity=scanCode ? QStringLiteral("scan:%1").arg(scanCode) : QString::number(key);
+    if (key <= 0 || (down && m_paused) || (!m_demo && !m_session))
         return;
 
     const uint32_t bits = brewModifiers(modifiers, external);
@@ -2156,7 +2179,7 @@ void Bridge::keyEvent(int key, int modifiers, bool down, bool external) {
         // One physical key is either down or up, whatever modifiers happen to be held when it goes
         // down: keying this by the binding would let a second press slip through with Shift down, and
         // its release would then look for a binding the press never stored.
-        if (m_heldKeys.contains(QString::number(key)))
+        if (m_heldKeys.contains(identity))
             return;
         if (!m_inputLoaded)
             reloadInputMap();
@@ -2169,10 +2192,11 @@ void Bridge::keyEvent(int key, int modifiers, bool down, bool external) {
         const uint32_t code = quoin_avk_code(name.constData());
         if (code == 0)
             return;
-        m_heldKeys.insert(QString::number(key), HeldKey{avk, key, modifiers});
-        if (m_session)
+        const bool alreadyHeld = avkHeld(avk);
+        m_heldKeys.insert(identity, HeldKey{avk, key, modifiers});
+        if (!alreadyHeld && m_session)
             quoin_session_press(m_session, code, bits, external ? 1 : 0);
-        else
+        else if (!alreadyHeld && m_demo)
             quoin_demo_key(m_demo, code, bits, 1, external ? 1 : 0);
         emit keyInputEvent(avk, key, modifiers, true, external);
         return;
@@ -2180,24 +2204,25 @@ void Bridge::keyEvent(int key, int modifiers, bool down, bool external) {
 
     // The modifiers a release arrives with are not necessarily the ones the press went down with — the
     // player can let go of Ctrl first — so the binding that comes back up is the remembered one.
-    const HeldKey held = m_heldKeys.take(QString::number(key));
+    const HeldKey held = m_heldKeys.take(identity);
     if (held.avk.isEmpty())
         return;
     const QByteArray name = held.avk.toUtf8();
     const uint32_t code = quoin_avk_code(name.constData());
     if (code == 0)
         return;
-    if (m_session)
-        quoin_session_release(m_session, code, bits, external ? 1 : 0);
-    else
-        quoin_demo_key(m_demo, code, bits, 0, external ? 1 : 0);
+    if (!avkHeld(held.avk)) {
+        if (m_session) quoin_session_release(m_session, code, bits, external ? 1 : 0);
+        else if (m_demo) quoin_demo_key(m_demo, code, bits, 0, external ? 1 : 0);
+    }
     emit keyInputEvent(held.avk, held.key, held.modifiers, false, external);
 }
 
-void Bridge::keyRepeat(int key, int /*modifiers*/) {
-    if (key <= 0 || !m_session)
+void Bridge::keyRepeat(int key, int /*modifiers*/, quint32 scanCode) {
+    const QString identity=scanCode ? QStringLiteral("scan:%1").arg(scanCode) : QString::number(key);
+    if (key <= 0 || !m_session || m_paused)
         return;
-    const auto held = m_heldKeys.constFind(QString::number(key));
+    const auto held = m_heldKeys.constFind(identity);
     if (held == m_heldKeys.constEnd())
         return;
     const QByteArray name = held->avk.toUtf8();
@@ -2206,6 +2231,12 @@ void Bridge::keyRepeat(int key, int /*modifiers*/) {
         return;
     const uint32_t bits = brewModifiers(held->modifiers, true);
     quoin_session_repeat(m_session, code, bits, 1);
+}
+
+QString Bridge::rotatedAvk(const QString &avk,int degrees) {
+    const QStringList directions={QStringLiteral("AVK_UP"),QStringLiteral("AVK_RIGHT"),QStringLiteral("AVK_DOWN"),QStringLiteral("AVK_LEFT")};
+    const auto index=directions.indexOf(avk);
+    return index<0 ? avk : directions[(index+4-(((degrees/90)%4+4)%4))%4];
 }
 
 QString Bridge::avkFor(int key, int modifiers) {
@@ -2222,11 +2253,11 @@ QString Bridge::avkFor(int key, int modifiers) {
     QString avk = table->combos.value(binding);
     if (avk.isEmpty())
         avk = table->primary.value(binding);
-    return avk;
+    return rotatedAvk(avk,rotation());
 }
 
 void Bridge::keyChar(int character, int modifiers, bool external) {
-    if (character <= 0 || character > 0xFFFF)
+    if (m_paused || character <= 0 || character > 0xFFFF)
         return;
     const uint32_t bits = brewModifiers(modifiers, external);
     if (m_session)
@@ -2236,7 +2267,7 @@ void Bridge::keyChar(int character, int modifiers, bool external) {
 }
 
 void Bridge::keyUpdateChar(int character, int modifiers, bool external) {
-    if (character <= 0 || character > 0xFFFF)
+    if (m_paused || character <= 0 || character > 0xFFFF)
         return;
     const uint32_t bits = brewModifiers(modifiers, external);
     if (m_session)
@@ -2246,20 +2277,24 @@ void Bridge::keyUpdateChar(int character, int modifiers, bool external) {
 }
 
 void Bridge::keyAvk(const QString &avk, int modifiers, bool down) {
-    if (avk.isEmpty() || (!m_session && !m_demo))
+    if (avk.isEmpty() || (down && m_paused) || (!m_session && !m_demo))
         return;
     const QByteArray name = avk.toUtf8();
     const uint32_t code = quoin_avk_code(name.constData());
     if (code == 0)
         return;
-    const uint32_t bits = brewModifiers(modifiers, true);
-    if (m_session) {
-        if (down)
-            quoin_session_press(m_session, code, bits, 1);
-        else
-            quoin_session_release(m_session, code, bits, 1);
-    } else {
-        quoin_demo_key(m_demo, code, bits, down ? 1 : 0, 1);
+    const bool wasHeld=avkHeld(avk);
+    if (down) {
+        if (m_directKeys.contains(avk)) return;
+        m_directKeys.insert(avk);
+    } else if (!m_directKeys.remove(avk)) return;
+    const bool nowHeld=avkHeld(avk);
+    const uint32_t bits=brewModifiers(modifiers,true);
+    if (wasHeld != nowHeld) {
+        if (m_session) {
+            if (down) quoin_session_press(m_session,code,bits,1);
+            else quoin_session_release(m_session,code,bits,1);
+        } else if (m_demo) quoin_demo_key(m_demo,code,bits,down ? 1 : 0,1);
     }
     // No key behind this one: the caller asked for an AVK by name (the input method cancelling a
     // composition), so there is no keyboard key to report and the HUD shows the name alone.
@@ -2267,11 +2302,20 @@ void Bridge::keyAvk(const QString &avk, int modifiers, bool down) {
 }
 
 void Bridge::releaseAllKeys() {
-    if (m_heldKeys.isEmpty())
+    if (m_heldKeys.isEmpty() && m_directKeys.isEmpty())
         return;
     // Copy first: emitting keyInputEvent lets QML change the mapping page while this loop runs.
     const QHash<QString, HeldKey> held = m_heldKeys;
+    const QSet<QString> direct=m_directKeys;
+    QSet<QString> released=direct;
+    for (const auto &key : held) released.insert(key.avk);
     m_heldKeys.clear();
+    m_directKeys.clear();
+    for (const auto &avk : released) {
+        const uint32_t code=quoin_avk_code(avk.toUtf8().constData());
+        if (m_session) quoin_session_release(m_session,code,0,1);
+        else if (m_demo) quoin_demo_key(m_demo,code,0,0,1);
+    }
     for (auto it = held.constBegin(); it != held.constEnd(); ++it) {
         const QByteArray name = it.value().avk.toUtf8();
         const uint32_t code = quoin_avk_code(name.constData());
@@ -2279,18 +2323,16 @@ void Bridge::releaseAllKeys() {
             continue;
         // No modifiers on these releases: the window has already lost the keyboard, so which modifiers
         // were down is unknowable. The code is what stops the guest repeating the key.
-        if (m_session)
-            quoin_session_release(m_session, code, 0, 1);
-        else if (m_demo)
-            quoin_demo_key(m_demo, code, 0, 0, 1);
         emit keyInputEvent(it.value().avk, it.value().key, it.value().modifiers, false, true);
     }
+    for (const auto &avk : direct) emit keyInputEvent(avk,0,0,false,true);
 }
 
 void Bridge::sendPointer(const char *name, int x, int y, bool up) {
     const uint32_t event = quoin_pointer_code(name);
     if (event == 0)
         return;
+    m_pointerActive=!up;m_lastPointerX=x;m_lastPointerY=y;
     if (m_session)
         quoin_session_contact(m_session, event, x, y);
     emit pointerEvent(x, y, up);
@@ -2304,6 +2346,7 @@ void Bridge::flushPointerUp() {
 }
 
 void Bridge::pointerDown(int x, int y) {
+    if (m_paused) return;
     // Never let a new press overtake the previous release or the last move: the guest must see them in
     // the order the player made them.
     flushPointerUp();
@@ -2313,6 +2356,7 @@ void Bridge::pointerDown(int x, int y) {
 }
 
 void Bridge::pointerMove(int x, int y) {
+    if (m_paused || !m_pointerActive) return;
     const qint64 now = m_pointerClock.elapsed();
     if (m_pointerMovePending || now - m_lastPointerMoveAt < kPointerMoveInterval) {
         m_pointerMovePending = true;

@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'apps/web/**'
+      - 'build.ps1'
+      - 'build/**'
+      - 'shared/**'
+      - 'tools/check-release-notice.mjs'
+      - '.github/actions/build-web/**'
       - 'crates/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
@@ -15,72 +20,46 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out QuoinUI
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: BREW/QuoinUI
 
       - name: Check out QuoinHLE
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: AstFast/QuoinHLE
-          ref: main
+          ref: a98f69bacff6ad5c73d3a11d4986d168d4bf13df # Compatible QuoinHLE revision
           path: BREW/QuoinHLE
           submodules: recursive
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: BREW/QuoinUI/apps/web/package-lock.json
-
-      - name: Install Rust and WebAssembly target
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Sync release version
-        working-directory: BREW/QuoinUI
-        shell: pwsh
-        run: ./build.ps1 -Version 0.0.1 -ConfigureOnly -NoCore -NoWeb -NoQt
-
-      - name: Install wasm-pack and wasm-bindgen
-        shell: bash
-        run: |
-          cargo install wasm-pack --locked
-          cargo install wasm-bindgen-cli --version 0.2.130 --locked
-
-      - name: Install Web dependencies
-        working-directory: BREW/QuoinUI/apps/web
-        run: npm ci
-
       - name: Build Web emulator
-        working-directory: BREW/QuoinUI/apps/web
-        run: npm run build
+        uses: ./BREW/QuoinUI/.github/actions/build-web
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: BREW/QuoinUI/out/web
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4

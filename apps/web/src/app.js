@@ -1,5 +1,5 @@
 import { runtimeLog } from './shared/runtime-log.js';
-import { releasePadPointer, clearPadPointers } from './ui/player-input.js';
+import { releasePadPointer, clearPadPointers, rotatedKey, rotatedPadMap, blocksGameKey, gameInputAllowed } from './ui/player-input.js';
 import { expandGameFiles } from './storage/game-archive.js';
 import { Appearance } from './ui/appearance.js';
 import { useDialogFocus } from "./ui/dialog-focus.js";
@@ -7,6 +7,7 @@ import { peekReleaseNotice, claimReleaseNotice, changeReleaseNoticePreference } 
 import { ReleaseNotice } from "./ui/release-notice.js";
 import releaseNoticeText from "../../../assets/release-notice.json?raw";
 import { fitDisplay, guestPoint, normalizeRotation } from "./ui/display-geometry.js";
+import { lockPlayerViewport } from "./ui/player-viewport.js";
 import { diagnosticReport } from "./shared/diagnostics.js";
 import { PressedKeys } from "./ui/pressed-keys.js";
 import { WorkspaceShell } from "./ui/workspace-shell.js";
@@ -29,7 +30,7 @@ import { keyOf } from "./storage/paths.js";
 
 // Browser application shell: compose services and route UI events through their public APIs.
 import { render } from "preact";
-import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { defaultPadMap, isAltGraph, keyLookup, normalizeKeymap, normalizePadMap, normalizePadPos, PAD_MAP_VERSION, resolveKey, upgradeLegacyPadMap } from "./controls.js";
 import { makeT, resolveLang } from "./i18n.js";
 import { readZip, MAX_ARCHIVE_BYTES } from "./storage/save-archive.js";
@@ -323,7 +324,10 @@ function App() {
     document.title = `${view === "play" ? currentName : view === "settings" ? T("settings.title") : view === "about" ? T("about.title") : T("lib.title")} · Quoin`;
   }, [lang, view, currentName]);
 
-  useEffect(() => { if (view !== "play") window.scrollTo({ top: 0, behavior: "auto" }); }, [view]);
+  useEffect(() => {
+    if (view === "play") return lockPlayerViewport(window, document);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view]);
 
   const canvasRef = useRef(null);
   const viewportRef = useRef(null);
@@ -354,7 +358,7 @@ function App() {
   const viewRef = useRef(view);
   viewRef.current = view;
   const modalOpenRef = useRef(false);
-  modalOpenRef.current = !!(
+  const inputModalOpen = !!(
     importPickerOpen ||
     reading ||
     noticeOpen ||
@@ -368,13 +372,16 @@ function App() {
     importChoice ||
     draft
   );
+  modalOpenRef.current = inputModalOpen;
   useDialogFocus([importPickerOpen && "import-picker", reading && "reading", controlsOpen && "controls", fontsOpen && "fonts", appControlsKey && "app-controls", appDialog && "app-settings", manage && "manage", textOpen && "text", importChoice && "import-choice", draft && "draft", saveRecovery && "recovery", noticeOpen && "release"].filter(Boolean).join("|"));
   const lastView = useRef(view);
   const toggleFullscreenRef = useRef(() => {});
   // The keyboard map a key event sees, from the latest settings; the listeners are added once.
   const activeKey = ready && engine.current() ? engine.current().key : null;
   const activeControls = activeKey ? apps[activeKey] || {} : {};
-  const activePadMap = normalizePadMap(activeControls.padMap || settings.padMap);
+  const rotationRef = useRef(0);
+  rotationRef.current = normalizeRotation(settings.rotation);
+  const activePadMap = rotatedPadMap(normalizePadMap(activeControls.padMap || settings.padMap), settings.rotation);
   const activePadPos = normalizePadPos(activeControls.padPos || settings.padPos);
   const keysRef = useRef({});
   keysRef.current = keyLookup(activeControls.keymap || settings.keymap);
@@ -393,6 +400,15 @@ function App() {
       engine.setPointerDown(false);
     }
   };
+
+  useLayoutEffect(() => {
+    if (!inputModalOpen) return;
+    downCodes.current.clear();engine.releaseAll();gamepadCodes.current.clear();gamepadPerPad.current.clear();gamepadStick.current.clear();padPointers.current.clear();releaseCanvasPointer();
+  }, [inputModalOpen]);
+  useLayoutEffect(() => {
+    for (const code of gamepadCodes.current) engine.release(code);
+    gamepadCodes.current.clear();gamepadPerPad.current.clear();gamepadStick.current.clear();
+  }, [settings.gamepadIndex,settings.gamepadStick]);
 
   // Pointer tracking for the on-screen controls is page-wide, not per button: a finger that
   // slides from one key to the next (or off the pad) has to release the old key and press the
@@ -544,12 +560,14 @@ function App() {
     const onResize = () => fit();
     addEventListener("resize", onResize);
     addEventListener("orientationchange", onResize);
+    window.visualViewport?.addEventListener("resize", onResize);
     const observer = new ResizeObserver(onResize);
     if (stageRef.current) observer.observe(stageRef.current);
     return () => {
       observer.disconnect();
       removeEventListener("resize", onResize);
       removeEventListener("orientationchange", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
     };
   }, [fit, ready, view]);
 
@@ -606,17 +624,6 @@ function App() {
 
   useEffect(() => {
     let composing = false;
-    const isTyping = (target) => {
-      if (!target) return false;
-      if (target.isContentEditable) return true;
-      if (/^(INPUT|SELECT|TEXTAREA|BUTTON|A|OPTION)$/.test(target.tagName)) return true;
-      return (
-        typeof target.closest === "function" &&
-        !!target.closest(
-          "button, a, input, select, textarea, [contenteditable], [role='button']",
-        )
-      );
-    };
     const normalizedKey = (key) =>
       typeof key === "string" && key.length === 1 ? key.toLowerCase() : key;
     const keyId = (event) => event.code || normalizedKey(event.key) || "";
@@ -670,12 +677,12 @@ function App() {
       return sent;
     };
     const onKeyDown = (event) => {
-      if (isTyping(event.target) || event.isComposing || modalOpenRef.current) return;
+      if (blocksGameKey(event.target, event.key) || event.isComposing || modalOpenRef.current) return;
       const modifiers = brewModifiers(event);
       const plain = !event.ctrlKey && !event.altKey && !event.metaKey;
       const running = viewRef.current === "play" && engine.isRunning();
       const playing = running && !pausedRef.current;
-      const mapped = running ? resolveKey(keysRef.current, event) : null;
+      const mapped = running ? rotatedKey(resolveKey(keysRef.current, event), rotationRef.current) : null;
       const code = playing ? mapped : null;
       if (code != null) {
         event.preventDefault();
@@ -728,15 +735,15 @@ function App() {
         event.preventDefault();
         return;
       }
-      if (isTyping(event.target) || !engine.isRunning()) return;
+      if (blocksGameKey(event.target, event.key) || !engine.isRunning()) return;
       const code = resolveKey(keysRef.current, event);
       if (code != null) {
-        engine.release(code, brewModifiers(event));
+        // No keyboard hold was acquired; do not release a touch/gamepad owner.
         event.preventDefault();
       }
     };
     const compositionAllowed = (event) =>
-      !isTyping(event.target) &&
+      !blocksGameKey(event.target, event.key) &&
       !modalOpenRef.current &&
       viewRef.current === "play" &&
       engine.isRunning() &&
@@ -894,16 +901,12 @@ function App() {
       const signature = connected.map((pad) => `${pad.index}:${pad.id}`).join("|");
       if (signature !== gamepadSignature.current) {
         gamepadSignature.current = signature;
+        gamepadStick.current.clear();
         setGamepads(connected);
       }
-      if (!engine.isRunning()) {
-        gamepadCodes.current.clear();
-        gamepadPerPad.current.clear();
-        return;
-      }
-      if (pausedRef.current) {
-        gamepadCodes.current.clear();
-        gamepadPerPad.current.clear();
+      if (!gameInputAllowed({running:engine.isRunning(),view:viewRef.current,paused:pausedRef.current,modal:modalOpenRef.current,hidden:document.hidden,focused:document.hasFocus?.()})) {
+        for (const code of gamepadCodes.current) engine.release(code);
+        gamepadCodes.current.clear();gamepadPerPad.current.clear();gamepadStick.current.clear();
         return;
       }
       const wanted = gamepadIndexRef.current;
@@ -1148,12 +1151,22 @@ function App() {
 
   useEffect(() => {
     clearPadPointers(padPointers.current, code => engine.release(code));
-  }, [settings.pad, settings.padLayout, settings.rotation, settings.padMap]);
+  }, [settings.pad, settings.padLayout, settings.padMap]);
+
+  useLayoutEffect(() => {
+    // Both settings and the toolbar can rotate. Drop old-orientation holds before remapping.
+    downCodes.current.clear();
+    engine.releaseAll();
+    gamepadCodes.current.clear();
+    gamepadPerPad.current.clear();
+    padPointers.current.clear();
+    releaseCanvasPointer();
+  }, [settings.rotation]);
 
   const onPadDown = (event, code) => {
     if (event.button !== 0) return;
     if (padPointers.current.has(event.pointerId)) return;
-    if (pausedRef.current || !engine.isRunning()) return;
+    if (pausedRef.current || modalOpenRef.current || !engine.isRunning()) return;
     event.preventDefault();
     const button = event.currentTarget;
     if (button && button.setPointerCapture) {
@@ -1180,7 +1193,7 @@ function App() {
   };
 
   const onCanvasDown = (event) => {
-    if (!engine.isRunning()) return;
+    if (!engine.isRunning() || modalOpenRef.current) return;
     if (pausedRef.current) return;
     if (event.button !== 0) return;
     if (canvasPointer.current != null) return;
@@ -1377,7 +1390,7 @@ function App() {
           ${settings.hud && html`<${Hud} stats=${stats} />`}
         </div>
       <//>
-      ${importPickerOpen && html`<div class="overlay"><section class="modal" role="dialog" aria-modal="true"><h2>导入游戏</h2><p>可选择多个 ZIP、游戏与资源文件，或完整游戏文件夹。ZIP 内的资源目录会保留。</p><div class="actions"><button onClick=${()=>archivePickerRef.current?.click()}>选择 ZIP／文件（可多选）</button><button onClick=${()=>pickerRef.current?.click()}>选择文件夹</button><button onClick=${()=>setImportPickerOpen(false)}>取消</button></div></section></div>`}
+      ${importPickerOpen && html`<div class="overlay"><section class="modal" role="dialog" aria-modal="true"><h2>${T('picker.title')}</h2><p>${T('picker.hint')}</p><div class="actions"><button onClick=${()=>archivePickerRef.current?.click()}>${T('picker.files')}</button><button onClick=${()=>pickerRef.current?.click()}>${T('picker.folder')}</button><button onClick=${()=>setImportPickerOpen(false)}>${T('text.cancel')}</button></div></section></div>`}
       <input ref=${archivePickerRef} type="file" multiple style="display:none" onChange=${onPick} />
       <input
         ref=${pickerRef}

@@ -24,6 +24,8 @@ use serde::Serialize;
 mod zip;
 
 mod game_import;
+#[cfg(debug_assertions)]
+mod diagnostics;
 
 /// Import selected complete folders and ZIP packages. Root is the handset fs root.
 #[no_mangle]
@@ -1017,7 +1019,14 @@ pub unsafe extern "C" fn quoin_session_free(session: *mut Session) {
     // Stop the device before the machine: its thread pulls from the ring the guest thread fills.
     boxed.audio.take();
     if let Some(guest) = boxed.guest.take() {
-        let _ = guest.finish();
+        let finished = guest.finish();
+        #[cfg(debug_assertions)]
+        match diagnostics::save(&finished.rt, &format!("{:?}", finished.why), finished.error.as_deref()) {
+            Ok(path) => eprintln!("Debug report saved: {}", path.display()),
+            Err(error) => eprintln!("Debug report could not be saved: {error}"),
+        }
+        #[cfg(not(debug_assertions))]
+        let _ = finished;
     }
 }
 

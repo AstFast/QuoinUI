@@ -1,0 +1,93 @@
+import {ScrollView} from "std-widgets.slint";
+import {Palette,Metrics,PadRegistry,VBox,HBox,Icon,IconButton,Action,SectionTitle,Group,LinkRow,ToggleRow,RangeRow} from "components.slint";
+import {CompactVolume} from "compact-volume.slint";
+
+export component GameMenuButton inherits Rectangle {
+    callback clicked();
+    width:44px;height:44px;border-radius:13px;background:#0c111be8;border-width:1px;border-color:Palette.line;
+    property<int> geometry-tick:PadRegistry.tick;
+    changed geometry-tick=>{PadRegistry.region(-1,self.absolute-position.x/1px,self.absolute-position.y/1px,self.width/1px,self.height/1px,self.geometry-tick);}
+    Icon {name:"menu";x:11px;y:11px;width:22px;height:22px;tint:Palette.text;}
+    TouchArea {clicked=>{root.clicked();}}
+}
+
+component QuickAction inherits Rectangle {
+    in property<string> icon;in property<string> label;in property<string> detail;in property<bool> blocked;
+    callback clicked();
+    height:Metrics.comfortable ? 60px : 48px;border-radius:10px;background:touch.pressed ? Palette.raised : Palette.panel;border-width:1px;border-color:Palette.line;
+    HBox {padding:8px;spacing:8px;
+        Rectangle {width:20px;Icon {name:root.icon;tint:Palette.accent;width:20px;height:20px;y:(parent.height - self.height)/2;}}
+        VBox {alignment:center;spacing:2px;
+            Text {text:root.label;color:Palette.text;font-size:12px;vertical-stretch:0;}
+            Text {text:root.detail;color:Palette.subtle;font-size:9px;vertical-stretch:0;}
+        }
+    }
+    touch:=TouchArea {enabled:!root.blocked;clicked=>{root.clicked();}}
+}
+
+export component SessionMenu inherits Rectangle {
+    in property<bool> open;
+    in property<bool> paused;
+    in property<string> game-title;
+    in property<image> game-icon;
+    in property<int> rotation;
+    in-out property<bool> pad-visible;
+    in-out property<bool> muted;
+    in-out property<bool> hud;
+    in-out property<bool> monitor;
+    in-out property<float> volume;
+    in property<length> safe-top;
+    in property<length> safe-bottom;
+    callback action(int);
+    visible:root.open || panel.x > -panel.width + 1px;
+    Rectangle {width:parent.width;height:parent.height;background:#0009;opacity:root.open ? 1 : 0;animate opacity {duration:170ms;}
+        TouchArea {enabled:root.open;clicked=>{root.action(1);}}
+    }
+    panel:=Rectangle {
+        x:root.open ? 0px : -self.width;y:0px;width:min(Metrics.comfortable ? 336px : 304px,root.width - 40px);height:parent.height;
+        background:Palette.bg;border-width:1px;border-color:Palette.line;
+        animate x {duration:170ms;easing:ease-out;}
+        TouchArea {}
+        VBox {padding-top:root.safe-top + 10px;padding-bottom:root.safe-bottom + 10px;padding-left:12px;padding-right:12px;spacing:8px;
+            HBox {height:48px;spacing:8px;
+                Rectangle {width:36px;height:36px;y:(parent.height - self.height)/2;border-radius:8px;background:Palette.panel;
+                    Icon {name:"gamepad";width:20px;height:20px;x:8px;y:8px;tint:Palette.subtle;}
+                    Image {source:root.game-icon;width:30px;height:30px;x:3px;y:3px;image-fit:contain;image-rendering:pixelated;}
+                }
+                VBox {alignment:center;spacing:4px;min-width:0px;
+                    Text {text:root.game-title;color:Palette.text;font-size:14px;font-weight:700;overflow:elide;vertical-stretch:0;}
+                    HBox {height:12px;spacing:5px;
+                        Rectangle {width:4px;height:4px;y:4px;border-radius:2px;background:root.paused ? Palette.subtle : Palette.accent;}
+                        Text {text:root.paused ? @tr("已暂停") : @tr("运行中");color:root.paused ? Palette.muted : Palette.accent;font-size:9px;vertical-alignment:center;}
+                    }
+                }
+                IconButton {icon:"close";width:40px;height:40px;blocked:!root.open;clicked=>{root.action(1);}}
+            }
+            Action {height:44px;text:root.paused ? @tr("继续游戏") : @tr("暂停游戏");icon:root.paused ? "play" : "pause";primary:true;blocked:!root.open;clicked=>{root.action(2);}}
+            ScrollView {VBox {spacing:8px;padding-bottom:4px;
+                HBox {height:Metrics.comfortable ? 60px : 48px;spacing:8px;
+                    QuickAction {icon:"rotate";label:@tr("旋转画面");detail:"\{root.rotation*90}°";blocked:!root.open;clicked=>{root.action(3);}}
+                    QuickAction {icon:"camera";label:@tr("保存截图");detail:"PNG";blocked:!root.open;clicked=>{root.action(4);}}
+                }
+                Group {
+                    LinkRow {label:@tr("按键布局");icon:"gamepad";blocked:!root.open;clicked=>{root.action(6);}}
+                    ToggleRow {label:@tr("显示触屏键盘");height:Metrics.comfortable ? 58px : 44px;blocked:!root.open;checked<=>root.pad-visible;changed=>{root.action(5);}}
+                }
+                Group {
+                    CompactVolume {value<=>root.volume;muted<=>root.muted;interactive:root.open;volume-changed=>{root.action(12);}mute-changed=>{root.action(10);}}
+                    ToggleRow {label:@tr("性能叠层");height:Metrics.comfortable ? 58px : 44px;blocked:!root.open;checked<=>root.hud;changed=>{root.action(11);}}
+                    ToggleRow {label:@tr("按键监视");height:Metrics.comfortable ? 58px : 44px;blocked:!root.open;checked<=>root.monitor;changed=>{root.action(13);}}
+                }
+                Group {
+                    LinkRow {label:@tr("运行设置");icon:"settings";blocked:!root.open;clicked=>{root.action(7);}}
+                    LinkRow {label:@tr("运行诊断");icon:"pulse";blocked:!root.open;clicked=>{root.action(8);}}
+                }
+            }}
+            HBox {height:44px;spacing:8px;
+                Action {text:root.paused ? @tr("收起菜单") : @tr("返回游戏");blocked:!root.open;clicked=>{root.action(1);}}
+                Action {text:@tr("退出");icon:"back";danger:true;width:88px;blocked:!root.open;clicked=>{root.action(9);}}
+            }
+        }
+        if !root.open: TouchArea {}
+    }
+}

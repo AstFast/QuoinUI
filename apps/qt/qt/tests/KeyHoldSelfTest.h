@@ -32,6 +32,7 @@ inline int runKeyHoldSelfTest(QQuickWindow *window, QQuickItem *view, Bridge *br
         QCoreApplication::sendEvent(window, &event);
     };
     int failure = 0;
+    if (Bridge::rotatedAvk("AVK_UP",90)!="AVK_LEFT" || Bridge::rotatedAvk("AVK_UP",180)!="AVK_DOWN" || Bridge::rotatedAvk("AVK_LEFT",270)!="AVK_UP" || Bridge::rotatedAvk("AVK_SELECT",90)!="AVK_SELECT") return 94;
     send(QEvent::KeyPress, Qt::Key_Right, false);
     if (presses != 1 || releases != 0 || !held(Qt::Key_Right)) {
         std::fprintf(stderr, "KEY-HOLD-INITIAL held=%d focused=%d active=%s\n", held(Qt::Key_Right), view->hasActiveFocus(), window->activeFocusItem() ? window->activeFocusItem()->metaObject()->className() : "none");
@@ -62,6 +63,54 @@ inline int runKeyHoldSelfTest(QQuickWindow *window, QQuickItem *view, Bridge *br
         if (releases != 3) failure = 87;
         send(QEvent::KeyPress, Qt::Key_Left, true);
         if (presses != 3 || held(Qt::Key_Left)) failure = 88;
+    }
+    if (!failure) {
+        // Exercise a named/IME owner sharing the physical key's resolved AVK.
+        bridge->keyEvent(Qt::Key_Right,0,true,true);
+        const QString avk=bridge->avkFor(Qt::Key_Right,0);
+        bridge->keyAvk(avk,0,true);
+        bridge->keyEvent(Qt::Key_Right,0,false,true);
+        if (!bridge->avkHeld(avk)) failure=89;
+        bridge->keyAvk(avk,0,false);
+        if (bridge->avkHeld(avk)) failure=90;
+        // Two physical sources with the same resolved AVK keep the last owner down.
+        bridge->keyEvent(Qt::Key_Right,0,true,true);
+        bridge->m_heldKeys.insert(QString::number(Qt::Key_A),Bridge::HeldKey{avk,Qt::Key_A,0});
+        bridge->keyEvent(Qt::Key_Right,0,false,true);
+        if (!bridge->avkHeld(avk)) failure=91;
+        bridge->keyEvent(Qt::Key_A,0,false,true);
+        if (bridge->avkHeld(avk)) failure=92;
+        bridge->keyAvk(avk,0,true);
+        bridge->releaseAllKeys();
+        if (bridge->avkHeld(avk)) failure=93;
+    }
+    if (!failure) {
+        bridge->keyEvent(Qt::Key_Right,0,true,true);
+        bridge->pointerDown(10,20);
+        bridge->pause(true);
+        const int before=presses;
+        bridge->keyEvent(Qt::Key_Left,0,true,true);
+        bridge->keyAvk("AVK_SELECT",0,true);
+        bridge->keyRepeat(Qt::Key_Left,0);
+        bridge->pointerDown(30,40);
+        bridge->pointerMove(40,50);
+        if (presses!=before || !bridge->m_heldKeys.isEmpty() || !bridge->m_directKeys.isEmpty() || bridge->m_pointerActive) failure=95;
+        bridge->pause(false);
+        bridge->keyEvent(Qt::Key_Right,0,true,true);
+        if (presses!=before+1) failure=96;
+        bridge->releaseAllKeys();
+    }
+    if (!failure) {
+        QVariant shortcut;
+        if (!QMetaObject::invokeMethod(view,"isWindowShortcut",Q_RETURN_ARG(QVariant,shortcut),Q_ARG(QVariant,bridge->shortcutPause()),Q_ARG(QVariant,int(Qt::ControlModifier))) || shortcut.toBool()) failure=97;
+        if (!QMetaObject::invokeMethod(view,"isWindowShortcut",Q_RETURN_ARG(QVariant,shortcut),Q_ARG(QVariant,int(Qt::Key_Right)),Q_ARG(QVariant,0)) || shortcut.toBool()) failure=98;
+    }
+    if (!failure) {
+        const int beforePress=presses,beforeRelease=releases;
+        QKeyEvent down(QEvent::KeyPress,Qt::Key_Right,Qt::NoModifier,123,0,0);
+        QKeyEvent up(QEvent::KeyRelease,Qt::Key_Left,Qt::NoModifier,123,0,0);
+        QCoreApplication::sendEvent(window,&down);QCoreApplication::sendEvent(window,&up);
+        if (presses!=beforePress+1 || releases!=beforeRelease+1 || !bridge->m_heldKeys.isEmpty()) failure=99;
     }
     QObject::disconnect(connection);
     QObject::disconnect(frameConnection);

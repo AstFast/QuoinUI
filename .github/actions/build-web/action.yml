@@ -1,0 +1,57 @@
+name: Build Web emulator
+description: Build and verify the bundle for GitHub Pages and release archives.
+inputs:
+  version:
+    description: Override the version from QuoinHLE/VERSION for a tagged release.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Install Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: BREW/QuoinUI/apps/web/package-lock.json
+
+    - name: Install Rust and WebAssembly target
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: wasm32-unknown-unknown
+
+    - name: Redact build paths from Web artifacts
+      shell: bash
+      run: |
+        echo "RUSTFLAGS=--remap-path-prefix=$GITHUB_WORKSPACE=/quoin-source --remap-path-prefix=$HOME=/quoin-home" >> "$GITHUB_ENV"
+        echo "CFLAGS=-ffile-prefix-map=$GITHUB_WORKSPACE=/quoin-source -ffile-prefix-map=$HOME=/quoin-home -fmacro-prefix-map=$GITHUB_WORKSPACE=/quoin-source -fmacro-prefix-map=$HOME=/quoin-home" >> "$GITHUB_ENV"
+
+    - name: Sync release version
+      working-directory: BREW/QuoinUI
+      shell: pwsh
+      env:
+        RELEASE_VERSION: ${{ inputs.version }}
+      run: |
+        ./build.ps1 -Version $env:RELEASE_VERSION -ConfigureOnly -NoCore -NoWeb -NoQt
+
+    - name: Install WebAssembly tools
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang llvm
+        cargo install wasm-pack --locked
+        bindgen_version=$(python3 -c 'import tomllib; pkgs = tomllib.load(open("BREW/QuoinUI/apps/web/Cargo.lock", "rb"))["package"]; print(next(p["version"] for p in pkgs if p["name"] == "wasm-bindgen"))')
+        cargo install wasm-bindgen-cli --version "$bindgen_version" --locked
+
+    - name: Install Web dependencies
+      working-directory: BREW/QuoinUI/apps/web
+      shell: bash
+      run: npm ci
+
+    - name: Build Web release
+      working-directory: BREW/QuoinUI/apps/web
+      shell: bash
+      run: |
+        npm test
+        npm run build
+        npm run test:release

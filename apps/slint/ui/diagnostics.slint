@@ -1,0 +1,68 @@
+import {ScrollView} from "std-widgets.slint";
+import {Palette,Metrics,VBox,HBox,Icon,Action,IconButton,SegmentedBar,InfoRow,Group} from "components.slint";
+
+export struct DiagnosticMetric {label:string,value:string,detail:string,warning:bool}
+
+component MetricTile inherits Rectangle {
+    in property<DiagnosticMetric> metric;
+    height:Metrics.comfortable ? 76px : 64px;border-radius:10px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+    VBox {padding-left:8px;padding-right:8px;padding-top:6px;padding-bottom:6px;spacing:2px;
+        Text {text:root.metric.label;color:Palette.subtle;font-size:Metrics.comfortable ? 10px : 9px;vertical-stretch:0;}
+        Text {text:root.metric.value;color:root.metric.warning ? Palette.danger : Palette.text;font-size:Metrics.comfortable ? 17px : 15px;font-weight:600;vertical-stretch:0;overflow:elide;}
+        Text {text:root.metric.detail;color:Palette.muted;font-size:9px;vertical-stretch:0;overflow:elide;}
+    }
+}
+
+export component DiagnosticsPage inherits Rectangle {
+    in property<[DiagnosticMetric]> metrics;
+    in property<bool> playing;in property<bool> paused;in property<bool> has-session;
+    in property<bool> privacy;in property<bool> working;
+    in property<string> engine;in property<string> log-text;in property<int> log-count;
+    in property<string> jit-detail;
+    in property<string> input-summary;in property<string> monitor;
+    callback export();callback clear();callback privacy-settings();
+    property<int> tab;
+    property<int> columns:root.width>=540px ? 3 : 2;
+    VBox {spacing:8px;
+        HBox {height:44px;spacing:8px;
+            SegmentedBar {labels:[@tr("概览"),@tr("运行日志")];current:root.tab;activated(i)=>{root.tab=i;}}
+            Action {text:@tr("导出");icon:"download";width:88px;height:44px;blocked:root.working;clicked=>{root.export();}}
+        }
+        if root.tab==0: ScrollView {mouse-drag-pan-enabled:true;horizontal-scrollbar-policy:ScrollBarPolicy.always-off;
+            VBox {spacing:8px;padding-bottom:4px;
+                HBox {height:24px;spacing:6px;
+                    Text {text:root.playing ? root.paused ? @tr("已暂停 · 当前会话") : @tr("运行中 · 当前会话") : root.has-session ? @tr("已结束 · 最后一次会话") : @tr("等待启动游戏");color:root.playing && !root.paused ? Palette.accent : Palette.muted;font-size:11px;vertical-alignment:center;}
+                }
+                for row in ceil(root.metrics.length/root.columns): HBox {spacing:8px;
+                    for col in root.columns: Rectangle {height:Metrics.comfortable ? 76px : 64px;
+                        if row*root.columns+col<root.metrics.length: MetricTile {width:parent.width;height:parent.height;metric:root.metrics[row*root.columns+col];}
+                    }
+                }
+                Group {
+                    InfoRow {label:@tr("执行引擎");value:root.engine;hint:root.jit-detail;}
+                    InfoRow {label:@tr("输入统计");value:root.input-summary;hint:root.monitor=="" || root.monitor=="—" ? @tr("当前没有按住的按键") : @tr("当前按住：{0}", root.monitor);}
+                }
+                Text {text:@tr("输入数值为本次打开前端后的累计按下 / 释放 / 持有数；音频欠载为当前或最后一次会话的累计次数。");color:Palette.subtle;font-size:9px;wrap:word-wrap;vertical-stretch:0;}
+            }
+        }
+        if root.tab==1: VBox {spacing:6px;
+            HBox {height:44px;
+                Text {text:@tr("运行记录  {0} / 1000", root.log-count);color:Palette.muted;font-size:11px;vertical-alignment:center;}
+                Action {text:@tr("清空");quiet:true;width:64px;height:44px;blocked:root.log-count==0;clicked=>{root.clear();}}
+            }
+            Rectangle {border-radius:10px;background:#080d15;border-width:1px;border-color:Palette.line;
+                ScrollView {x:10px;y:10px;width:parent.width - 20px;height:parent.height - 20px;mouse-drag-pan-enabled:true;horizontal-scrollbar-policy:ScrollBarPolicy.always-off;
+                    Text {width:parent.width;vertical-alignment:top;text:root.log-text=="" ? @tr("尚无运行记录\n启动游戏后会记录必要状态与错误。") : root.log-text;color:root.log-text=="" ? Palette.subtle : Palette.muted;font-size:11px;wrap:word-wrap;}
+                }
+            }
+            Text {text:@tr("显示最近 200 条；导出保留完整缓冲区与上次运行记录。重复消息合并计数。");color:Palette.subtle;font-size:9px;wrap:word-wrap;vertical-stretch:0;}
+        }
+        Rectangle {height:44px;border-radius:10px;background:Palette.panel;
+            HBox {padding-left:10px;spacing:6px;
+                Icon {name:"shield";width:16px;height:16px;y:(parent.height - self.height)/2;tint:root.privacy ? Palette.accent : Palette.danger;}
+                Text {text:root.privacy ? @tr("隐私过滤已开启") : @tr("原始详情 · 分享前检查");color:root.privacy ? Palette.muted : Palette.danger;font-size:10px;vertical-alignment:center;}
+                IconButton {icon:"settings";width:44px;height:44px;clicked=>{root.privacy-settings();}}
+            }
+        }
+    }
+}

@@ -719,7 +719,7 @@ dependencies = [
 
 [[package]]
 name = "quoin"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "ab_glyph_rasterizer",
  "android-activity",
@@ -755,7 +755,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-ui-fonts"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "quoin",
  "ttf-parser",
@@ -763,7 +763,7 @@ dependencies = [
 
 [[package]]
 name = "quoin_web"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "console_error_panic_hook",
  "js-sys",

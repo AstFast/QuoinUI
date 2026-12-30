@@ -6,7 +6,7 @@ corename = "Quoin"
 supported_extensions = "breq|mod"
 license = "GPL-2.0-or-later"
 permissions = ""
-display_version = "0.0.1"
+display_version = "0.0.2"
 
 # Hardware Information
 manufacturer = "Qualcomm"

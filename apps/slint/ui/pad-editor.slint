@@ -1,0 +1,107 @@
+import {Palette,Metrics,VBox,HBox,Action,IconButton,RangeRow,SegmentedBar} from "components.slint";
+import {PadKey,PadSurface} from "pad-surface.slint";
+
+component KeyInspector inherits Rectangle {
+    in property<PadKey> key;
+    in-out property<float> scale;in-out property<float> alpha;in-out property<bool> shown;
+    callback action(int,int);callback adjust(float,float,bool);callback pick();
+    height:Metrics.comfortable ? 192px : 176px;border-radius:12px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+    VBox {padding:8px;spacing:4px;
+        HBox {height:44px;spacing:4px;
+            IconButton {icon:"arrow-left";width:44px;height:44px;clicked=>{root.action(7,-1);}}
+            Rectangle {border-radius:8px;background:Palette.raised;
+                VBox {alignment:center;spacing:2px;
+                    Text {text:@tr("{0}  ·  选择按键", root.key.label);color:Palette.accent;font-size:12px;font-weight:600;horizontal-alignment:center;vertical-stretch:0;}
+                    Text {text:"X \{round(root.key.cx*100)}%  /  Y \{round(root.key.cy*100)}%";color:Palette.muted;font-size:9px;horizontal-alignment:center;vertical-stretch:0;}
+                }
+                TouchArea {clicked=>{root.pick();}}
+            }
+            IconButton {icon:"arrow-right";width:44px;height:44px;clicked=>{root.action(7,1);}}
+            Action {text:root.shown ? @tr("隐藏") : @tr("显示");width:56px;height:44px;quiet:root.shown;primary:!root.shown;clicked=>{root.shown=!root.shown;root.adjust(root.scale,root.alpha,root.shown);}}
+        }
+        HBox {height:Metrics.comfortable ? 64px : 56px;spacing:4px;
+            RangeRow {label:@tr("尺寸");minimum:60;maximum:180;value<=>root.scale;preview=>{root.adjust(root.scale,root.alpha,root.shown);}changed=>{root.adjust(root.scale,root.alpha,root.shown);}}
+            RangeRow {label:@tr("透明度");minimum:15;maximum:100;value<=>root.alpha;preview=>{root.adjust(root.scale,root.alpha,root.shown);}changed=>{root.adjust(root.scale,root.alpha,root.shown);}}
+        }
+        HBox {height:44px;spacing:4px;
+            Text {text:@tr("位置微调");color:Palette.subtle;font-size:10px;vertical-alignment:center;}
+            for name[i] in ["arrow-left","arrow-right","arrow-up","arrow-down"]: IconButton {icon:name;width:44px;height:44px;clicked=>{root.action(6,i);}}
+        }
+    }
+}
+
+export component PadEditor inherits Rectangle {
+    in property<[PadKey]> keys;in property<image> frame;
+    in property<int> selected;in property<int> orientation;in property<string> error;
+    in-out property<float> scale;in-out property<float> alpha;in-out property<bool> shown;in-out property<bool> grid:true;
+    in-out property<int> panel;
+    callback action(int,int);callback reposition(int,float,float,bool);callback adjust(float,float,bool);callback edit-pointer(int,float,float);
+    property<bool> wide:root.width>=600px && root.width>root.height;
+    background:Palette.bg;
+    TouchArea {}
+    HBox {x:12px;y:8px;width:parent.width - 24px;height:44px;spacing:8px;
+        IconButton {icon:"close";width:44px;height:44px;clicked=>{root.action(2,0);}}
+        VBox {alignment:center;spacing:2px;min-width:0px;
+            Text {text:@tr("按键自定义");color:Palette.text;font-size:16px;font-weight:700;vertical-stretch:0;}
+            Text {text:@tr("拖动定位 · 草稿保存后生效");color:Palette.subtle;font-size:9px;vertical-stretch:0;overflow:elide;}
+        }
+        Action {text:@tr("保存");primary:true;width:72px;height:44px;clicked=>{root.action(1,0);}}
+    }
+    HBox {x:12px;y:60px;width:parent.width - 24px;height:44px;spacing:6px;
+        SegmentedBar {labels:[@tr("竖屏"),@tr("横屏")];current:root.orientation;activated(i)=>{root.action(4,i);}}
+        Action {text:root.grid ? @tr("吸附 ✓") : @tr("自由移动");width:80px;height:44px;quiet:!root.grid;clicked=>{root.grid=!root.grid;}}
+        Action {text:@tr("预设");width:64px;height:44px;clicked=>{root.panel=2;}}
+    }
+    if root.error!="": Text {x:12px;y:108px;width:parent.width - 24px;text:root.error;color:Palette.danger;font-size:10px;wrap:word-wrap;}
+    stage:=Rectangle {
+        x:12px;y:root.error=="" ? 112px : 144px;
+        width:root.wide ? parent.width - 324px : parent.width - 24px;
+        height:root.wide ? parent.height - self.y - 12px : inspector.y - self.y - 8px;
+        background:#080d15;border-radius:12px;border-width:1px;border-color:Palette.line;clip:true;
+        Text {x:10px;y:8px;text:root.orientation==0 ? @tr("竖屏预览 · 拖动按键") : @tr("横屏预览 · 拖动按键");color:Palette.subtle;font-size:9px;}
+        area:=Rectangle {
+            width:root.orientation==0 ? min(parent.width - 20px,(parent.height - 34px)*0.74) : min(parent.width - 20px,(parent.height - 34px)/0.56);
+            height:root.orientation==0 ? max(20px,parent.height - 34px) : self.width*0.56;
+            x:(parent.width - self.width)/2;y:24px+(parent.height - 24px - self.height)/2;background:#0a1220;border-radius:8px;
+            Image {source:root.frame;width:parent.width;height:parent.height;image-fit:contain;opacity:0.28;image-rendering:pixelated;}
+            PadSurface {width:parent.width;height:parent.height;keys:root.keys;editing:true;selected:root.selected;grid:root.grid;
+                select(i)=>{root.action(5,i);}reposition(i,x,y,s)=>{root.reposition(i,x,y,s);}edit-pointer(a,x,y)=>{root.edit-pointer(a,x,y);}
+            }
+        }
+    }
+    inspector:=KeyInspector {
+        x:root.wide ? parent.width - 300px : 12px;y:root.wide ? stage.y : parent.height - self.height - 12px;
+        width:root.wide ? 288px : parent.width - 24px;
+        key:root.keys[root.selected];scale<=>root.scale;alpha<=>root.alpha;shown<=>root.shown;
+        action(a,v)=>{root.action(a,v);}adjust(s,a,v)=>{root.adjust(s,a,v);}pick=>{root.panel=1;}
+    }
+    if root.panel!=0: Rectangle {
+        width:parent.width;height:parent.height;background:#0009;
+        TouchArea {clicked=>{root.panel=0;}}
+        Rectangle {width:min(440px,parent.width - 24px);height:root.panel==1 ? 264px : 276px;x:(parent.width - self.width)/2;y:parent.height - self.height - 12px;
+            border-radius:14px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+            TouchArea {}
+            VBox {padding:12px;spacing:8px;
+                HBox {height:44px;
+                    Text {text:root.panel==1 ? @tr("选择按键 · 包含隐藏键") : @tr("套用布局预设");color:Palette.text;font-size:13px;font-weight:600;vertical-alignment:center;}
+                    IconButton {icon:"close";width:44px;height:44px;clicked=>{root.panel=0;}}
+                }
+                if root.panel==1: VBox {spacing:4px;
+                    for row in 4: HBox {height:44px;spacing:4px;for col in 5: Rectangle {
+                        property<int> index:row*5+col;border-radius:8px;background:root.selected==self.index ? Palette.raised : transparent;border-width:1px;border-color:root.selected==self.index ? Palette.accent : Palette.line;
+                        Text {text:root.keys[parent.index].label;color:root.selected==parent.index ? Palette.accent : root.keys[parent.index].shown ? Palette.text : Palette.subtle;horizontal-alignment:center;vertical-alignment:center;font-size:12px;}
+                        TouchArea {clicked=>{root.action(5,parent.index);root.panel=0;}}
+                    }}
+                }
+                if root.panel==2: VBox {spacing:4px;
+                    for name[i] in [@tr("完整手机键盘 · 20 键"),@tr("方向与操作键 · 8 键"),@tr("左手数字区 · 20 键")]: Rectangle {
+                        height:48px;border-radius:8px;background:Palette.raised;
+                        Text {x:12px;height:parent.height;text:name;color:Palette.text;font-size:12px;vertical-alignment:center;}
+                        TouchArea {clicked=>{root.action(3,i);root.panel=0;}}
+                    }
+                    Text {text:@tr("替换当前方向的草稿；另一方向的布局保留。");color:Palette.subtle;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
+                }
+            }
+        }
+    }
+}

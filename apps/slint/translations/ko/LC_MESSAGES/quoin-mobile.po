@@ -1,0 +1,875 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: ko\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "静音"
+msgstr "음소거"
+
+msgid "跟随全局设置"
+msgstr "전체 설정 따르기"
+
+msgid "概览"
+msgstr "개요"
+
+msgid "运行日志"
+msgstr "실행 로그"
+
+msgid "导出"
+msgstr "내보내기"
+
+msgid "已暂停 · 当前会话"
+msgstr "일시 정지 · 현재 세션"
+
+msgid "运行中 · 当前会话"
+msgstr "실행 중 · 현재 세션"
+
+msgid "已结束 · 最后一次会话"
+msgstr "종료됨 · 마지막 세션"
+
+msgid "等待启动游戏"
+msgstr "게임 시작 대기 중"
+
+msgid "执行引擎"
+msgstr "실행 엔진"
+
+msgid "输入统计"
+msgstr "입력 통계"
+
+msgid "当前没有按住的按键"
+msgstr "누르고 있는 키가 없습니다"
+
+msgid "当前按住：{0}"
+msgstr "누르는 중: {0}"
+
+msgid "输入数值为本次打开前端后的累计按下 / 释放 / 持有数；音频欠载为当前或最后一次会话的累计次数。"
+msgstr "입력 수는 프런트엔드를 연 뒤의 누름 / 놓음 / 유지 수입니다. 오디오 언더런은 현재 또는 마지막 세션의 누적 횟수입니다."
+
+msgid "运行记录  {0} / 1000"
+msgstr "로그 항목  {0} / 1000"
+
+msgid "清空"
+msgstr "비우기"
+
+msgid "尚无运行记录"
+msgstr "아직 로그가 없습니다"
+
+msgid "启动游戏后会记录必要状态与错误。"
+msgstr "게임을 시작하면 필요한 상태와 오류를 기록합니다."
+
+msgid "显示最近 200 条；导出保留完整缓冲区与上次运行记录。重复消息合并计数。"
+msgstr "최근 200개 항목을 표시합니다. 내보내기에는 전체 버퍼와 이전 실행 기록이 포함됩니다. 반복 메시지는 횟수로 합칩니다."
+
+msgid "隐私过滤已开启"
+msgstr "개인정보 필터 켜짐"
+
+msgid "原始详情 · 分享前检查"
+msgstr "원본 정보 · 공유 전 확인"
+
+msgid "内置区域字库"
+msgstr "내장 지역별 글꼴"
+
+msgid "内置声效库"
+msgstr "내장 사운드 뱅크"
+
+msgid "尚未启动会话"
+msgstr "시작한 세션이 없습니다"
+
+msgid "解释器"
+msgstr "인터프리터"
+
+msgid "逐条执行 ARM / Thumb 指令"
+msgstr "ARM / Thumb 명령을 순서대로 실행"
+
+msgid "就绪"
+msgstr "준비됨"
+
+msgid "运行设置"
+msgstr "실행 설정"
+
+msgid "会话诊断"
+msgstr "세션 진단"
+
+msgid "游戏库"
+msgstr "게임 라이브러리"
+
+msgid "设置"
+msgstr "설정"
+
+msgid "诊断"
+msgstr "진단"
+
+msgid "已暂停"
+msgstr "일시 정지됨"
+
+msgid "运行中"
+msgstr "실행 중"
+
+msgid "筛选 {0} / {1}"
+msgstr "필터 결과 {0} / {1}"
+
+msgid "{0} 款应用 · 本地库"
+msgstr "앱 {0}개 · 로컬 라이브러리"
+
+msgid "运行、操控与数据"
+msgstr "실행, 조작 및 데이터"
+
+msgid "会话与运行记录"
+msgstr "세션 및 실행 기록"
+
+msgid "导入游戏"
+msgstr "게임 가져오기"
+
+msgid "搜索应用名称"
+msgstr "앱 이름 검색"
+
+msgid "全部"
+msgstr "전체"
+
+msgid "收藏"
+msgstr "즐겨찾기"
+
+msgid "排列方式"
+msgstr "정렬 방식"
+
+msgid "按名称排序"
+msgstr "이름순"
+
+msgid "最近游玩优先"
+msgstr "최근 플레이순"
+
+msgid "收藏优先"
+msgstr "즐겨찾기 우선"
+
+msgid "已选择 {0} 项"
+msgstr "{0}개 선택됨"
+
+msgid "全选"
+msgstr "전체 선택"
+
+msgid "移除"
+msgstr "제거"
+
+msgid "撤销"
+msgstr "실행 취소"
+
+msgid "没有匹配的应用"
+msgstr "일치하는 앱이 없습니다"
+
+msgid "收藏你喜欢的游戏"
+msgstr "좋아하는 게임을 즐겨찾기에 추가하세요"
+
+msgid "从第一款游戏开始"
+msgstr "첫 게임을 추가하세요"
+
+msgid "换一个名称试试"
+msgstr "다른 이름으로 검색해 보세요"
+
+msgid "在应用卡片上点亮星标，即可快速找到它。"
+msgstr "앱 카드의 별을 누르면 나중에 쉽게 찾을 수 있습니다."
+
+msgid "导入完整游戏包，资源与存档会一起管理。"
+msgstr "완전한 게임 패키지를 가져와 리소스와 저장 데이터를 함께 관리하세요."
+
+msgid "ZIP 多选 / 完整文件夹"
+msgstr "ZIP 여러 개 / 전체 폴더"
+
+msgid "运行"
+msgstr "실행"
+
+msgid "显示"
+msgstr "화면"
+
+msgid "操控"
+msgstr "조작"
+
+msgid "维护"
+msgstr "유지 관리"
+
+msgid "CPU 执行方式"
+msgstr "CPU 실행 방식"
+
+msgid "解释器（兼容优先）"
+msgstr "인터프리터(호환성 우선)"
+
+msgid "原生 JIT（实验性）"
+msgstr "네이티브 JIT(실험적)"
+
+msgid "解释器（此构建未包含 JIT）"
+msgstr "인터프리터(JIT 미포함)"
+
+msgid "实际引擎"
+msgstr "현재 엔진"
+
+msgid "执行状态"
+msgstr "실행 상태"
+
+msgid "等待启动"
+msgstr "시작 대기 중"
+
+msgid "下次启动生效 · 当前会话不更换后端"
+msgstr "다음 시작에 적용 · 현재 엔진은 유지"
+
+msgid "设备与兼容性"
+msgstr "기기 및 호환성"
+
+msgid "机型配置"
+msgstr "기기 프로필"
+
+msgid "标准机型"
+msgstr "표준 기기"
+
+msgid "BREW 平台"
+msgstr "BREW 플랫폼"
+
+msgid "按机型自动"
+msgstr "기기에 따라 자동"
+
+msgid "运营商接口"
+msgstr "통신사 인터페이스"
+
+msgid "通用"
+msgstr "일반"
+
+msgid "报告色深"
+msgstr "보고할 색 심도"
+
+msgid "跟随机型"
+msgstr "기기 설정에 따름"
+
+msgid "16 位"
+msgstr "16비트"
+
+msgid "32 位"
+msgstr "32비트"
+
+msgid "8 位"
+msgstr "8비트"
+
+msgid "游戏分辨率"
+msgstr "게임 해상도"
+
+msgid "自动识别"
+msgstr "자동 감지"
+
+msgid "下次启动生效；应用详情可单独覆盖执行方式、机型、分辨率与字库。JIT 异常时可切回解释器。"
+msgstr "다음 시작에 적용됩니다. 앱 상세에서 실행 방식, 기기, 해상도와 글꼴을 개별 설정할 수 있습니다. JIT에 문제가 있으면 인터프리터로 전환하세요."
+
+msgid "音频"
+msgstr "오디오"
+
+msgid "MIDI 声效库"
+msgstr "MIDI 사운드 뱅크"
+
+msgid "下次启动生效"
+msgstr "다음 시작에 적용"
+
+msgid "导入声效库"
+msgstr "사운드 뱅크 가져오기"
+
+msgid "SF2 · 单文件最多 128 MiB"
+msgstr "SF2 · 파일당 최대 128 MiB"
+
+msgid "移除所选声效库"
+msgstr "선택한 사운드 뱅크 제거"
+
+msgid "游戏字体"
+msgstr "게임 글꼴"
+
+msgid "内置字库"
+msgstr "내장 글꼴"
+
+msgid "中文"
+msgstr "중국어"
+
+msgid "英文"
+msgstr "영어"
+
+msgid "日语"
+msgstr "일본어"
+
+msgid "韩语"
+msgstr "한국어"
+
+msgid "普通字体来源"
+msgstr "일반 글꼴 선택"
+
+msgid "导入字体"
+msgstr "글꼴 가져오기"
+
+msgid "BBF / TTF / OTF / TTC · 最多 32 MiB"
+msgstr "BBF / TTF / OTF / TTC · 최대 32 MiB"
+
+msgid "移除所选字体"
+msgstr "선택한 글꼴 제거"
+
+msgid "自定义字体覆盖普通字形，加粗与大号保留内置字库。选择在下次启动生效。"
+msgstr "사용자 글꼴은 일반 글꼴을 대체합니다. 굵은 글꼴과 큰 글꼴은 내장 글꼴을 유지합니다. 다음 시작에 적용됩니다."
+
+msgid "悬浮菜单不透明度"
+msgstr "메뉴 버튼 불투명도"
+
+msgid "画面"
+msgstr "영상"
+
+msgid "画面滤镜"
+msgstr "화면 필터"
+
+msgid "原始画面"
+msgstr "원본"
+
+msgid "鲜明"
+msgstr "선명하게"
+
+msgid "柔和"
+msgstr "부드럽게"
+
+msgid "灰阶"
+msgstr "회색조"
+
+msgid "夜间"
+msgstr "야간"
+
+msgid "平滑缩放"
+msgstr "부드러운 배율 조정"
+
+msgid "关闭以保留清晰的像素边缘"
+msgstr "끄면 픽셀 경계를 선명하게 유지합니다"
+
+msgid "整数倍缩放"
+msgstr "정수 배율"
+
+msgid "以设备物理像素对齐放大倍率"
+msgstr "기기의 물리 픽셀에 맞춰 확대합니다"
+
+msgid "性能叠层"
+msgstr "성능 오버레이"
+
+msgid "外观"
+msgstr "모양"
+
+msgid "界面主题"
+msgstr "인터페이스 테마"
+
+msgid "曜石 · 现代"
+msgstr "흑요석 · 모던"
+
+msgid "琥珀 · 复古"
+msgstr "호박 · 레트로"
+
+msgid "冬日 · 圣诞"
+msgstr "겨울 · 크리스마스"
+
+msgid "界面密度"
+msgstr "인터페이스 밀도"
+
+msgid "紧凑 · 更多内容"
+msgstr "조밀하게 · 더 많은 내용"
+
+msgid "舒适 · 大触点"
+msgstr "편안하게 · 큰 터치 영역"
+
+msgid "触屏控制器"
+msgstr "터치 컨트롤러"
+
+msgid "显示触屏键盘"
+msgstr "터치 키패드 표시"
+
+msgid "按键自定义"
+msgstr "키 사용자 설정"
+
+msgid "拖动、微调与隐藏，分别保存横竖屏"
+msgstr "끌기, 미세 조정, 숨기기. 세로·가로 배치를 따로 저장"
+
+msgid "使用自由布局"
+msgstr "자유 배치 사용"
+
+msgid "关闭后使用下方固定键盘"
+msgstr "끄면 아래 고정 키패드를 사용합니다"
+
+msgid "固定键盘布局"
+msgstr "고정 키패드 배치"
+
+msgid "完整手机键盘"
+msgstr "전체 휴대전화 키패드"
+
+msgid "方向与操作键"
+msgstr "방향 및 동작 키"
+
+msgid "左手数字区"
+msgstr "왼손 숫자 키패드"
+
+msgid "按键尺寸"
+msgstr "키 크기"
+
+msgid "按键不透明度"
+msgstr "키 불투명도"
+
+msgid "触觉反馈"
+msgstr "햅틱 피드백"
+
+msgid "按键监视"
+msgstr "입력 모니터"
+
+msgid "查看实际发送给游戏的按键"
+msgstr "게임에 실제로 전송한 키 표시"
+
+msgid "核心按键映射"
+msgstr "코어 키 매핑"
+
+msgid "上"
+msgstr "위"
+
+msgid "下"
+msgstr "아래"
+
+msgid "左"
+msgstr "왼쪽"
+
+msgid "右"
+msgstr "오른쪽"
+
+msgid "确认"
+msgstr "확인"
+
+msgid "清除"
+msgstr "지우기"
+
+msgid "左软键"
+msgstr "왼쪽 소프트 키"
+
+msgid "右软键"
+msgstr "오른쪽 소프트 키"
+
+msgid "隐私"
+msgstr "개인정보"
+
+msgid "过滤隐私详情"
+msgstr "개인정보 필터링"
+
+msgid "过滤路径、网络信息与宿主地址，保留客体故障信息"
+msgstr "경로, 네트워크 정보, 호스트 주소를 걸러내고 게스트 오류 정보는 유지"
+
+msgid "备份与恢复"
+msgstr "백업 및 복원"
+
+msgid "导出完整备份"
+msgstr "전체 백업 내보내기"
+
+msgid "游戏、资源和存档"
+msgstr "게임, 리소스 및 저장 데이터"
+
+msgid "恢复游戏库"
+msgstr "라이브러리 복원"
+
+msgid "从完整备份中恢复，保留旧库副本"
+msgstr "전체 백업에서 복원하고 이전 라이브러리 사본을 보관"
+
+msgid "清理恢复副本"
+msgstr "복구 사본 정리"
+
+msgid "应用回收区"
+msgstr "앱 휴지통"
+
+msgid "撤销最近一次移除"
+msgstr "마지막 제거 실행 취소"
+
+msgid "清空回收区"
+msgstr "휴지통 비우기"
+
+msgid "永久删除已移除应用与存档"
+msgstr "제거한 앱과 저장 데이터를 영구 삭제"
+
+msgid "基本设置"
+msgstr "기본 설정"
+
+msgid "重置所有设置"
+msgstr "모든 설정 초기화"
+
+msgid "保留游戏、存档与收藏"
+msgstr "게임, 저장 데이터, 즐겨찾기 유지"
+
+msgid "卸载应用前，请先导出需要保留的数据。"
+msgstr "앱을 삭제하기 전에 보관할 데이터를 내보내세요."
+
+msgid "已暂停 · 在菜单中继续"
+msgstr "일시 정지됨 · 메뉴에서 계속"
+
+msgid "正在处理，请稍候…"
+msgstr "처리 중입니다. 잠시 기다려 주세요…"
+
+msgid "应用详情"
+msgstr "앱 상세"
+
+msgid "退出游戏？"
+msgstr "게임을 종료할까요?"
+
+msgid "恢复游戏库？"
+msgstr "라이브러리를 복원할까요?"
+
+msgid "关闭隐私过滤？"
+msgstr "개인정보 필터를 끌까요?"
+
+msgid "移除所选应用？"
+msgstr "선택한 앱을 제거할까요?"
+
+msgid "移除所选资源？"
+msgstr "선택한 리소스를 제거할까요?"
+
+msgid "重置基本设置？"
+msgstr "기본 설정을 초기화할까요?"
+
+msgid "确认清理？"
+msgstr "정리할까요?"
+
+msgid "请先在游戏内保存。未保存的运行进度不会保留。"
+msgstr "먼저 게임 안에서 저장하세요. 저장하지 않은 진행 상황은 사라집니다."
+
+msgid "将用备份替换当前游戏库和存档。原库会保留为恢复副本，请先备份重要数据。"
+msgstr "현재 라이브러리와 저장 데이터를 백업으로 교체합니다. 이전 라이브러리는 복구 사본으로 보관합니다. 중요한 데이터는 먼저 백업하세요."
+
+msgid "错误详情可能包含游戏名称与路径。关闭后，分享日志前请先检查内容。"
+msgstr "오류 정보에 게임 이름과 경로가 포함될 수 있습니다. 필터를 끈 경우 공유 전에 로그를 확인하세요."
+
+msgid "所选应用及存档会移入回收区，可以撤销最近一次移除。共享目录中的应用需要一并选择。"
+msgstr "선택한 앱과 저장 데이터를 휴지통으로 옮깁니다. 마지막 제거는 취소할 수 있습니다. 같은 폴더를 공유하는 앱은 함께 선택하세요."
+
+msgid "仅删除应用私有库中的这份资源，并恢复内置选择。原始文件和游戏存档不变，当前会话保留已经加载的资源。"
+msgstr "앱 내부의 이 사본만 삭제하고 내장 리소스로 되돌립니다. 원본 파일과 저장 데이터는 유지되며 현재 세션은 이미 로드한 리소스를 계속 사용합니다."
+
+msgid "恢复音量、显示、主题与按键的默认设置。游戏、存档和收藏都会保留。"
+msgstr "음량, 화면, 테마, 키 설정을 기본값으로 되돌립니다. 게임, 저장 데이터, 즐겨찾기는 유지합니다."
+
+msgid "此操作会永久清理旧副本或回收区，当前游戏库不变。"
+msgstr "이전 사본이나 휴지통을 영구 정리합니다. 현재 라이브러리는 유지합니다."
+
+msgid "使用独立配置"
+msgstr "앱별 설정 사용"
+
+msgid "机型"
+msgstr "기기"
+
+msgid "分辨率"
+msgstr "해상도"
+
+msgid "字库"
+msgstr "글꼴"
+
+msgid "执行方式"
+msgstr "실행 방식"
+
+msgid "保存应用配置"
+msgstr "앱 설정 저장"
+
+msgid "关闭"
+msgstr "닫기"
+
+msgid "取消"
+msgstr "취소"
+
+msgid "{0}  ·  选择按键"
+msgstr "{0}  ·  키 선택"
+
+msgid "隐藏"
+msgstr "숨기기"
+
+msgid "尺寸"
+msgstr "크기"
+
+msgid "透明度"
+msgstr "불투명도"
+
+msgid "位置微调"
+msgstr "위치 미세 조정"
+
+msgid "拖动定位 · 草稿保存后生效"
+msgstr "끌어서 배치 · 저장 후 적용"
+
+msgid "保存"
+msgstr "저장"
+
+msgid "竖屏"
+msgstr "세로 화면"
+
+msgid "横屏"
+msgstr "가로 화면"
+
+msgid "吸附 ✓"
+msgstr "맞춤 ✓"
+
+msgid "自由移动"
+msgstr "자유 이동"
+
+msgid "预设"
+msgstr "프리셋"
+
+msgid "竖屏预览 · 拖动按键"
+msgstr "세로 화면 미리보기 · 키를 드래그"
+
+msgid "横屏预览 · 拖动按键"
+msgstr "가로 화면 미리보기 · 키를 드래그"
+
+msgid "选择按键 · 包含隐藏键"
+msgstr "키 선택 · 숨긴 키 포함"
+
+msgid "套用布局预设"
+msgstr "배치 프리셋 적용"
+
+msgid "完整手机键盘 · 20 键"
+msgstr "전체 휴대전화 키패드 · 키 20개"
+
+msgid "方向与操作键 · 8 键"
+msgstr "방향 및 동작 키 · 키 8개"
+
+msgid "左手数字区 · 20 键"
+msgstr "왼손 숫자 키패드 · 키 20개"
+
+msgid "替换当前方向的草稿；另一方向的布局保留。"
+msgstr "현재 화면 방향의 초안을 교체합니다. 다른 방향의 배치는 유지합니다."
+
+msgid "继续游戏"
+msgstr "게임 계속"
+
+msgid "暂停游戏"
+msgstr "게임 일시 정지"
+
+msgid "旋转画面"
+msgstr "화면 회전"
+
+msgid "保存截图"
+msgstr "스크린샷 저장"
+
+msgid "按键布局"
+msgstr "키 배치"
+
+msgid "运行诊断"
+msgstr "실행 진단"
+
+msgid "收起菜单"
+msgstr "메뉴 접기"
+
+msgid "返回游戏"
+msgstr "게임으로 돌아가기"
+
+msgid "退出"
+msgstr "종료"
+
+msgid "界面语言"
+msgstr "인터페이스 언어"
+
+msgid "跟随系统"
+msgstr "시스템 설정에 따름"
+
+msgid "帧率"
+msgstr "프레임률"
+
+msgid "画面提交 / 秒"
+msgstr "초당 화면 제출 수"
+
+msgid "游戏原始分辨率"
+msgstr "게임 원본 해상도"
+
+msgid "虚拟时钟"
+msgstr "가상 시계"
+
+msgid "游戏内部时间"
+msgstr "게임 내부 시간"
+
+msgid "执行轮次"
+msgstr "실행 횟수"
+
+msgid "已完成的执行轮次"
+msgstr "완료한 실행 횟수"
+
+msgid "音频输出"
+msgstr "오디오 출력"
+
+msgid "等待会话连接"
+msgstr "세션 연결 대기 중"
+
+msgid "音频欠载"
+msgstr "오디오 언더런"
+
+msgid "会话累计次数"
+msgstr "세션 누적 횟수"
+
+msgid "资源已导入；选择后在下次启动生效"
+msgstr "리소스를 가져왔습니다. 선택하면 다음 시작에 적용됩니다."
+
+msgid "资源已移除，已恢复使用内置资源"
+msgstr "리소스를 제거하고 내장 리소스로 되돌렸습니다."
+
+msgid "请先退出游戏再导出"
+msgstr "내보내기 전에 게임을 종료하세요."
+
+msgid "导出所选应用失败"
+msgstr "선택한 앱을 내보내지 못했습니다."
+
+msgid "截图失败"
+msgstr "스크린샷을 저장하지 못했습니다."
+
+msgid "请先退出游戏再管理应用"
+msgstr "앱을 관리하기 전에 게임을 종료하세요."
+
+msgid "恢复副本已清理"
+msgstr "복구 사본을 정리했습니다."
+
+msgid "恢复副本清理失败"
+msgstr "복구 사본을 정리하지 못했습니다."
+
+msgid "请先退出游戏再备份"
+msgstr "백업하기 전에 게임을 종료하세요."
+
+msgid "备份失败，游戏库未更改"
+msgstr "백업하지 못했습니다. 라이브러리는 변경되지 않았습니다."
+
+msgid "请先退出游戏再恢复"
+msgstr "복원하기 전에 게임을 종료하세요."
+
+msgid "游戏库已恢复，原库保留为恢复副本"
+msgstr "라이브러리를 복원했습니다. 이전 라이브러리는 복구 사본으로 보관합니다."
+
+msgid "恢复失败，原游戏库已保留"
+msgstr "복원하지 못했습니다. 기존 라이브러리는 유지됩니다."
+
+msgid "已导入 {0} 项，跳过或失败 {1} 项"
+msgstr "가져옴 {0}개, 건너뜀 또는 실패 {1}개."
+
+msgid "游戏库已变化，请刷新后重试"
+msgstr "라이브러리가 변경되었습니다. 새로 고친 후 다시 시도하세요."
+
+msgid "所选资源已不存在，请重新选择或恢复内置资源"
+msgstr "선택한 리소스가 없습니다. 다시 선택하거나 내장 리소스를 사용하세요."
+
+msgid "运行服务异常，请重启应用并导出日志"
+msgstr "실행 서비스에 문제가 있습니다. 앱을 다시 시작하고 진단 로그를 내보내세요."
+
+msgid "字体"
+msgstr "글꼴"
+
+msgid "声效库"
+msgstr "사운드 뱅크"
+
+msgid "正在初始化"
+msgstr "초기화 중"
+
+msgid "后端选择将在模块初始化前应用"
+msgstr "모듈 초기화 전에 엔진을 선택합니다."
+
+msgid "正在初始化会话，诊断日志会记录启动阶段"
+msgstr "세션 초기화 중입니다. 시작 단계를 진단 로그에 기록합니다."
+
+msgid "正在退出会话…"
+msgstr "세션 종료 중…"
+
+msgid "日志已清空，隐私模式已切换"
+msgstr "로그를 비우고 개인정보 모드를 변경했습니다."
+
+msgid "偏好保存失败，仅本次生效"
+msgstr "설정을 저장하지 못했습니다. 이번에만 적용됩니다."
+
+msgid "诊断文件已准备好"
+msgstr "진단 파일이 준비되었습니다."
+
+msgid "无法写入诊断文件"
+msgstr "진단 파일을 쓰지 못했습니다."
+
+msgid "收藏保存失败，仅本次生效"
+msgstr "즐겨찾기를 저장하지 못했습니다. 이번에만 적용됩니다."
+
+msgid "{0}\n\n版本：{1}\n发行方：{2}\n适配：{3}\n声明分辨率：{4}\n模块大小：{5} KiB\n\n独立配置作用于此应用，下次启动生效。"
+msgstr "{0}\n\n버전: {1}\n배포자: {2}\n빌드: {3}\n지정 해상도: {4}\n모듈 크기: {5} KiB\n\n개별 설정은 이 앱의 다음 시작에 적용됩니다."
+
+msgid "未声明"
+msgstr "지정되지 않음"
+
+msgid "基本设置已重置，游戏和收藏已保留"
+msgstr "기본 설정을 초기화했습니다. 게임과 즐겨찾기는 유지됩니다."
+
+msgid "尚无可保存的游戏画面"
+msgstr "아직 저장할 게임 화면이 없습니다."
+
+msgid "已保存，下次启动生效"
+msgstr "저장했습니다. 다음 시작에 적용됩니다."
+
+msgid "应用独立配置已保存，下次启动生效"
+msgstr "앱별 설정을 저장했습니다. 다음 시작에 적용됩니다."
+
+msgid "保存失败，仅本次生效"
+msgstr "저장하지 못했습니다. 이번에만 적용됩니다."
+
+msgid "独立配置保存失败，仅本次生效"
+msgstr "앱별 설정을 저장하지 못했습니다. 이번에만 적용됩니다."
+
+msgid "布局保存失败，请检查可用空间后重试"
+msgstr "배치를 저장하지 못했습니다. 여유 공간을 확인한 후 다시 시도하세요."
+
+msgid "布局已保存，点击继续运行"
+msgstr "배치를 저장했습니다. 눌러서 계속하세요."
+
+msgid "布局已保存"
+msgstr "배치를 저장했습니다."
+
+msgid "导入资源"
+msgstr "가져온 리소스"
+
+msgid "所选应用包已准备好，包含资源与存档"
+msgstr "선택한 앱 패키지가 준비되었습니다. 리소스와 저장 데이터가 포함됩니다."
+
+msgid "截图已准备好"
+msgstr "스크린샷이 준비되었습니다."
+
+msgid "游戏库备份已准备好"
+msgstr "라이브러리 백업이 준비되었습니다."
+
+msgid "会话运行中 · 存档写入应用私有库"
+msgstr "세션 실행 중 · 저장 데이터는 앱 내부에 보관"
+
+msgid "会话已结束"
+msgstr "세션 종료됨"
+
+msgid "会话运行中"
+msgstr "세션 실행 중"
+
+msgid "{0} 块 · {1} MiB · {2}"
+msgstr "블록 {0}개 · {1} MiB · {2}"
+
+msgid "单映射"
+msgstr "단일 매핑"
+
+msgid "等待画面"
+msgstr "화면 대기 중"
+
+msgid "不可用"
+msgstr "사용 불가"
+
+msgid "已连接"
+msgstr "연결됨"
+
+msgid "暂停中"
+msgstr "일시 정지 중"
+
+msgid "{0} · {1} · {2} FPS\n{3} · 虚拟时钟 {4} ms · {5} turns\n音频{6} · {7} Hz · 欠载 {8} 次"
+msgstr "{0} · {1} · {2} FPS\n{3} · 가상 시계 {4} ms · 실행 {5}회\n오디오: {6} · {7} Hz · 언더런 {8}회"
+
+msgid "无法初始化移动界面"
+msgstr "모바일 인터페이스를 초기화하지 못했습니다."
+
+msgid "前端初始化失败，请检查版本与设备支持"
+msgstr "프런트엔드를 초기화하지 못했습니다. 버전과 기기 지원을 확인하세요."
+
+msgid "原生 JIT · 已生成代码"
+msgstr "네이티브 JIT · 코드 생성됨"
+
+msgid "原生 JIT · 等待编译"
+msgstr "네이티브 JIT · 컴파일 대기 중"
+
+msgid "解释器 · JIT 不可用"
+msgstr "인터프리터 · JIT 사용 불가"
+
+msgid "原生 JIT 不可用，已在初始化前回退到解释器"
+msgstr "네이티브 JIT를 사용할 수 없어 초기화 전에 인터프리터로 전환했습니다."
+
+msgid "此构建不包含原生 JIT，已使用解释器"
+msgstr "이 빌드에는 네이티브 JIT가 없어 인터프리터를 사용합니다."
+
+msgid "尚无运行记录\n启动游戏后会记录必要状态与错误。"
+msgstr "아직 로그가 없습니다\n게임을 시작하면 필요한 상태와 오류를 기록합니다."

@@ -55,10 +55,14 @@ if ($Platform -contains 'windows') {
     foreach ($dll in Get-ChildItem -LiteralPath $qt -File -Filter '*.dll') {
         Copy-Item -LiteralPath $dll.FullName -Destination $stage
     }
-    $excludedBuildDirs = @('CMakeFiles', 'Testing', 'bridge-target', 'quoin_desktop_autogen', 'quoin_file_ops_test_autogen')
-    foreach ($dir in Get-ChildItem -LiteralPath $qt -Directory -Force) {
-        if ($dir.Name -notin $excludedBuildDirs) {
-            Copy-Item -LiteralPath $dir.FullName -Destination $stage -Recurse
+    # Only deployment directories belong in a release. The build tree can also contain
+    # application data, test workspaces and generated metadata with host paths.
+    $runtimeDirs = @('generic', 'iconengines', 'imageformats', 'networkinformation', 'platforms',
+        'qml', 'qmltooling', 'sqldrivers', 'styles', 'tls', 'translations')
+    foreach ($name in $runtimeDirs) {
+        $source = Join-Path $qt $name
+        if (Test-Path -LiteralPath $source -PathType Container) {
+            Copy-Item -LiteralPath $source -Destination $stage -Recurse
         }
     }
     foreach ($doc in @('Credit.md', 'DISCLAIMER.txt')) {

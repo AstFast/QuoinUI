@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const commit = '523d033d6cb47f4a80c58a35753646f5c3608a78';
 const base = `https://raw.githubusercontent.com/notofonts/noto-cjk/${commit}/Sans/OTF`;
-const sourceDir = path.join(root, '_scratch/font-sources');
+const sourceDir = path.join(root, 'QuoinUI/out/font-sources');
 const outputDir = path.join(root, 'QuoinUI/assets/fonts/quoin');
 const cliCandidates = [
+  process.env.QUOIN_FONT_BUILDER,
   path.join(root, 'QuoinUI/out/cargo/release/quoin.exe'),
   path.join(root, 'QuoinUI/target/release/quoin.exe'),
-  path.join(root, '_scratch/QuoinUI-build-cache/target/release/quoin.exe'),
-];
+].filter(Boolean);
 const cli = cliCandidates.find(existsSync);
 if (!cli) throw new Error(`quoin.exe not found; checked: ${cliCandidates.join(', ')}`);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');

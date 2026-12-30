@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+android {
+    def configuredNdk = System.getenv("ANDROID_NDK_HOME")
+    if (configuredNdk) {
+        ndkPath configuredNdk
+        def ndkProperties = new Properties()
+        file("$configuredNdk/source.properties").withInputStream { ndkProperties.load(it) }
+        ndkVersion ndkProperties.getProperty('Pkg.Revision')
+    }
+    namespace 'org.quoin.mobile'
+    compileSdk 36
+    buildFeatures { resValues = true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    packaging { jniLibs { useLegacyPackaging = true } }
+    defaultConfig { applicationId 'org.quoin.mobile'; minSdk 26; targetSdk 36; versionCode 2; versionName '0.0.2'; ndk { abiFilters 'arm64-v8a' } }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            resValue 'string', 'app_name', 'Quoin Debug'
+        }
+        release {
+            resValue 'string', 'app_name', 'Quoin'
+        }
+    }
+    sourceSets { main { jniLibs.srcDirs = ['src/main/jniLibs'] } }
+}
+
+tasks.register('verifyNativeLibrary') {
+    doLast {
+        def nativeLibrary = file('src/main/jniLibs/arm64-v8a/libquoin_mobile.so')
+        if (!nativeLibrary.isFile()) throw new GradleException('Missing arm64 native library. Run ../build-android.ps1 first.')
+    }
+}
+tasks.named('preBuild').configure { dependsOn('verifyNativeLibrary') }

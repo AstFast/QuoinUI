@@ -1,0 +1,1457 @@
+{
+  "静音": {
+    "en": "Muted",
+    "ja": "ミュート",
+    "ko": "음소거"
+  },
+  "跟随全局设置": {
+    "en": "Use global settings",
+    "ja": "全体設定を使用",
+    "ko": "전체 설정 따르기"
+  },
+  "概览": {
+    "en": "Overview",
+    "ja": "概要",
+    "ko": "개요"
+  },
+  "运行日志": {
+    "en": "Runtime log",
+    "ja": "実行ログ",
+    "ko": "실행 로그"
+  },
+  "导出": {
+    "en": "Export",
+    "ja": "書き出す",
+    "ko": "내보내기"
+  },
+  "已暂停 · 当前会话": {
+    "en": "Paused · Current session",
+    "ja": "一時停止 · 現在のセッション",
+    "ko": "일시 정지 · 현재 세션"
+  },
+  "运行中 · 当前会话": {
+    "en": "Running · Current session",
+    "ja": "実行中 · 現在のセッション",
+    "ko": "실행 중 · 현재 세션"
+  },
+  "已结束 · 最后一次会话": {
+    "en": "Ended · Last session",
+    "ja": "終了 · 前回のセッション",
+    "ko": "종료됨 · 마지막 세션"
+  },
+  "等待启动游戏": {
+    "en": "Waiting for a game",
+    "ja": "ゲームの起動待ち",
+    "ko": "게임 시작 대기 중"
+  },
+  "执行引擎": {
+    "en": "Execution engine",
+    "ja": "実行エンジン",
+    "ko": "실행 엔진"
+  },
+  "输入统计": {
+    "en": "Input statistics",
+    "ja": "入力統計",
+    "ko": "입력 통계"
+  },
+  "当前没有按住的按键": {
+    "en": "No buttons held",
+    "ja": "押されているキーはありません",
+    "ko": "누르고 있는 키가 없습니다"
+  },
+  "当前按住：{0}": {
+    "en": "Held: {0}",
+    "ja": "押下中：{0}",
+    "ko": "누르는 중: {0}"
+  },
+  "输入数值为本次打开前端后的累计按下 / 释放 / 持有数；音频欠载为当前或最后一次会话的累计次数。": {
+    "en": "Input counts show presses / releases / holds since opening the frontend. Audio underruns belong to the current or last session.",
+    "ja": "入力値はフロントエンド起動後の押下・解放・保持数です。音声アンダーランは現在または前回のセッションの累計です。",
+    "ko": "입력 수는 프런트엔드를 연 뒤의 누름 / 놓음 / 유지 수입니다. 오디오 언더런은 현재 또는 마지막 세션의 누적 횟수입니다."
+  },
+  "运行记录  {0} / 1000": {
+    "en": "Log entries  {0} / 1000",
+    "ja": "ログ件数  {0} / 1000",
+    "ko": "로그 항목  {0} / 1000"
+  },
+  "清空": {
+    "en": "Clear",
+    "ja": "消去",
+    "ko": "비우기"
+  },
+  "尚无运行记录": {
+    "en": "No log entries yet",
+    "ja": "ログはまだありません",
+    "ko": "아직 로그가 없습니다"
+  },
+  "启动游戏后会记录必要状态与错误。": {
+    "en": "Essential status and errors are recorded after a game starts.",
+    "ja": "ゲーム起動後に必要な状態とエラーを記録します。",
+    "ko": "게임을 시작하면 필요한 상태와 오류를 기록합니다."
+  },
+  "显示最近 200 条；导出保留完整缓冲区与上次运行记录。重复消息合并计数。": {
+    "en": "Shows the latest 200 entries. Exports include the full buffer and previous run. Repeated messages are counted together.",
+    "ja": "最新の200件を表示します。書き出しにはバッファ全体と前回の記録を含めます。同じメッセージは回数をまとめます。",
+    "ko": "최근 200개 항목을 표시합니다. 내보내기에는 전체 버퍼와 이전 실행 기록이 포함됩니다. 반복 메시지는 횟수로 합칩니다."
+  },
+  "隐私过滤已开启": {
+    "en": "Privacy filtering on",
+    "ja": "プライバシーフィルター有効",
+    "ko": "개인정보 필터 켜짐"
+  },
+  "原始详情 · 分享前检查": {
+    "en": "Raw details · Review before sharing",
+    "ja": "未加工の詳細 · 共有前に確認",
+    "ko": "원본 정보 · 공유 전 확인"
+  },
+  "内置区域字库": {
+    "en": "Built-in regional fonts",
+    "ja": "内蔵の地域別フォント",
+    "ko": "내장 지역별 글꼴"
+  },
+  "内置声效库": {
+    "en": "Built-in sound bank",
+    "ja": "内蔵サウンドバンク",
+    "ko": "내장 사운드 뱅크"
+  },
+  "尚未启动会话": {
+    "en": "No session started",
+    "ja": "セッションは未起動です",
+    "ko": "시작한 세션이 없습니다"
+  },
+  "解释器": {
+    "en": "Interpreter",
+    "ja": "インタープリター",
+    "ko": "인터프리터"
+  },
+  "逐条执行 ARM / Thumb 指令": {
+    "en": "Executes ARM / Thumb instructions individually",
+    "ja": "ARM / Thumb 命令を逐次実行",
+    "ko": "ARM / Thumb 명령을 순서대로 실행"
+  },
+  "就绪": {
+    "en": "Ready",
+    "ja": "準備完了",
+    "ko": "준비됨"
+  },
+  "运行设置": {
+    "en": "Runtime settings",
+    "ja": "実行設定",
+    "ko": "실행 설정"
+  },
+  "会话诊断": {
+    "en": "Session diagnostics",
+    "ja": "セッション診断",
+    "ko": "세션 진단"
+  },
+  "游戏库": {
+    "en": "Game library",
+    "ja": "ゲームライブラリ",
+    "ko": "게임 라이브러리"
+  },
+  "设置": {
+    "en": "Settings",
+    "ja": "設定",
+    "ko": "설정"
+  },
+  "诊断": {
+    "en": "Diagnostics",
+    "ja": "診断",
+    "ko": "진단"
+  },
+  "已暂停": {
+    "en": "Paused",
+    "ja": "一時停止中",
+    "ko": "일시 정지됨"
+  },
+  "运行中": {
+    "en": "Running",
+    "ja": "実行中",
+    "ko": "실행 중"
+  },
+  "筛选 {0} / {1}": {
+    "en": "Filtered {0} / {1}",
+    "ja": "絞り込み {0} / {1}",
+    "ko": "필터 결과 {0} / {1}"
+  },
+  "{0} 款应用 · 本地库": {
+    "en": "{0} apps · Local library",
+    "ja": "{0} アプリ · ローカルライブラリ",
+    "ko": "앱 {0}개 · 로컬 라이브러리"
+  },
+  "运行、操控与数据": {
+    "en": "Runtime, controls and data",
+    "ja": "実行・操作・データ",
+    "ko": "실행, 조작 및 데이터"
+  },
+  "会话与运行记录": {
+    "en": "Sessions and runtime records",
+    "ja": "セッションと実行記録",
+    "ko": "세션 및 실행 기록"
+  },
+  "导入游戏": {
+    "en": "Import games",
+    "ja": "ゲームを取り込む",
+    "ko": "게임 가져오기"
+  },
+  "搜索应用名称": {
+    "en": "Search application names",
+    "ja": "アプリ名を検索",
+    "ko": "앱 이름 검색"
+  },
+  "全部": {
+    "en": "All",
+    "ja": "すべて",
+    "ko": "전체"
+  },
+  "收藏": {
+    "en": "Favorites",
+    "ja": "お気に入り",
+    "ko": "즐겨찾기"
+  },
+  "排列方式": {
+    "en": "Sort order",
+    "ja": "並び順",
+    "ko": "정렬 방식"
+  },
+  "按名称排序": {
+    "en": "By name",
+    "ja": "名前順",
+    "ko": "이름순"
+  },
+  "最近游玩优先": {
+    "en": "Recently played first",
+    "ja": "最近プレイした順",
+    "ko": "최근 플레이순"
+  },
+  "收藏优先": {
+    "en": "Favorites first",
+    "ja": "お気に入り優先",
+    "ko": "즐겨찾기 우선"
+  },
+  "已选择 {0} 项": {
+    "en": "{0} selected",
+    "ja": "{0} 件選択中",
+    "ko": "{0}개 선택됨"
+  },
+  "全选": {
+    "en": "Select all",
+    "ja": "すべて選択",
+    "ko": "전체 선택"
+  },
+  "移除": {
+    "en": "Remove",
+    "ja": "取り除く",
+    "ko": "제거"
+  },
+  "撤销": {
+    "en": "Undo",
+    "ja": "元に戻す",
+    "ko": "실행 취소"
+  },
+  "没有匹配的应用": {
+    "en": "No matching apps",
+    "ja": "一致するアプリがありません",
+    "ko": "일치하는 앱이 없습니다"
+  },
+  "收藏你喜欢的游戏": {
+    "en": "Favorite your games",
+    "ja": "好きなゲームをお気に入りに",
+    "ko": "좋아하는 게임을 즐겨찾기에 추가하세요"
+  },
+  "从第一款游戏开始": {
+    "en": "Start with your first game",
+    "ja": "最初のゲームを追加",
+    "ko": "첫 게임을 추가하세요"
+  },
+  "换一个名称试试": {
+    "en": "Try a different name",
+    "ja": "別の名前で検索してください",
+    "ko": "다른 이름으로 검색해 보세요"
+  },
+  "在应用卡片上点亮星标，即可快速找到它。": {
+    "en": "Tap a card's star to find it quickly later.",
+    "ja": "アプリカードの星を付けると、後ですぐに見つかります。",
+    "ko": "앱 카드의 별을 누르면 나중에 쉽게 찾을 수 있습니다."
+  },
+  "导入完整游戏包，资源与存档会一起管理。": {
+    "en": "Import a complete game package to manage its resources and saves together.",
+    "ja": "完全なゲームパッケージを取り込み、リソースとセーブデータをまとめて管理します。",
+    "ko": "완전한 게임 패키지를 가져와 리소스와 저장 데이터를 함께 관리하세요."
+  },
+  "ZIP 多选 / 完整文件夹": {
+    "en": "Multiple ZIPs / Complete folder",
+    "ja": "複数のZIP / フォルダー全体",
+    "ko": "ZIP 여러 개 / 전체 폴더"
+  },
+  "运行": {
+    "en": "Runtime",
+    "ja": "実行",
+    "ko": "실행"
+  },
+  "显示": {
+    "en": "Display",
+    "ja": "画面",
+    "ko": "화면"
+  },
+  "操控": {
+    "en": "Controls",
+    "ja": "操作",
+    "ko": "조작"
+  },
+  "维护": {
+    "en": "Maintenance",
+    "ja": "管理",
+    "ko": "유지 관리"
+  },
+  "CPU 执行方式": {
+    "en": "CPU execution mode",
+    "ja": "CPU実行方式",
+    "ko": "CPU 실행 방식"
+  },
+  "解释器（兼容优先）": {
+    "en": "Interpreter (compatibility)",
+    "ja": "インタープリター（互換性優先）",
+    "ko": "인터프리터(호환성 우선)"
+  },
+  "原生 JIT（实验性）": {
+    "en": "Native JIT (experimental)",
+    "ja": "ネイティブJIT（試験的）",
+    "ko": "네이티브 JIT(실험적)"
+  },
+  "解释器（此构建未包含 JIT）": {
+    "en": "Interpreter (JIT not included)",
+    "ja": "インタープリター（JIT非搭載）",
+    "ko": "인터프리터(JIT 미포함)"
+  },
+  "实际引擎": {
+    "en": "Active engine",
+    "ja": "使用中のエンジン",
+    "ko": "현재 엔진"
+  },
+  "执行状态": {
+    "en": "Execution status",
+    "ja": "実行状態",
+    "ko": "실행 상태"
+  },
+  "等待启动": {
+    "en": "Waiting to start",
+    "ja": "起動待ち",
+    "ko": "시작 대기 중"
+  },
+  "下次启动生效 · 当前会话不更换后端": {
+    "en": "Applies next launch · Current backend stays active",
+    "ja": "次回起動時に適用 · 現在のエンジンは維持",
+    "ko": "다음 시작에 적용 · 현재 엔진은 유지"
+  },
+  "设备与兼容性": {
+    "en": "Device and compatibility",
+    "ja": "端末と互換性",
+    "ko": "기기 및 호환성"
+  },
+  "机型配置": {
+    "en": "Device profile",
+    "ja": "機種設定",
+    "ko": "기기 프로필"
+  },
+  "标准机型": {
+    "en": "Standard device",
+    "ja": "標準端末",
+    "ko": "표준 기기"
+  },
+  "BREW 平台": {
+    "en": "BREW platform",
+    "ja": "BREWプラットフォーム",
+    "ko": "BREW 플랫폼"
+  },
+  "按机型自动": {
+    "en": "Automatic by device",
+    "ja": "機種に応じて自動",
+    "ko": "기기에 따라 자동"
+  },
+  "运营商接口": {
+    "en": "Carrier interface",
+    "ja": "キャリアインターフェース",
+    "ko": "통신사 인터페이스"
+  },
+  "通用": {
+    "en": "Generic",
+    "ja": "汎用",
+    "ko": "일반"
+  },
+  "报告色深": {
+    "en": "Reported color depth",
+    "ja": "通知する色深度",
+    "ko": "보고할 색 심도"
+  },
+  "跟随机型": {
+    "en": "Follow device",
+    "ja": "機種に従う",
+    "ko": "기기 설정에 따름"
+  },
+  "16 位": {
+    "en": "16-bit",
+    "ja": "16ビット",
+    "ko": "16비트"
+  },
+  "32 位": {
+    "en": "32-bit",
+    "ja": "32ビット",
+    "ko": "32비트"
+  },
+  "8 位": {
+    "en": "8-bit",
+    "ja": "8ビット",
+    "ko": "8비트"
+  },
+  "游戏分辨率": {
+    "en": "Game resolution",
+    "ja": "ゲームの解像度",
+    "ko": "게임 해상도"
+  },
+  "自动识别": {
+    "en": "Auto-detect",
+    "ja": "自動判別",
+    "ko": "자동 감지"
+  },
+  "下次启动生效；应用详情可单独覆盖执行方式、机型、分辨率与字库。JIT 异常时可切回解释器。": {
+    "en": "Applies next launch. App details can override execution mode, device, resolution and fonts. Switch to the interpreter if JIT has issues.",
+    "ja": "次回起動時に適用します。アプリ詳細で実行方式・機種・解像度・フォントを個別に変更できます。JITで問題があればインタープリターに戻してください。",
+    "ko": "다음 시작에 적용됩니다. 앱 상세에서 실행 방식, 기기, 해상도와 글꼴을 개별 설정할 수 있습니다. JIT에 문제가 있으면 인터프리터로 전환하세요."
+  },
+  "音频": {
+    "en": "Audio",
+    "ja": "音声",
+    "ko": "오디오"
+  },
+  "MIDI 声效库": {
+    "en": "MIDI sound bank",
+    "ja": "MIDIサウンドバンク",
+    "ko": "MIDI 사운드 뱅크"
+  },
+  "下次启动生效": {
+    "en": "Applies next launch",
+    "ja": "次回起動時に適用",
+    "ko": "다음 시작에 적용"
+  },
+  "导入声效库": {
+    "en": "Import sound bank",
+    "ja": "サウンドバンクを取り込む",
+    "ko": "사운드 뱅크 가져오기"
+  },
+  "SF2 · 单文件最多 128 MiB": {
+    "en": "SF2 · Up to 128 MiB per file",
+    "ja": "SF2 · 1ファイル最大128 MiB",
+    "ko": "SF2 · 파일당 최대 128 MiB"
+  },
+  "移除所选声效库": {
+    "en": "Remove selected sound bank",
+    "ja": "選択したサウンドバンクを削除",
+    "ko": "선택한 사운드 뱅크 제거"
+  },
+  "游戏字体": {
+    "en": "Game fonts",
+    "ja": "ゲームのフォント",
+    "ko": "게임 글꼴"
+  },
+  "内置字库": {
+    "en": "Built-in fonts",
+    "ja": "内蔵フォント",
+    "ko": "내장 글꼴"
+  },
+  "中文": {
+    "en": "Chinese",
+    "ja": "中国語",
+    "ko": "중국어"
+  },
+  "英文": {
+    "en": "English",
+    "ja": "英語",
+    "ko": "영어"
+  },
+  "日语": {
+    "en": "Japanese",
+    "ja": "日本語",
+    "ko": "일본어"
+  },
+  "韩语": {
+    "en": "Korean",
+    "ja": "韓国語",
+    "ko": "한국어"
+  },
+  "普通字体来源": {
+    "en": "Normal font source",
+    "ja": "標準フォントの選択",
+    "ko": "일반 글꼴 선택"
+  },
+  "导入字体": {
+    "en": "Import font",
+    "ja": "フォントを取り込む",
+    "ko": "글꼴 가져오기"
+  },
+  "BBF / TTF / OTF / TTC · 最多 32 MiB": {
+    "en": "BBF / TTF / OTF / TTC · Up to 32 MiB",
+    "ja": "BBF / TTF / OTF / TTC · 最大32 MiB",
+    "ko": "BBF / TTF / OTF / TTC · 최대 32 MiB"
+  },
+  "移除所选字体": {
+    "en": "Remove selected font",
+    "ja": "選択したフォントを削除",
+    "ko": "선택한 글꼴 제거"
+  },
+  "自定义字体覆盖普通字形，加粗与大号保留内置字库。选择在下次启动生效。": {
+    "en": "Custom fonts replace the normal face. Bold and large fonts stay built in. Applies next launch.",
+    "ja": "カスタムフォントは標準書体を置き換えます。太字と大文字サイズは内蔵フォントを維持します。次回起動時に適用します。",
+    "ko": "사용자 글꼴은 일반 글꼴을 대체합니다. 굵은 글꼴과 큰 글꼴은 내장 글꼴을 유지합니다. 다음 시작에 적용됩니다."
+  },
+  "悬浮菜单不透明度": {
+    "en": "Menu button opacity",
+    "ja": "メニューボタンの不透明度",
+    "ko": "메뉴 버튼 불투명도"
+  },
+  "画面": {
+    "en": "Picture",
+    "ja": "映像",
+    "ko": "영상"
+  },
+  "画面滤镜": {
+    "en": "Display filter",
+    "ja": "画面フィルター",
+    "ko": "화면 필터"
+  },
+  "原始画面": {
+    "en": "Original",
+    "ja": "原画",
+    "ko": "원본"
+  },
+  "鲜明": {
+    "en": "Vivid",
+    "ja": "鮮やか",
+    "ko": "선명하게"
+  },
+  "柔和": {
+    "en": "Soft",
+    "ja": "柔らか",
+    "ko": "부드럽게"
+  },
+  "灰阶": {
+    "en": "Grayscale",
+    "ja": "グレースケール",
+    "ko": "회색조"
+  },
+  "夜间": {
+    "en": "Night",
+    "ja": "夜間",
+    "ko": "야간"
+  },
+  "平滑缩放": {
+    "en": "Smooth scaling",
+    "ja": "滑らかな拡大縮小",
+    "ko": "부드러운 배율 조정"
+  },
+  "关闭以保留清晰的像素边缘": {
+    "en": "Turn off for sharp pixel edges",
+    "ja": "無効にするとピクセルの輪郭を鮮明に保ちます",
+    "ko": "끄면 픽셀 경계를 선명하게 유지합니다"
+  },
+  "整数倍缩放": {
+    "en": "Integer scaling",
+    "ja": "整数倍スケーリング",
+    "ko": "정수 배율"
+  },
+  "以设备物理像素对齐放大倍率": {
+    "en": "Align zoom to physical device pixels",
+    "ja": "端末の物理ピクセルに拡大率を合わせます",
+    "ko": "기기의 물리 픽셀에 맞춰 확대합니다"
+  },
+  "性能叠层": {
+    "en": "Performance overlay",
+    "ja": "性能表示",
+    "ko": "성능 오버레이"
+  },
+  "外观": {
+    "en": "Appearance",
+    "ja": "外観",
+    "ko": "모양"
+  },
+  "界面主题": {
+    "en": "Interface theme",
+    "ja": "画面テーマ",
+    "ko": "인터페이스 테마"
+  },
+  "曜石 · 现代": {
+    "en": "Obsidian · Modern",
+    "ja": "黒曜石 · モダン",
+    "ko": "흑요석 · 모던"
+  },
+  "琥珀 · 复古": {
+    "en": "Amber · Retro",
+    "ja": "琥珀 · レトロ",
+    "ko": "호박 · 레트로"
+  },
+  "冬日 · 圣诞": {
+    "en": "Winter · Christmas",
+    "ja": "冬 · クリスマス",
+    "ko": "겨울 · 크리스마스"
+  },
+  "界面密度": {
+    "en": "Interface density",
+    "ja": "表示密度",
+    "ko": "인터페이스 밀도"
+  },
+  "紧凑 · 更多内容": {
+    "en": "Compact · More content",
+    "ja": "コンパクト · 情報重視",
+    "ko": "조밀하게 · 더 많은 내용"
+  },
+  "舒适 · 大触点": {
+    "en": "Comfortable · Larger targets",
+    "ja": "ゆったり · 大きな操作領域",
+    "ko": "편안하게 · 큰 터치 영역"
+  },
+  "触屏控制器": {
+    "en": "Touch controller",
+    "ja": "タッチコントローラー",
+    "ko": "터치 컨트롤러"
+  },
+  "显示触屏键盘": {
+    "en": "Show touch keypad",
+    "ja": "タッチキーを表示",
+    "ko": "터치 키패드 표시"
+  },
+  "按键自定义": {
+    "en": "Customize buttons",
+    "ja": "キーのカスタマイズ",
+    "ko": "키 사용자 설정"
+  },
+  "拖动、微调与隐藏，分别保存横竖屏": {
+    "en": "Drag, adjust and hide; portrait and landscape save separately",
+    "ja": "ドラッグ・微調整・非表示。縦横の配置を別々に保存",
+    "ko": "끌기, 미세 조정, 숨기기. 세로·가로 배치를 따로 저장"
+  },
+  "使用自由布局": {
+    "en": "Use custom layout",
+    "ja": "自由配置を使用",
+    "ko": "자유 배치 사용"
+  },
+  "关闭后使用下方固定键盘": {
+    "en": "Turn off to use the fixed keypad below",
+    "ja": "無効にすると下部の固定キーパッドを使用します",
+    "ko": "끄면 아래 고정 키패드를 사용합니다"
+  },
+  "固定键盘布局": {
+    "en": "Fixed keypad layout",
+    "ja": "固定キーの配置",
+    "ko": "고정 키패드 배치"
+  },
+  "完整手机键盘": {
+    "en": "Full phone keypad",
+    "ja": "携帯電話の全キー",
+    "ko": "전체 휴대전화 키패드"
+  },
+  "方向与操作键": {
+    "en": "Directions and actions",
+    "ja": "方向・操作キー",
+    "ko": "방향 및 동작 키"
+  },
+  "左手数字区": {
+    "en": "Left-handed number pad",
+    "ja": "左手用テンキー",
+    "ko": "왼손 숫자 키패드"
+  },
+  "按键尺寸": {
+    "en": "Button size",
+    "ja": "キーの大きさ",
+    "ko": "키 크기"
+  },
+  "按键不透明度": {
+    "en": "Button opacity",
+    "ja": "キーの不透明度",
+    "ko": "키 불투명도"
+  },
+  "触觉反馈": {
+    "en": "Haptic feedback",
+    "ja": "触覚フィードバック",
+    "ko": "햅틱 피드백"
+  },
+  "按键监视": {
+    "en": "Input monitor",
+    "ja": "入力モニター",
+    "ko": "입력 모니터"
+  },
+  "查看实际发送给游戏的按键": {
+    "en": "Show buttons actually sent to the game",
+    "ja": "ゲームに送信したキーを表示",
+    "ko": "게임에 실제로 전송한 키 표시"
+  },
+  "核心按键映射": {
+    "en": "Core key mappings",
+    "ja": "コアのキー割り当て",
+    "ko": "코어 키 매핑"
+  },
+  "上": {
+    "en": "Up",
+    "ja": "上",
+    "ko": "위"
+  },
+  "下": {
+    "en": "Down",
+    "ja": "下",
+    "ko": "아래"
+  },
+  "左": {
+    "en": "Left",
+    "ja": "左",
+    "ko": "왼쪽"
+  },
+  "右": {
+    "en": "Right",
+    "ja": "右",
+    "ko": "오른쪽"
+  },
+  "确认": {
+    "en": "Confirm",
+    "ja": "決定",
+    "ko": "확인"
+  },
+  "清除": {
+    "en": "Clear",
+    "ja": "クリア",
+    "ko": "지우기"
+  },
+  "左软键": {
+    "en": "Left soft key",
+    "ja": "左ソフトキー",
+    "ko": "왼쪽 소프트 키"
+  },
+  "右软键": {
+    "en": "Right soft key",
+    "ja": "右ソフトキー",
+    "ko": "오른쪽 소프트 키"
+  },
+  "隐私": {
+    "en": "Privacy",
+    "ja": "プライバシー",
+    "ko": "개인정보"
+  },
+  "过滤隐私详情": {
+    "en": "Filter private details",
+    "ja": "個人情報を除去",
+    "ko": "개인정보 필터링"
+  },
+  "过滤路径、网络信息与宿主地址，保留客体故障信息": {
+    "en": "Filter paths, network details and host addresses; keep guest fault information",
+    "ja": "パス・ネットワーク情報・ホストアドレスを除去し、ゲスト障害の情報は残します",
+    "ko": "경로, 네트워크 정보, 호스트 주소를 걸러내고 게스트 오류 정보는 유지"
+  },
+  "备份与恢复": {
+    "en": "Backup and restore",
+    "ja": "バックアップと復元",
+    "ko": "백업 및 복원"
+  },
+  "导出完整备份": {
+    "en": "Export full backup",
+    "ja": "完全バックアップを書き出す",
+    "ko": "전체 백업 내보내기"
+  },
+  "游戏、资源和存档": {
+    "en": "Games, resources and saves",
+    "ja": "ゲーム・リソース・セーブデータ",
+    "ko": "게임, 리소스 및 저장 데이터"
+  },
+  "恢复游戏库": {
+    "en": "Restore library",
+    "ja": "ライブラリを復元",
+    "ko": "라이브러리 복원"
+  },
+  "从完整备份中恢复，保留旧库副本": {
+    "en": "Restore a full backup and keep a copy of the old library",
+    "ja": "完全バックアップから復元し、元のライブラリのコピーを残します",
+    "ko": "전체 백업에서 복원하고 이전 라이브러리 사본을 보관"
+  },
+  "清理恢复副本": {
+    "en": "Discard recovery copy",
+    "ja": "復元用コピーを削除",
+    "ko": "복구 사본 정리"
+  },
+  "应用回收区": {
+    "en": "App trash",
+    "ja": "アプリのごみ箱",
+    "ko": "앱 휴지통"
+  },
+  "撤销最近一次移除": {
+    "en": "Undo last removal",
+    "ja": "最後の削除を元に戻す",
+    "ko": "마지막 제거 실행 취소"
+  },
+  "清空回收区": {
+    "en": "Empty trash",
+    "ja": "ごみ箱を空にする",
+    "ko": "휴지통 비우기"
+  },
+  "永久删除已移除应用与存档": {
+    "en": "Permanently delete removed apps and saves",
+    "ja": "取り除いたアプリとセーブデータを完全に削除",
+    "ko": "제거한 앱과 저장 데이터를 영구 삭제"
+  },
+  "基本设置": {
+    "en": "General settings",
+    "ja": "基本設定",
+    "ko": "기본 설정"
+  },
+  "重置所有设置": {
+    "en": "Reset all settings",
+    "ja": "すべての設定をリセット",
+    "ko": "모든 설정 초기화"
+  },
+  "保留游戏、存档与收藏": {
+    "en": "Keep games, saves and favorites",
+    "ja": "ゲーム・セーブデータ・お気に入りは保持",
+    "ko": "게임, 저장 데이터, 즐겨찾기 유지"
+  },
+  "卸载应用前，请先导出需要保留的数据。": {
+    "en": "Export any data you want to keep before uninstalling.",
+    "ja": "アンインストール前に、必要なデータを書き出してください。",
+    "ko": "앱을 삭제하기 전에 보관할 데이터를 내보내세요."
+  },
+  "已暂停 · 在菜单中继续": {
+    "en": "Paused · Resume from the menu",
+    "ja": "一時停止中 · メニューから再開",
+    "ko": "일시 정지됨 · 메뉴에서 계속"
+  },
+  "正在处理，请稍候…": {
+    "en": "Processing, please wait…",
+    "ja": "処理中です。お待ちください…",
+    "ko": "처리 중입니다. 잠시 기다려 주세요…"
+  },
+  "应用详情": {
+    "en": "App details",
+    "ja": "アプリの詳細",
+    "ko": "앱 상세"
+  },
+  "退出游戏？": {
+    "en": "Exit game?",
+    "ja": "ゲームを終了しますか？",
+    "ko": "게임을 종료할까요?"
+  },
+  "恢复游戏库？": {
+    "en": "Restore library?",
+    "ja": "ライブラリを復元しますか？",
+    "ko": "라이브러리를 복원할까요?"
+  },
+  "关闭隐私过滤？": {
+    "en": "Turn off privacy filtering?",
+    "ja": "プライバシーフィルターを無効にしますか？",
+    "ko": "개인정보 필터를 끌까요?"
+  },
+  "移除所选应用？": {
+    "en": "Remove selected apps?",
+    "ja": "選択したアプリを取り除きますか？",
+    "ko": "선택한 앱을 제거할까요?"
+  },
+  "移除所选资源？": {
+    "en": "Remove selected resource?",
+    "ja": "選択したリソースを削除しますか？",
+    "ko": "선택한 리소스를 제거할까요?"
+  },
+  "重置基本设置？": {
+    "en": "Reset general settings?",
+    "ja": "基本設定をリセットしますか？",
+    "ko": "기본 설정을 초기화할까요?"
+  },
+  "确认清理？": {
+    "en": "Confirm cleanup?",
+    "ja": "削除を実行しますか？",
+    "ko": "정리할까요?"
+  },
+  "请先在游戏内保存。未保存的运行进度不会保留。": {
+    "en": "Save inside the game first. Unsaved progress will be lost.",
+    "ja": "先にゲーム内で保存してください。未保存の進行状況は失われます。",
+    "ko": "먼저 게임 안에서 저장하세요. 저장하지 않은 진행 상황은 사라집니다."
+  },
+  "将用备份替换当前游戏库和存档。原库会保留为恢复副本，请先备份重要数据。": {
+    "en": "The backup replaces the current library and saves. The old library is kept as a recovery copy. Back up important data first.",
+    "ja": "現在のライブラリとセーブデータをバックアップで置き換えます。元のライブラリは復元用に残します。重要なデータを先にバックアップしてください。",
+    "ko": "현재 라이브러리와 저장 데이터를 백업으로 교체합니다. 이전 라이브러리는 복구 사본으로 보관합니다. 중요한 데이터는 먼저 백업하세요."
+  },
+  "错误详情可能包含游戏名称与路径。关闭后，分享日志前请先检查内容。": {
+    "en": "Error details may contain game names and paths. Review logs before sharing when filtering is off.",
+    "ja": "エラーの詳細にはゲーム名やパスが含まれる場合があります。無効時は共有前にログを確認してください。",
+    "ko": "오류 정보에 게임 이름과 경로가 포함될 수 있습니다. 필터를 끈 경우 공유 전에 로그를 확인하세요."
+  },
+  "所选应用及存档会移入回收区，可以撤销最近一次移除。共享目录中的应用需要一并选择。": {
+    "en": "Selected apps and saves move to trash. The last removal can be undone. Select apps sharing a directory together.",
+    "ja": "選択したアプリとセーブデータをごみ箱に移動します。最後の操作は元に戻せます。同じフォルダーのアプリはまとめて選択してください。",
+    "ko": "선택한 앱과 저장 데이터를 휴지통으로 옮깁니다. 마지막 제거는 취소할 수 있습니다. 같은 폴더를 공유하는 앱은 함께 선택하세요."
+  },
+  "仅删除应用私有库中的这份资源，并恢复内置选择。原始文件和游戏存档不变，当前会话保留已经加载的资源。": {
+    "en": "Deletes this private copy and restores the built-in selection. Original files and game saves stay intact. The current session keeps its loaded resources.",
+    "ja": "アプリ内のコピーのみを削除し、内蔵リソースに戻します。元ファイルとセーブデータは保持し、現在のセッションは読み込み済みのリソースを使い続けます。",
+    "ko": "앱 내부의 이 사본만 삭제하고 내장 리소스로 되돌립니다. 원본 파일과 저장 데이터는 유지되며 현재 세션은 이미 로드한 리소스를 계속 사용합니다."
+  },
+  "恢复音量、显示、主题与按键的默认设置。游戏、存档和收藏都会保留。": {
+    "en": "Restore default audio, display, theme and control settings. Games, saves and favorites are kept.",
+    "ja": "音量・画面・テーマ・キー設定を初期値に戻します。ゲーム・セーブデータ・お気に入りは保持します。",
+    "ko": "음량, 화면, 테마, 키 설정을 기본값으로 되돌립니다. 게임, 저장 데이터, 즐겨찾기는 유지합니다."
+  },
+  "此操作会永久清理旧副本或回收区，当前游戏库不变。": {
+    "en": "Permanently clears old copies or trash. The current library stays intact.",
+    "ja": "古いコピーまたはごみ箱を完全に削除します。現在のライブラリは変更しません。",
+    "ko": "이전 사본이나 휴지통을 영구 정리합니다. 현재 라이브러리는 유지합니다."
+  },
+  "使用独立配置": {
+    "en": "Use app-specific settings",
+    "ja": "個別設定を使用",
+    "ko": "앱별 설정 사용"
+  },
+  "机型": {
+    "en": "Device",
+    "ja": "機種",
+    "ko": "기기"
+  },
+  "分辨率": {
+    "en": "Resolution",
+    "ja": "解像度",
+    "ko": "해상도"
+  },
+  "字库": {
+    "en": "Font",
+    "ja": "フォント",
+    "ko": "글꼴"
+  },
+  "执行方式": {
+    "en": "Execution mode",
+    "ja": "実行方式",
+    "ko": "실행 방식"
+  },
+  "保存应用配置": {
+    "en": "Save app settings",
+    "ja": "アプリ設定を保存",
+    "ko": "앱 설정 저장"
+  },
+  "关闭": {
+    "en": "Close",
+    "ja": "閉じる",
+    "ko": "닫기"
+  },
+  "取消": {
+    "en": "Cancel",
+    "ja": "キャンセル",
+    "ko": "취소"
+  },
+  "{0}  ·  选择按键": {
+    "en": "{0}  ·  Select button",
+    "ja": "{0}  ·  キーを選択",
+    "ko": "{0}  ·  키 선택"
+  },
+  "隐藏": {
+    "en": "Hide",
+    "ja": "非表示",
+    "ko": "숨기기"
+  },
+  "尺寸": {
+    "en": "Size",
+    "ja": "大きさ",
+    "ko": "크기"
+  },
+  "透明度": {
+    "en": "Opacity",
+    "ja": "不透明度",
+    "ko": "불투명도"
+  },
+  "位置微调": {
+    "en": "Fine positioning",
+    "ja": "位置の微調整",
+    "ko": "위치 미세 조정"
+  },
+  "拖动定位 · 草稿保存后生效": {
+    "en": "Drag to position · Save to apply",
+    "ja": "ドラッグで配置 · 保存後に適用",
+    "ko": "끌어서 배치 · 저장 후 적용"
+  },
+  "保存": {
+    "en": "Save",
+    "ja": "保存",
+    "ko": "저장"
+  },
+  "竖屏": {
+    "en": "Portrait",
+    "ja": "縦画面",
+    "ko": "세로 화면"
+  },
+  "横屏": {
+    "en": "Landscape",
+    "ja": "横画面",
+    "ko": "가로 화면"
+  },
+  "吸附 ✓": {
+    "en": "Snap ✓",
+    "ja": "吸着 ✓",
+    "ko": "맞춤 ✓"
+  },
+  "自由移动": {
+    "en": "Free movement",
+    "ja": "自由移動",
+    "ko": "자유 이동"
+  },
+  "预设": {
+    "en": "Presets",
+    "ja": "プリセット",
+    "ko": "프리셋"
+  },
+  "竖屏预览 · 拖动按键": {
+    "en": "Portrait preview · Drag buttons",
+    "ja": "縦画面プレビュー · キーをドラッグ",
+    "ko": "세로 화면 미리보기 · 키를 드래그"
+  },
+  "横屏预览 · 拖动按键": {
+    "en": "Landscape preview · Drag buttons",
+    "ja": "横画面プレビュー · キーをドラッグ",
+    "ko": "가로 화면 미리보기 · 키를 드래그"
+  },
+  "选择按键 · 包含隐藏键": {
+    "en": "Select button · Includes hidden buttons",
+    "ja": "キーを選択 · 非表示のキーも含む",
+    "ko": "키 선택 · 숨긴 키 포함"
+  },
+  "套用布局预设": {
+    "en": "Apply layout preset",
+    "ja": "配置プリセットを適用",
+    "ko": "배치 프리셋 적용"
+  },
+  "完整手机键盘 · 20 键": {
+    "en": "Full phone keypad · 20 buttons",
+    "ja": "携帯電話の全キー · 20キー",
+    "ko": "전체 휴대전화 키패드 · 키 20개"
+  },
+  "方向与操作键 · 8 键": {
+    "en": "Directions and actions · 8 buttons",
+    "ja": "方向・操作キー · 8キー",
+    "ko": "방향 및 동작 키 · 키 8개"
+  },
+  "左手数字区 · 20 键": {
+    "en": "Left-handed number pad · 20 buttons",
+    "ja": "左手用テンキー · 20キー",
+    "ko": "왼손 숫자 키패드 · 키 20개"
+  },
+  "替换当前方向的草稿；另一方向的布局保留。": {
+    "en": "Replace this orientation's draft. The other orientation is kept.",
+    "ja": "現在の向きの下書きを置き換えます。もう一方の配置は保持します。",
+    "ko": "현재 화면 방향의 초안을 교체합니다. 다른 방향의 배치는 유지합니다."
+  },
+  "继续游戏": {
+    "en": "Resume game",
+    "ja": "ゲームを再開",
+    "ko": "게임 계속"
+  },
+  "暂停游戏": {
+    "en": "Pause game",
+    "ja": "ゲームを一時停止",
+    "ko": "게임 일시 정지"
+  },
+  "旋转画面": {
+    "en": "Rotate picture",
+    "ja": "画面を回転",
+    "ko": "화면 회전"
+  },
+  "保存截图": {
+    "en": "Save screenshot",
+    "ja": "スクリーンショットを保存",
+    "ko": "스크린샷 저장"
+  },
+  "按键布局": {
+    "en": "Button layout",
+    "ja": "キー配置",
+    "ko": "키 배치"
+  },
+  "运行诊断": {
+    "en": "Runtime diagnostics",
+    "ja": "実行診断",
+    "ko": "실행 진단"
+  },
+  "收起菜单": {
+    "en": "Close menu",
+    "ja": "メニューを閉じる",
+    "ko": "메뉴 접기"
+  },
+  "返回游戏": {
+    "en": "Back to game",
+    "ja": "ゲームに戻る",
+    "ko": "게임으로 돌아가기"
+  },
+  "退出": {
+    "en": "Exit",
+    "ja": "終了",
+    "ko": "종료"
+  },
+  "界面语言": {
+    "en": "Interface language",
+    "ja": "表示言語",
+    "ko": "인터페이스 언어"
+  },
+  "跟随系统": {
+    "en": "Follow system",
+    "ja": "システムに従う",
+    "ko": "시스템 설정에 따름"
+  },
+  "帧率": {
+    "en": "Frame rate",
+    "ja": "フレームレート",
+    "ko": "프레임률"
+  },
+  "画面提交 / 秒": {
+    "en": "Frame submissions / second",
+    "ja": "画面更新数 / 秒",
+    "ko": "초당 화면 제출 수"
+  },
+  "游戏原始分辨率": {
+    "en": "Native game resolution",
+    "ja": "ゲーム本来の解像度",
+    "ko": "게임 원본 해상도"
+  },
+  "虚拟时钟": {
+    "en": "Guest clock",
+    "ja": "仮想クロック",
+    "ko": "가상 시계"
+  },
+  "游戏内部时间": {
+    "en": "In-game time",
+    "ja": "ゲーム内の時間",
+    "ko": "게임 내부 시간"
+  },
+  "执行轮次": {
+    "en": "Execution turns",
+    "ja": "実行回数",
+    "ko": "실행 횟수"
+  },
+  "已完成的执行轮次": {
+    "en": "Completed execution turns",
+    "ja": "完了した実行回数",
+    "ko": "완료한 실행 횟수"
+  },
+  "音频输出": {
+    "en": "Audio output",
+    "ja": "音声出力",
+    "ko": "오디오 출력"
+  },
+  "等待会话连接": {
+    "en": "Waiting for session",
+    "ja": "セッション接続待ち",
+    "ko": "세션 연결 대기 중"
+  },
+  "音频欠载": {
+    "en": "Audio underruns",
+    "ja": "音声アンダーラン",
+    "ko": "오디오 언더런"
+  },
+  "会话累计次数": {
+    "en": "Total for this session",
+    "ja": "セッションの累計",
+    "ko": "세션 누적 횟수"
+  },
+  "资源已导入；选择后在下次启动生效": {
+    "en": "Resource imported. Select it to apply next launch.",
+    "ja": "取り込みました。選択すると次回起動時に適用されます。",
+    "ko": "리소스를 가져왔습니다. 선택하면 다음 시작에 적용됩니다."
+  },
+  "资源已移除，已恢复使用内置资源": {
+    "en": "Resource removed. Built-in resources restored.",
+    "ja": "削除し、内蔵リソースに戻しました。",
+    "ko": "리소스를 제거하고 내장 리소스로 되돌렸습니다."
+  },
+  "请先退出游戏再导出": {
+    "en": "Exit the game before exporting.",
+    "ja": "書き出す前にゲームを終了してください。",
+    "ko": "내보내기 전에 게임을 종료하세요."
+  },
+  "导出所选应用失败": {
+    "en": "Could not export selected apps.",
+    "ja": "選択したアプリを書き出せませんでした。",
+    "ko": "선택한 앱을 내보내지 못했습니다."
+  },
+  "截图失败": {
+    "en": "Screenshot failed.",
+    "ja": "スクリーンショットを保存できませんでした。",
+    "ko": "스크린샷을 저장하지 못했습니다."
+  },
+  "请先退出游戏再管理应用": {
+    "en": "Exit the game before managing apps.",
+    "ja": "アプリを管理する前にゲームを終了してください。",
+    "ko": "앱을 관리하기 전에 게임을 종료하세요."
+  },
+  "恢复副本已清理": {
+    "en": "Recovery copy discarded.",
+    "ja": "復元用コピーを削除しました。",
+    "ko": "복구 사본을 정리했습니다."
+  },
+  "恢复副本清理失败": {
+    "en": "Could not discard recovery copy.",
+    "ja": "復元用コピーを削除できませんでした。",
+    "ko": "복구 사본을 정리하지 못했습니다."
+  },
+  "请先退出游戏再备份": {
+    "en": "Exit the game before backing up.",
+    "ja": "バックアップの前にゲームを終了してください。",
+    "ko": "백업하기 전에 게임을 종료하세요."
+  },
+  "备份失败，游戏库未更改": {
+    "en": "Backup failed. The library was not changed.",
+    "ja": "バックアップに失敗しました。ライブラリは変更していません。",
+    "ko": "백업하지 못했습니다. 라이브러리는 변경되지 않았습니다."
+  },
+  "请先退出游戏再恢复": {
+    "en": "Exit the game before restoring.",
+    "ja": "復元前にゲームを終了してください。",
+    "ko": "복원하기 전에 게임을 종료하세요."
+  },
+  "游戏库已恢复，原库保留为恢复副本": {
+    "en": "Library restored. The old library is kept as a recovery copy.",
+    "ja": "復元しました。元のライブラリは復元用コピーとして保持しています。",
+    "ko": "라이브러리를 복원했습니다. 이전 라이브러리는 복구 사본으로 보관합니다."
+  },
+  "恢复失败，原游戏库已保留": {
+    "en": "Restore failed. The original library is intact.",
+    "ja": "復元に失敗しました。元のライブラリは保持しています。",
+    "ko": "복원하지 못했습니다. 기존 라이브러리는 유지됩니다."
+  },
+  "已导入 {0} 项，跳过或失败 {1} 项": {
+    "en": "Imported {0}; skipped or failed {1}.",
+    "ja": "取り込み {0} 件、スキップ・失敗 {1} 件。",
+    "ko": "가져옴 {0}개, 건너뜀 또는 실패 {1}개."
+  },
+  "游戏库已变化，请刷新后重试": {
+    "en": "The library changed. Refresh and try again.",
+    "ja": "ライブラリが変更されました。更新して再試行してください。",
+    "ko": "라이브러리가 변경되었습니다. 새로 고친 후 다시 시도하세요."
+  },
+  "所选资源已不存在，请重新选择或恢复内置资源": {
+    "en": "The selected resource is missing. Select another or use built-in resources.",
+    "ja": "選択したリソースがありません。選び直すか内蔵リソースを使用してください。",
+    "ko": "선택한 리소스가 없습니다. 다시 선택하거나 내장 리소스를 사용하세요."
+  },
+  "运行服务异常，请重启应用并导出日志": {
+    "en": "The runtime service failed. Restart the app and export diagnostics.",
+    "ja": "実行サービスで問題が発生しました。アプリを再起動して診断ログを書き出してください。",
+    "ko": "실행 서비스에 문제가 있습니다. 앱을 다시 시작하고 진단 로그를 내보내세요."
+  },
+  "字体": {
+    "en": "Font",
+    "ja": "フォント",
+    "ko": "글꼴"
+  },
+  "声效库": {
+    "en": "Sound bank",
+    "ja": "サウンドバンク",
+    "ko": "사운드 뱅크"
+  },
+  "正在初始化": {
+    "en": "Initializing",
+    "ja": "初期化中",
+    "ko": "초기화 중"
+  },
+  "后端选择将在模块初始化前应用": {
+    "en": "The engine is selected before module initialization.",
+    "ja": "モジュール初期化前にエンジンを選択します。",
+    "ko": "모듈 초기화 전에 엔진을 선택합니다."
+  },
+  "正在初始化会话，诊断日志会记录启动阶段": {
+    "en": "Initializing session. Diagnostics will record startup stages.",
+    "ja": "セッションを初期化中です。起動段階を診断ログに記録します。",
+    "ko": "세션 초기화 중입니다. 시작 단계를 진단 로그에 기록합니다."
+  },
+  "正在退出会话…": {
+    "en": "Ending session…",
+    "ja": "セッションを終了中…",
+    "ko": "세션 종료 중…"
+  },
+  "日志已清空，隐私模式已切换": {
+    "en": "Logs cleared and privacy mode changed.",
+    "ja": "ログを消去し、プライバシー設定を変更しました。",
+    "ko": "로그를 비우고 개인정보 모드를 변경했습니다."
+  },
+  "偏好保存失败，仅本次生效": {
+    "en": "Could not save preferences. Changes apply only this time.",
+    "ja": "設定を保存できません。今回のみ適用します。",
+    "ko": "설정을 저장하지 못했습니다. 이번에만 적용됩니다."
+  },
+  "诊断文件已准备好": {
+    "en": "Diagnostics file is ready.",
+    "ja": "診断ファイルを準備しました。",
+    "ko": "진단 파일이 준비되었습니다."
+  },
+  "无法写入诊断文件": {
+    "en": "Could not write diagnostics file.",
+    "ja": "診断ファイルを書き込めません。",
+    "ko": "진단 파일을 쓰지 못했습니다."
+  },
+  "收藏保存失败，仅本次生效": {
+    "en": "Could not save favorites. Changes apply only this time.",
+    "ja": "お気に入りを保存できません。今回のみ適用します。",
+    "ko": "즐겨찾기를 저장하지 못했습니다. 이번에만 적용됩니다."
+  },
+  "{0}\n\n版本：{1}\n发行方：{2}\n适配：{3}\n声明分辨率：{4}\n模块大小：{5} KiB\n\n独立配置作用于此应用，下次启动生效。": {
+    "en": "{0}\n\nVersion: {1}\nPublisher: {2}\nBuild: {3}\nDeclared resolution: {4}\nModule size: {5} KiB\n\nApp-specific settings apply to this app on its next launch.",
+    "ja": "{0}\n\nバージョン：{1}\n発行元：{2}\nビルド：{3}\n指定解像度：{4}\nモジュール容量：{5} KiB\n\n個別設定はこのアプリの次回起動時に適用します。",
+    "ko": "{0}\n\n버전: {1}\n배포자: {2}\n빌드: {3}\n지정 해상도: {4}\n모듈 크기: {5} KiB\n\n개별 설정은 이 앱의 다음 시작에 적용됩니다."
+  },
+  "未声明": {
+    "en": "Not specified",
+    "ja": "未指定",
+    "ko": "지정되지 않음"
+  },
+  "基本设置已重置，游戏和收藏已保留": {
+    "en": "General settings reset. Games and favorites are kept.",
+    "ja": "基本設定をリセットしました。ゲームとお気に入りは保持しています。",
+    "ko": "기본 설정을 초기화했습니다. 게임과 즐겨찾기는 유지됩니다."
+  },
+  "尚无可保存的游戏画面": {
+    "en": "No game picture to save yet.",
+    "ja": "保存できるゲーム画面がまだありません。",
+    "ko": "아직 저장할 게임 화면이 없습니다."
+  },
+  "已保存，下次启动生效": {
+    "en": "Saved. Applies next launch.",
+    "ja": "保存しました。次回起動時に適用します。",
+    "ko": "저장했습니다. 다음 시작에 적용됩니다."
+  },
+  "应用独立配置已保存，下次启动生效": {
+    "en": "App-specific settings saved. Applies next launch.",
+    "ja": "個別設定を保存しました。次回起動時に適用します。",
+    "ko": "앱별 설정을 저장했습니다. 다음 시작에 적용됩니다."
+  },
+  "保存失败，仅本次生效": {
+    "en": "Save failed. Applies only this time.",
+    "ja": "保存に失敗しました。今回のみ適用します。",
+    "ko": "저장하지 못했습니다. 이번에만 적용됩니다."
+  },
+  "独立配置保存失败，仅本次生效": {
+    "en": "Could not save app-specific settings. Applies only this time.",
+    "ja": "個別設定を保存できません。今回のみ適用します。",
+    "ko": "앱별 설정을 저장하지 못했습니다. 이번에만 적용됩니다."
+  },
+  "布局保存失败，请检查可用空间后重试": {
+    "en": "Could not save layout. Check free space and retry.",
+    "ja": "配置を保存できません。空き容量を確認して再試行してください。",
+    "ko": "배치를 저장하지 못했습니다. 여유 공간을 확인한 후 다시 시도하세요."
+  },
+  "布局已保存，点击继续运行": {
+    "en": "Layout saved. Tap to resume.",
+    "ja": "配置を保存しました。タップして再開してください。",
+    "ko": "배치를 저장했습니다. 눌러서 계속하세요."
+  },
+  "布局已保存": {
+    "en": "Layout saved.",
+    "ja": "配置を保存しました。",
+    "ko": "배치를 저장했습니다."
+  },
+  "导入资源": {
+    "en": "Imported resource",
+    "ja": "取り込んだリソース",
+    "ko": "가져온 리소스"
+  },
+  "所选应用包已准备好，包含资源与存档": {
+    "en": "Selected app packages are ready, including resources and saves.",
+    "ja": "選択したアプリのパッケージを準備しました。リソースとセーブデータを含みます。",
+    "ko": "선택한 앱 패키지가 준비되었습니다. 리소스와 저장 데이터가 포함됩니다."
+  },
+  "截图已准备好": {
+    "en": "Screenshot is ready.",
+    "ja": "スクリーンショットを準備しました。",
+    "ko": "스크린샷이 준비되었습니다."
+  },
+  "游戏库备份已准备好": {
+    "en": "Library backup is ready.",
+    "ja": "ライブラリのバックアップを準備しました。",
+    "ko": "라이브러리 백업이 준비되었습니다."
+  },
+  "会话运行中 · 存档写入应用私有库": {
+    "en": "Session running · Saves use private app storage",
+    "ja": "セッション実行中 · セーブはアプリ内に保存",
+    "ko": "세션 실행 중 · 저장 데이터는 앱 내부에 보관"
+  },
+  "会话已结束": {
+    "en": "Session ended",
+    "ja": "セッション終了",
+    "ko": "세션 종료됨"
+  },
+  "会话运行中": {
+    "en": "Session running",
+    "ja": "セッション実行中",
+    "ko": "세션 실행 중"
+  },
+  "{0} 块 · {1} MiB · {2}": {
+    "en": "{0} blocks · {1} MiB · {2}",
+    "ja": "{0} ブロック · {1} MiB · {2}",
+    "ko": "블록 {0}개 · {1} MiB · {2}"
+  },
+  "单映射": {
+    "en": "Single mapping",
+    "ja": "単一マッピング",
+    "ko": "단일 매핑"
+  },
+  "等待画面": {
+    "en": "Waiting for picture",
+    "ja": "画面待ち",
+    "ko": "화면 대기 중"
+  },
+  "不可用": {
+    "en": "Unavailable",
+    "ja": "利用不可",
+    "ko": "사용 불가"
+  },
+  "已连接": {
+    "en": "Connected",
+    "ja": "接続済み",
+    "ko": "연결됨"
+  },
+  "暂停中": {
+    "en": "Paused",
+    "ja": "一時停止中",
+    "ko": "일시 정지 중"
+  },
+  "{0} · {1} · {2} FPS\n{3} · 虚拟时钟 {4} ms · {5} turns\n音频{6} · {7} Hz · 欠载 {8} 次": {
+    "en": "{0} · {1} · {2} FPS\n{3} · Guest clock {4} ms · {5} turns\nAudio: {6} · {7} Hz · Underruns {8}",
+    "ja": "{0} · {1} · {2} FPS\n{3} · 仮想クロック {4} ms · {5} 回\n音声：{6} · {7} Hz · アンダーラン {8} 回",
+    "ko": "{0} · {1} · {2} FPS\n{3} · 가상 시계 {4} ms · 실행 {5}회\n오디오: {6} · {7} Hz · 언더런 {8}회"
+  },
+  "无法初始化移动界面": {
+    "en": "Could not initialize the mobile interface.",
+    "ja": "モバイル画面を初期化できません。",
+    "ko": "모바일 인터페이스를 초기화하지 못했습니다."
+  },
+  "前端初始化失败，请检查版本与设备支持": {
+    "en": "Frontend initialization failed. Check the version and device support.",
+    "ja": "フロントエンドを初期化できません。バージョンと端末の対応状況を確認してください。",
+    "ko": "프런트엔드를 초기화하지 못했습니다. 버전과 기기 지원을 확인하세요."
+  },
+  "原生 JIT · 已生成代码": {
+    "en": "Native JIT · Code generated",
+    "ja": "ネイティブJIT · コード生成済み",
+    "ko": "네이티브 JIT · 코드 생성됨"
+  },
+  "原生 JIT · 等待编译": {
+    "en": "Native JIT · Waiting to compile",
+    "ja": "ネイティブJIT · コンパイル待ち",
+    "ko": "네이티브 JIT · 컴파일 대기 중"
+  },
+  "解释器 · JIT 不可用": {
+    "en": "Interpreter · JIT unavailable",
+    "ja": "インタープリター · JIT利用不可",
+    "ko": "인터프리터 · JIT 사용 불가"
+  },
+  "原生 JIT 不可用，已在初始化前回退到解释器": {
+    "en": "Native JIT unavailable. Switched to the interpreter before initialization.",
+    "ja": "ネイティブJITを利用できないため、初期化前にインタープリターへ切り替えました。",
+    "ko": "네이티브 JIT를 사용할 수 없어 초기화 전에 인터프리터로 전환했습니다."
+  },
+  "此构建不包含原生 JIT，已使用解释器": {
+    "en": "This build has no native JIT. Using the interpreter.",
+    "ja": "このビルドにはネイティブJITがないため、インタープリターを使用します。",
+    "ko": "이 빌드에는 네이티브 JIT가 없어 인터프리터를 사용합니다."
+  },
+  "尚无运行记录\n启动游戏后会记录必要状态与错误。": {
+    "en": "No log entries yet\nEssential status and errors are recorded after a game starts.",
+    "ja": "ログはまだありません\nゲーム起動後に必要な状態とエラーを記録します。",
+    "ko": "아직 로그가 없습니다\n게임을 시작하면 필요한 상태와 오류를 기록합니다."
+  }
+}

@@ -398,3 +398,28 @@ test("disposing a host cancels pending restoration and prevents reuse", async ()
   await assert.rejects(h.api.startPack(pack("B")), /engineDisposed/);
   await assert.rejects(h.api.mutatePack("A/app.mod", () => assert.fail("must not write")), /engineDisposed/);
 });
+
+
+test("keyboard, touch and gamepad aliases keep the last guest owner pressed",async()=>{
+ const h=host();try{
+  await h.api.startPack(pack("input"));const w=h.workers[0];w.messages.length=0;
+  h.api.press(0xe035);h.api.press(0xe035);h.api.press(0xe035);
+  assert.equal(w.messages.filter(m=>m.type==="press").length,1);
+  h.api.release(0xe035);h.api.release(0xe035);
+  assert.equal(w.messages.filter(m=>m.type==="release").length,0);
+  h.api.release(0xe035);h.api.release(0xe035);
+  assert.equal(w.messages.filter(m=>m.type==="release").length,1);
+  for(let i=0;i<100;i++){h.api.press(0xe023);h.api.release(0xe023);}
+  const taps=w.messages.filter(m=>m.code===0xe023);assert.equal(taps.length,200);
+  for(let i=0;i<taps.length;i++)assert.equal(taps[i].type,i%2?"release":"press");
+ }finally{await h.close();}
+});
+
+test("engine pause itself releases holds and refuses new input until resume",async()=>{
+ const h=host();try{await h.api.startPack(pack("pause-input"));const w=h.workers[0];w.messages.length=0;
+ h.api.press(42);h.api.setPaused(true);h.api.press(43);h.api.repeat(43);
+ assert.deepEqual(w.messages.map(m=>m.type),["press","release","pause"]);
+ h.api.setPaused(false);h.api.press(43);h.api.release(43);
+ assert.deepEqual(w.messages.slice(-3).map(m=>m.type),["pause","press","release"]);
+ }finally{await h.close();}
+});

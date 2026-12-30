@@ -1,0 +1,50 @@
+name: Build validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/qt/**'
+      - 'apps/cli/**'
+      - 'crates/**'
+      - 'build.ps1'
+      - 'build/**'
+      - 'tools/**'
+      - 'assets/**'
+      - 'shared/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/actions/build-windows/**'
+      - '.github/workflows/build.yml'
+      - '.github/workflows/release.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out QuoinUI
+        uses: actions/checkout@v6
+        with:
+          path: BREW/QuoinUI
+          persist-credentials: false
+
+      - name: Check out QuoinHLE
+        uses: actions/checkout@v6
+        with:
+          repository: AstFast/QuoinHLE
+          ref: a98f69bacff6ad5c73d3a11d4986d168d4bf13df # Compatible QuoinHLE revision
+          path: BREW/QuoinHLE
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Build Windows desktop
+        uses: ./BREW/QuoinUI/.github/actions/build-windows

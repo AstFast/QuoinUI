@@ -11,7 +11,7 @@ export function diagnosticReport({ version, stats, settings, library, environmen
     library: { applications: library.length },
     imports: imports.map(({ status, error }) => ({ status: ['imported','skipped','failed'].includes(status)?status:'unknown', ...(error ? { error: privacyFiltered === false ? String(error?.message ?? error).slice(0,2048) : safeError(error) } : {}) })),
     logs: logs.slice(-200).map(row=>Object.fromEntries(Object.entries(row).filter(([key,value])=>
-      key==='detail' ? privacyFiltered === false && typeof value==='string' && value.length<=2048 :
+      key==='detail' ? privacyFiltered === false && typeof value==='string' && value.length<=16384 :
       ['elapsedMs','count','sampleRate'].includes(key) ? Number.isFinite(value) :
       key==='event' ? ['error','save-error','import-error','status','ready','session-start','exit','library','update','pause','resume','import-start','import-complete'].includes(value) :
       key==='code' ? ['guest-instruction-fault','guest-fault','storage-error','timeout','cancelled','invalid-archive','size-limit','no-module','operation-failed'].includes(value) :

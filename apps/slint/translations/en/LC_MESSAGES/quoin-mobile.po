@@ -1,0 +1,875 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: en\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "静音"
+msgstr "Muted"
+
+msgid "跟随全局设置"
+msgstr "Use global settings"
+
+msgid "概览"
+msgstr "Overview"
+
+msgid "运行日志"
+msgstr "Runtime log"
+
+msgid "导出"
+msgstr "Export"
+
+msgid "已暂停 · 当前会话"
+msgstr "Paused · Current session"
+
+msgid "运行中 · 当前会话"
+msgstr "Running · Current session"
+
+msgid "已结束 · 最后一次会话"
+msgstr "Ended · Last session"
+
+msgid "等待启动游戏"
+msgstr "Waiting for a game"
+
+msgid "执行引擎"
+msgstr "Execution engine"
+
+msgid "输入统计"
+msgstr "Input statistics"
+
+msgid "当前没有按住的按键"
+msgstr "No buttons held"
+
+msgid "当前按住：{0}"
+msgstr "Held: {0}"
+
+msgid "输入数值为本次打开前端后的累计按下 / 释放 / 持有数；音频欠载为当前或最后一次会话的累计次数。"
+msgstr "Input counts show presses / releases / holds since opening the frontend. Audio underruns belong to the current or last session."
+
+msgid "运行记录  {0} / 1000"
+msgstr "Log entries  {0} / 1000"
+
+msgid "清空"
+msgstr "Clear"
+
+msgid "尚无运行记录"
+msgstr "No log entries yet"
+
+msgid "启动游戏后会记录必要状态与错误。"
+msgstr "Essential status and errors are recorded after a game starts."
+
+msgid "显示最近 200 条；导出保留完整缓冲区与上次运行记录。重复消息合并计数。"
+msgstr "Shows the latest 200 entries. Exports include the full buffer and previous run. Repeated messages are counted together."
+
+msgid "隐私过滤已开启"
+msgstr "Privacy filtering on"
+
+msgid "原始详情 · 分享前检查"
+msgstr "Raw details · Review before sharing"
+
+msgid "内置区域字库"
+msgstr "Built-in regional fonts"
+
+msgid "内置声效库"
+msgstr "Built-in sound bank"
+
+msgid "尚未启动会话"
+msgstr "No session started"
+
+msgid "解释器"
+msgstr "Interpreter"
+
+msgid "逐条执行 ARM / Thumb 指令"
+msgstr "Executes ARM / Thumb instructions individually"
+
+msgid "就绪"
+msgstr "Ready"
+
+msgid "运行设置"
+msgstr "Runtime settings"
+
+msgid "会话诊断"
+msgstr "Session diagnostics"
+
+msgid "游戏库"
+msgstr "Game library"
+
+msgid "设置"
+msgstr "Settings"
+
+msgid "诊断"
+msgstr "Diagnostics"
+
+msgid "已暂停"
+msgstr "Paused"
+
+msgid "运行中"
+msgstr "Running"
+
+msgid "筛选 {0} / {1}"
+msgstr "Filtered {0} / {1}"
+
+msgid "{0} 款应用 · 本地库"
+msgstr "{0} apps · Local library"
+
+msgid "运行、操控与数据"
+msgstr "Runtime, controls and data"
+
+msgid "会话与运行记录"
+msgstr "Sessions and runtime records"
+
+msgid "导入游戏"
+msgstr "Import games"
+
+msgid "搜索应用名称"
+msgstr "Search application names"
+
+msgid "全部"
+msgstr "All"
+
+msgid "收藏"
+msgstr "Favorites"
+
+msgid "排列方式"
+msgstr "Sort order"
+
+msgid "按名称排序"
+msgstr "By name"
+
+msgid "最近游玩优先"
+msgstr "Recently played first"
+
+msgid "收藏优先"
+msgstr "Favorites first"
+
+msgid "已选择 {0} 项"
+msgstr "{0} selected"
+
+msgid "全选"
+msgstr "Select all"
+
+msgid "移除"
+msgstr "Remove"
+
+msgid "撤销"
+msgstr "Undo"
+
+msgid "没有匹配的应用"
+msgstr "No matching apps"
+
+msgid "收藏你喜欢的游戏"
+msgstr "Favorite your games"
+
+msgid "从第一款游戏开始"
+msgstr "Start with your first game"
+
+msgid "换一个名称试试"
+msgstr "Try a different name"
+
+msgid "在应用卡片上点亮星标，即可快速找到它。"
+msgstr "Tap a card's star to find it quickly later."
+
+msgid "导入完整游戏包，资源与存档会一起管理。"
+msgstr "Import a complete game package to manage its resources and saves together."
+
+msgid "ZIP 多选 / 完整文件夹"
+msgstr "Multiple ZIPs / Complete folder"
+
+msgid "运行"
+msgstr "Runtime"
+
+msgid "显示"
+msgstr "Display"
+
+msgid "操控"
+msgstr "Controls"
+
+msgid "维护"
+msgstr "Maintenance"
+
+msgid "CPU 执行方式"
+msgstr "CPU execution mode"
+
+msgid "解释器（兼容优先）"
+msgstr "Interpreter (compatibility)"
+
+msgid "原生 JIT（实验性）"
+msgstr "Native JIT (experimental)"
+
+msgid "解释器（此构建未包含 JIT）"
+msgstr "Interpreter (JIT not included)"
+
+msgid "实际引擎"
+msgstr "Active engine"
+
+msgid "执行状态"
+msgstr "Execution status"
+
+msgid "等待启动"
+msgstr "Waiting to start"
+
+msgid "下次启动生效 · 当前会话不更换后端"
+msgstr "Applies next launch · Current backend stays active"
+
+msgid "设备与兼容性"
+msgstr "Device and compatibility"
+
+msgid "机型配置"
+msgstr "Device profile"
+
+msgid "标准机型"
+msgstr "Standard device"
+
+msgid "BREW 平台"
+msgstr "BREW platform"
+
+msgid "按机型自动"
+msgstr "Automatic by device"
+
+msgid "运营商接口"
+msgstr "Carrier interface"
+
+msgid "通用"
+msgstr "Generic"
+
+msgid "报告色深"
+msgstr "Reported color depth"
+
+msgid "跟随机型"
+msgstr "Follow device"
+
+msgid "16 位"
+msgstr "16-bit"
+
+msgid "32 位"
+msgstr "32-bit"
+
+msgid "8 位"
+msgstr "8-bit"
+
+msgid "游戏分辨率"
+msgstr "Game resolution"
+
+msgid "自动识别"
+msgstr "Auto-detect"
+
+msgid "下次启动生效；应用详情可单独覆盖执行方式、机型、分辨率与字库。JIT 异常时可切回解释器。"
+msgstr "Applies next launch. App details can override execution mode, device, resolution and fonts. Switch to the interpreter if JIT has issues."
+
+msgid "音频"
+msgstr "Audio"
+
+msgid "MIDI 声效库"
+msgstr "MIDI sound bank"
+
+msgid "下次启动生效"
+msgstr "Applies next launch"
+
+msgid "导入声效库"
+msgstr "Import sound bank"
+
+msgid "SF2 · 单文件最多 128 MiB"
+msgstr "SF2 · Up to 128 MiB per file"
+
+msgid "移除所选声效库"
+msgstr "Remove selected sound bank"
+
+msgid "游戏字体"
+msgstr "Game fonts"
+
+msgid "内置字库"
+msgstr "Built-in fonts"
+
+msgid "中文"
+msgstr "Chinese"
+
+msgid "英文"
+msgstr "English"
+
+msgid "日语"
+msgstr "Japanese"
+
+msgid "韩语"
+msgstr "Korean"
+
+msgid "普通字体来源"
+msgstr "Normal font source"
+
+msgid "导入字体"
+msgstr "Import font"
+
+msgid "BBF / TTF / OTF / TTC · 最多 32 MiB"
+msgstr "BBF / TTF / OTF / TTC · Up to 32 MiB"
+
+msgid "移除所选字体"
+msgstr "Remove selected font"
+
+msgid "自定义字体覆盖普通字形，加粗与大号保留内置字库。选择在下次启动生效。"
+msgstr "Custom fonts replace the normal face. Bold and large fonts stay built in. Applies next launch."
+
+msgid "悬浮菜单不透明度"
+msgstr "Menu button opacity"
+
+msgid "画面"
+msgstr "Picture"
+
+msgid "画面滤镜"
+msgstr "Display filter"
+
+msgid "原始画面"
+msgstr "Original"
+
+msgid "鲜明"
+msgstr "Vivid"
+
+msgid "柔和"
+msgstr "Soft"
+
+msgid "灰阶"
+msgstr "Grayscale"
+
+msgid "夜间"
+msgstr "Night"
+
+msgid "平滑缩放"
+msgstr "Smooth scaling"
+
+msgid "关闭以保留清晰的像素边缘"
+msgstr "Turn off for sharp pixel edges"
+
+msgid "整数倍缩放"
+msgstr "Integer scaling"
+
+msgid "以设备物理像素对齐放大倍率"
+msgstr "Align zoom to physical device pixels"
+
+msgid "性能叠层"
+msgstr "Performance overlay"
+
+msgid "外观"
+msgstr "Appearance"
+
+msgid "界面主题"
+msgstr "Interface theme"
+
+msgid "曜石 · 现代"
+msgstr "Obsidian · Modern"
+
+msgid "琥珀 · 复古"
+msgstr "Amber · Retro"
+
+msgid "冬日 · 圣诞"
+msgstr "Winter · Christmas"
+
+msgid "界面密度"
+msgstr "Interface density"
+
+msgid "紧凑 · 更多内容"
+msgstr "Compact · More content"
+
+msgid "舒适 · 大触点"
+msgstr "Comfortable · Larger targets"
+
+msgid "触屏控制器"
+msgstr "Touch controller"
+
+msgid "显示触屏键盘"
+msgstr "Show touch keypad"
+
+msgid "按键自定义"
+msgstr "Customize buttons"
+
+msgid "拖动、微调与隐藏，分别保存横竖屏"
+msgstr "Drag, adjust and hide; portrait and landscape save separately"
+
+msgid "使用自由布局"
+msgstr "Use custom layout"
+
+msgid "关闭后使用下方固定键盘"
+msgstr "Turn off to use the fixed keypad below"
+
+msgid "固定键盘布局"
+msgstr "Fixed keypad layout"
+
+msgid "完整手机键盘"
+msgstr "Full phone keypad"
+
+msgid "方向与操作键"
+msgstr "Directions and actions"
+
+msgid "左手数字区"
+msgstr "Left-handed number pad"
+
+msgid "按键尺寸"
+msgstr "Button size"
+
+msgid "按键不透明度"
+msgstr "Button opacity"
+
+msgid "触觉反馈"
+msgstr "Haptic feedback"
+
+msgid "按键监视"
+msgstr "Input monitor"
+
+msgid "查看实际发送给游戏的按键"
+msgstr "Show buttons actually sent to the game"
+
+msgid "核心按键映射"
+msgstr "Core key mappings"
+
+msgid "上"
+msgstr "Up"
+
+msgid "下"
+msgstr "Down"
+
+msgid "左"
+msgstr "Left"
+
+msgid "右"
+msgstr "Right"
+
+msgid "确认"
+msgstr "Confirm"
+
+msgid "清除"
+msgstr "Clear"
+
+msgid "左软键"
+msgstr "Left soft key"
+
+msgid "右软键"
+msgstr "Right soft key"
+
+msgid "隐私"
+msgstr "Privacy"
+
+msgid "过滤隐私详情"
+msgstr "Filter private details"
+
+msgid "过滤路径、网络信息与宿主地址，保留客体故障信息"
+msgstr "Filter paths, network details and host addresses; keep guest fault information"
+
+msgid "备份与恢复"
+msgstr "Backup and restore"
+
+msgid "导出完整备份"
+msgstr "Export full backup"
+
+msgid "游戏、资源和存档"
+msgstr "Games, resources and saves"
+
+msgid "恢复游戏库"
+msgstr "Restore library"
+
+msgid "从完整备份中恢复，保留旧库副本"
+msgstr "Restore a full backup and keep a copy of the old library"
+
+msgid "清理恢复副本"
+msgstr "Discard recovery copy"
+
+msgid "应用回收区"
+msgstr "App trash"
+
+msgid "撤销最近一次移除"
+msgstr "Undo last removal"
+
+msgid "清空回收区"
+msgstr "Empty trash"
+
+msgid "永久删除已移除应用与存档"
+msgstr "Permanently delete removed apps and saves"
+
+msgid "基本设置"
+msgstr "General settings"
+
+msgid "重置所有设置"
+msgstr "Reset all settings"
+
+msgid "保留游戏、存档与收藏"
+msgstr "Keep games, saves and favorites"
+
+msgid "卸载应用前，请先导出需要保留的数据。"
+msgstr "Export any data you want to keep before uninstalling."
+
+msgid "已暂停 · 在菜单中继续"
+msgstr "Paused · Resume from the menu"
+
+msgid "正在处理，请稍候…"
+msgstr "Processing, please wait…"
+
+msgid "应用详情"
+msgstr "App details"
+
+msgid "退出游戏？"
+msgstr "Exit game?"
+
+msgid "恢复游戏库？"
+msgstr "Restore library?"
+
+msgid "关闭隐私过滤？"
+msgstr "Turn off privacy filtering?"
+
+msgid "移除所选应用？"
+msgstr "Remove selected apps?"
+
+msgid "移除所选资源？"
+msgstr "Remove selected resource?"
+
+msgid "重置基本设置？"
+msgstr "Reset general settings?"
+
+msgid "确认清理？"
+msgstr "Confirm cleanup?"
+
+msgid "请先在游戏内保存。未保存的运行进度不会保留。"
+msgstr "Save inside the game first. Unsaved progress will be lost."
+
+msgid "将用备份替换当前游戏库和存档。原库会保留为恢复副本，请先备份重要数据。"
+msgstr "The backup replaces the current library and saves. The old library is kept as a recovery copy. Back up important data first."
+
+msgid "错误详情可能包含游戏名称与路径。关闭后，分享日志前请先检查内容。"
+msgstr "Error details may contain game names and paths. Review logs before sharing when filtering is off."
+
+msgid "所选应用及存档会移入回收区，可以撤销最近一次移除。共享目录中的应用需要一并选择。"
+msgstr "Selected apps and saves move to trash. The last removal can be undone. Select apps sharing a directory together."
+
+msgid "仅删除应用私有库中的这份资源，并恢复内置选择。原始文件和游戏存档不变，当前会话保留已经加载的资源。"
+msgstr "Deletes this private copy and restores the built-in selection. Original files and game saves stay intact. The current session keeps its loaded resources."
+
+msgid "恢复音量、显示、主题与按键的默认设置。游戏、存档和收藏都会保留。"
+msgstr "Restore default audio, display, theme and control settings. Games, saves and favorites are kept."
+
+msgid "此操作会永久清理旧副本或回收区，当前游戏库不变。"
+msgstr "Permanently clears old copies or trash. The current library stays intact."
+
+msgid "使用独立配置"
+msgstr "Use app-specific settings"
+
+msgid "机型"
+msgstr "Device"
+
+msgid "分辨率"
+msgstr "Resolution"
+
+msgid "字库"
+msgstr "Font"
+
+msgid "执行方式"
+msgstr "Execution mode"
+
+msgid "保存应用配置"
+msgstr "Save app settings"
+
+msgid "关闭"
+msgstr "Close"
+
+msgid "取消"
+msgstr "Cancel"
+
+msgid "{0}  ·  选择按键"
+msgstr "{0}  ·  Select button"
+
+msgid "隐藏"
+msgstr "Hide"
+
+msgid "尺寸"
+msgstr "Size"
+
+msgid "透明度"
+msgstr "Opacity"
+
+msgid "位置微调"
+msgstr "Fine positioning"
+
+msgid "拖动定位 · 草稿保存后生效"
+msgstr "Drag to position · Save to apply"
+
+msgid "保存"
+msgstr "Save"
+
+msgid "竖屏"
+msgstr "Portrait"
+
+msgid "横屏"
+msgstr "Landscape"
+
+msgid "吸附 ✓"
+msgstr "Snap ✓"
+
+msgid "自由移动"
+msgstr "Free movement"
+
+msgid "预设"
+msgstr "Presets"
+
+msgid "竖屏预览 · 拖动按键"
+msgstr "Portrait preview · Drag buttons"
+
+msgid "横屏预览 · 拖动按键"
+msgstr "Landscape preview · Drag buttons"
+
+msgid "选择按键 · 包含隐藏键"
+msgstr "Select button · Includes hidden buttons"
+
+msgid "套用布局预设"
+msgstr "Apply layout preset"
+
+msgid "完整手机键盘 · 20 键"
+msgstr "Full phone keypad · 20 buttons"
+
+msgid "方向与操作键 · 8 键"
+msgstr "Directions and actions · 8 buttons"
+
+msgid "左手数字区 · 20 键"
+msgstr "Left-handed number pad · 20 buttons"
+
+msgid "替换当前方向的草稿；另一方向的布局保留。"
+msgstr "Replace this orientation's draft. The other orientation is kept."
+
+msgid "继续游戏"
+msgstr "Resume game"
+
+msgid "暂停游戏"
+msgstr "Pause game"
+
+msgid "旋转画面"
+msgstr "Rotate picture"
+
+msgid "保存截图"
+msgstr "Save screenshot"
+
+msgid "按键布局"
+msgstr "Button layout"
+
+msgid "运行诊断"
+msgstr "Runtime diagnostics"
+
+msgid "收起菜单"
+msgstr "Close menu"
+
+msgid "返回游戏"
+msgstr "Back to game"
+
+msgid "退出"
+msgstr "Exit"
+
+msgid "界面语言"
+msgstr "Interface language"
+
+msgid "跟随系统"
+msgstr "Follow system"
+
+msgid "帧率"
+msgstr "Frame rate"
+
+msgid "画面提交 / 秒"
+msgstr "Frame submissions / second"
+
+msgid "游戏原始分辨率"
+msgstr "Native game resolution"
+
+msgid "虚拟时钟"
+msgstr "Guest clock"
+
+msgid "游戏内部时间"
+msgstr "In-game time"
+
+msgid "执行轮次"
+msgstr "Execution turns"
+
+msgid "已完成的执行轮次"
+msgstr "Completed execution turns"
+
+msgid "音频输出"
+msgstr "Audio output"
+
+msgid "等待会话连接"
+msgstr "Waiting for session"
+
+msgid "音频欠载"
+msgstr "Audio underruns"
+
+msgid "会话累计次数"
+msgstr "Total for this session"
+
+msgid "资源已导入；选择后在下次启动生效"
+msgstr "Resource imported. Select it to apply next launch."
+
+msgid "资源已移除，已恢复使用内置资源"
+msgstr "Resource removed. Built-in resources restored."
+
+msgid "请先退出游戏再导出"
+msgstr "Exit the game before exporting."
+
+msgid "导出所选应用失败"
+msgstr "Could not export selected apps."
+
+msgid "截图失败"
+msgstr "Screenshot failed."
+
+msgid "请先退出游戏再管理应用"
+msgstr "Exit the game before managing apps."
+
+msgid "恢复副本已清理"
+msgstr "Recovery copy discarded."
+
+msgid "恢复副本清理失败"
+msgstr "Could not discard recovery copy."
+
+msgid "请先退出游戏再备份"
+msgstr "Exit the game before backing up."
+
+msgid "备份失败，游戏库未更改"
+msgstr "Backup failed. The library was not changed."
+
+msgid "请先退出游戏再恢复"
+msgstr "Exit the game before restoring."
+
+msgid "游戏库已恢复，原库保留为恢复副本"
+msgstr "Library restored. The old library is kept as a recovery copy."
+
+msgid "恢复失败，原游戏库已保留"
+msgstr "Restore failed. The original library is intact."
+
+msgid "已导入 {0} 项，跳过或失败 {1} 项"
+msgstr "Imported {0}; skipped or failed {1}."
+
+msgid "游戏库已变化，请刷新后重试"
+msgstr "The library changed. Refresh and try again."
+
+msgid "所选资源已不存在，请重新选择或恢复内置资源"
+msgstr "The selected resource is missing. Select another or use built-in resources."
+
+msgid "运行服务异常，请重启应用并导出日志"
+msgstr "The runtime service failed. Restart the app and export diagnostics."
+
+msgid "字体"
+msgstr "Font"
+
+msgid "声效库"
+msgstr "Sound bank"
+
+msgid "正在初始化"
+msgstr "Initializing"
+
+msgid "后端选择将在模块初始化前应用"
+msgstr "The engine is selected before module initialization."
+
+msgid "正在初始化会话，诊断日志会记录启动阶段"
+msgstr "Initializing session. Diagnostics will record startup stages."
+
+msgid "正在退出会话…"
+msgstr "Ending session…"
+
+msgid "日志已清空，隐私模式已切换"
+msgstr "Logs cleared and privacy mode changed."
+
+msgid "偏好保存失败，仅本次生效"
+msgstr "Could not save preferences. Changes apply only this time."
+
+msgid "诊断文件已准备好"
+msgstr "Diagnostics file is ready."
+
+msgid "无法写入诊断文件"
+msgstr "Could not write diagnostics file."
+
+msgid "收藏保存失败，仅本次生效"
+msgstr "Could not save favorites. Changes apply only this time."
+
+msgid "{0}\n\n版本：{1}\n发行方：{2}\n适配：{3}\n声明分辨率：{4}\n模块大小：{5} KiB\n\n独立配置作用于此应用，下次启动生效。"
+msgstr "{0}\n\nVersion: {1}\nPublisher: {2}\nBuild: {3}\nDeclared resolution: {4}\nModule size: {5} KiB\n\nApp-specific settings apply to this app on its next launch."
+
+msgid "未声明"
+msgstr "Not specified"
+
+msgid "基本设置已重置，游戏和收藏已保留"
+msgstr "General settings reset. Games and favorites are kept."
+
+msgid "尚无可保存的游戏画面"
+msgstr "No game picture to save yet."
+
+msgid "已保存，下次启动生效"
+msgstr "Saved. Applies next launch."
+
+msgid "应用独立配置已保存，下次启动生效"
+msgstr "App-specific settings saved. Applies next launch."
+
+msgid "保存失败，仅本次生效"
+msgstr "Save failed. Applies only this time."
+
+msgid "独立配置保存失败，仅本次生效"
+msgstr "Could not save app-specific settings. Applies only this time."
+
+msgid "布局保存失败，请检查可用空间后重试"
+msgstr "Could not save layout. Check free space and retry."
+
+msgid "布局已保存，点击继续运行"
+msgstr "Layout saved. Tap to resume."
+
+msgid "布局已保存"
+msgstr "Layout saved."
+
+msgid "导入资源"
+msgstr "Imported resource"
+
+msgid "所选应用包已准备好，包含资源与存档"
+msgstr "Selected app packages are ready, including resources and saves."
+
+msgid "截图已准备好"
+msgstr "Screenshot is ready."
+
+msgid "游戏库备份已准备好"
+msgstr "Library backup is ready."
+
+msgid "会话运行中 · 存档写入应用私有库"
+msgstr "Session running · Saves use private app storage"
+
+msgid "会话已结束"
+msgstr "Session ended"
+
+msgid "会话运行中"
+msgstr "Session running"
+
+msgid "{0} 块 · {1} MiB · {2}"
+msgstr "{0} blocks · {1} MiB · {2}"
+
+msgid "单映射"
+msgstr "Single mapping"
+
+msgid "等待画面"
+msgstr "Waiting for picture"
+
+msgid "不可用"
+msgstr "Unavailable"
+
+msgid "已连接"
+msgstr "Connected"
+
+msgid "暂停中"
+msgstr "Paused"
+
+msgid "{0} · {1} · {2} FPS\n{3} · 虚拟时钟 {4} ms · {5} turns\n音频{6} · {7} Hz · 欠载 {8} 次"
+msgstr "{0} · {1} · {2} FPS\n{3} · Guest clock {4} ms · {5} turns\nAudio: {6} · {7} Hz · Underruns {8}"
+
+msgid "无法初始化移动界面"
+msgstr "Could not initialize the mobile interface."
+
+msgid "前端初始化失败，请检查版本与设备支持"
+msgstr "Frontend initialization failed. Check the version and device support."
+
+msgid "原生 JIT · 已生成代码"
+msgstr "Native JIT · Code generated"
+
+msgid "原生 JIT · 等待编译"
+msgstr "Native JIT · Waiting to compile"
+
+msgid "解释器 · JIT 不可用"
+msgstr "Interpreter · JIT unavailable"
+
+msgid "原生 JIT 不可用，已在初始化前回退到解释器"
+msgstr "Native JIT unavailable. Switched to the interpreter before initialization."
+
+msgid "此构建不包含原生 JIT，已使用解释器"
+msgstr "This build has no native JIT. Using the interpreter."
+
+msgid "尚无运行记录\n启动游戏后会记录必要状态与错误。"
+msgstr "No log entries yet\nEssential status and errors are recorded after a game starts."

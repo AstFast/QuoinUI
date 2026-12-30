@@ -1,0 +1,20 @@
+import {Palette,Icon,RowTouch,SliderTouch} from "components.slint";
+
+export component CompactVolume inherits Rectangle {
+    in-out property<float> value;
+    in-out property<bool> muted;
+    in property<bool> interactive:true;
+    callback volume-changed();callback mute-changed();
+    height:52px;
+    Rectangle {x:4px;y:4px;width:44px;height:44px;border-radius:9px;
+        Icon {name:"volume";x:12px;y:12px;width:20px;height:20px;tint:root.muted ? Palette.danger : Palette.muted;}
+        RowTouch {enabled:root.interactive;activated=>{root.muted=!root.muted;root.mute-changed();}}
+    }
+    track:=Rectangle {x:52px;y:25px;width:parent.width - 108px;height:3px;border-radius:2px;background:Palette.raised;opacity:root.muted ? 0.45 : 1;
+        Rectangle {width:parent.width*root.value/100;height:3px;border-radius:2px;background:Palette.accent;}
+        Rectangle {x:parent.width*root.value/100 - 7px;y:-5px;width:14px;height:14px;border-radius:7px;background:Palette.accent;}
+    }
+    Text {x:parent.width - 49px;y:0px;width:43px;height:parent.height;text:root.muted ? @tr("静音") : "\{round(root.value)}%";color:root.muted ? Palette.danger : Palette.muted;font-size:10px;vertical-alignment:center;horizontal-alignment:right;}
+    SliderTouch {x:track.x;y:4px;width:track.width;height:44px;enabled:root.interactive;value<=>root.value;committed=>{root.volume-changed();}
+    }
+}

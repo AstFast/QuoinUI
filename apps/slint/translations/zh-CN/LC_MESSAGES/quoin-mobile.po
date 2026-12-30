@@ -1,0 +1,875 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: zh-CN\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "静音"
+msgstr "静音"
+
+msgid "跟随全局设置"
+msgstr "跟随全局设置"
+
+msgid "概览"
+msgstr "概览"
+
+msgid "运行日志"
+msgstr "运行日志"
+
+msgid "导出"
+msgstr "导出"
+
+msgid "已暂停 · 当前会话"
+msgstr "已暂停 · 当前会话"
+
+msgid "运行中 · 当前会话"
+msgstr "运行中 · 当前会话"
+
+msgid "已结束 · 最后一次会话"
+msgstr "已结束 · 最后一次会话"
+
+msgid "等待启动游戏"
+msgstr "等待启动游戏"
+
+msgid "执行引擎"
+msgstr "执行引擎"
+
+msgid "输入统计"
+msgstr "输入统计"
+
+msgid "当前没有按住的按键"
+msgstr "当前没有按住的按键"
+
+msgid "当前按住：{0}"
+msgstr "当前按住：{0}"
+
+msgid "输入数值为本次打开前端后的累计按下 / 释放 / 持有数；音频欠载为当前或最后一次会话的累计次数。"
+msgstr "输入数值为本次打开前端后的累计按下 / 释放 / 持有数；音频欠载为当前或最后一次会话的累计次数。"
+
+msgid "运行记录  {0} / 1000"
+msgstr "运行记录  {0} / 1000"
+
+msgid "清空"
+msgstr "清空"
+
+msgid "尚无运行记录"
+msgstr "尚无运行记录"
+
+msgid "启动游戏后会记录必要状态与错误。"
+msgstr "启动游戏后会记录必要状态与错误。"
+
+msgid "显示最近 200 条；导出保留完整缓冲区与上次运行记录。重复消息合并计数。"
+msgstr "显示最近 200 条；导出保留完整缓冲区与上次运行记录。重复消息合并计数。"
+
+msgid "隐私过滤已开启"
+msgstr "隐私过滤已开启"
+
+msgid "原始详情 · 分享前检查"
+msgstr "原始详情 · 分享前检查"
+
+msgid "内置区域字库"
+msgstr "内置区域字库"
+
+msgid "内置声效库"
+msgstr "内置声效库"
+
+msgid "尚未启动会话"
+msgstr "尚未启动会话"
+
+msgid "解释器"
+msgstr "解释器"
+
+msgid "逐条执行 ARM / Thumb 指令"
+msgstr "逐条执行 ARM / Thumb 指令"
+
+msgid "就绪"
+msgstr "就绪"
+
+msgid "运行设置"
+msgstr "运行设置"
+
+msgid "会话诊断"
+msgstr "会话诊断"
+
+msgid "游戏库"
+msgstr "游戏库"
+
+msgid "设置"
+msgstr "设置"
+
+msgid "诊断"
+msgstr "诊断"
+
+msgid "已暂停"
+msgstr "已暂停"
+
+msgid "运行中"
+msgstr "运行中"
+
+msgid "筛选 {0} / {1}"
+msgstr "筛选 {0} / {1}"
+
+msgid "{0} 款应用 · 本地库"
+msgstr "{0} 款应用 · 本地库"
+
+msgid "运行、操控与数据"
+msgstr "运行、操控与数据"
+
+msgid "会话与运行记录"
+msgstr "会话与运行记录"
+
+msgid "导入游戏"
+msgstr "导入游戏"
+
+msgid "搜索应用名称"
+msgstr "搜索应用名称"
+
+msgid "全部"
+msgstr "全部"
+
+msgid "收藏"
+msgstr "收藏"
+
+msgid "排列方式"
+msgstr "排列方式"
+
+msgid "按名称排序"
+msgstr "按名称排序"
+
+msgid "最近游玩优先"
+msgstr "最近游玩优先"
+
+msgid "收藏优先"
+msgstr "收藏优先"
+
+msgid "已选择 {0} 项"
+msgstr "已选择 {0} 项"
+
+msgid "全选"
+msgstr "全选"
+
+msgid "移除"
+msgstr "移除"
+
+msgid "撤销"
+msgstr "撤销"
+
+msgid "没有匹配的应用"
+msgstr "没有匹配的应用"
+
+msgid "收藏你喜欢的游戏"
+msgstr "收藏你喜欢的游戏"
+
+msgid "从第一款游戏开始"
+msgstr "从第一款游戏开始"
+
+msgid "换一个名称试试"
+msgstr "换一个名称试试"
+
+msgid "在应用卡片上点亮星标，即可快速找到它。"
+msgstr "在应用卡片上点亮星标，即可快速找到它。"
+
+msgid "导入完整游戏包，资源与存档会一起管理。"
+msgstr "导入完整游戏包，资源与存档会一起管理。"
+
+msgid "ZIP 多选 / 完整文件夹"
+msgstr "ZIP 多选 / 完整文件夹"
+
+msgid "运行"
+msgstr "运行"
+
+msgid "显示"
+msgstr "显示"
+
+msgid "操控"
+msgstr "操控"
+
+msgid "维护"
+msgstr "维护"
+
+msgid "CPU 执行方式"
+msgstr "CPU 执行方式"
+
+msgid "解释器（兼容优先）"
+msgstr "解释器（兼容优先）"
+
+msgid "原生 JIT（实验性）"
+msgstr "原生 JIT（实验性）"
+
+msgid "解释器（此构建未包含 JIT）"
+msgstr "解释器（此构建未包含 JIT）"
+
+msgid "实际引擎"
+msgstr "实际引擎"
+
+msgid "执行状态"
+msgstr "执行状态"
+
+msgid "等待启动"
+msgstr "等待启动"
+
+msgid "下次启动生效 · 当前会话不更换后端"
+msgstr "下次启动生效 · 当前会话不更换后端"
+
+msgid "设备与兼容性"
+msgstr "设备与兼容性"
+
+msgid "机型配置"
+msgstr "机型配置"
+
+msgid "标准机型"
+msgstr "标准机型"
+
+msgid "BREW 平台"
+msgstr "BREW 平台"
+
+msgid "按机型自动"
+msgstr "按机型自动"
+
+msgid "运营商接口"
+msgstr "运营商接口"
+
+msgid "通用"
+msgstr "通用"
+
+msgid "报告色深"
+msgstr "报告色深"
+
+msgid "跟随机型"
+msgstr "跟随机型"
+
+msgid "16 位"
+msgstr "16 位"
+
+msgid "32 位"
+msgstr "32 位"
+
+msgid "8 位"
+msgstr "8 位"
+
+msgid "游戏分辨率"
+msgstr "游戏分辨率"
+
+msgid "自动识别"
+msgstr "自动识别"
+
+msgid "下次启动生效；应用详情可单独覆盖执行方式、机型、分辨率与字库。JIT 异常时可切回解释器。"
+msgstr "下次启动生效；应用详情可单独覆盖执行方式、机型、分辨率与字库。JIT 异常时可切回解释器。"
+
+msgid "音频"
+msgstr "音频"
+
+msgid "MIDI 声效库"
+msgstr "MIDI 声效库"
+
+msgid "下次启动生效"
+msgstr "下次启动生效"
+
+msgid "导入声效库"
+msgstr "导入声效库"
+
+msgid "SF2 · 单文件最多 128 MiB"
+msgstr "SF2 · 单文件最多 128 MiB"
+
+msgid "移除所选声效库"
+msgstr "移除所选声效库"
+
+msgid "游戏字体"
+msgstr "游戏字体"
+
+msgid "内置字库"
+msgstr "内置字库"
+
+msgid "中文"
+msgstr "中文"
+
+msgid "英文"
+msgstr "英文"
+
+msgid "日语"
+msgstr "日语"
+
+msgid "韩语"
+msgstr "韩语"
+
+msgid "普通字体来源"
+msgstr "普通字体来源"
+
+msgid "导入字体"
+msgstr "导入字体"
+
+msgid "BBF / TTF / OTF / TTC · 最多 32 MiB"
+msgstr "BBF / TTF / OTF / TTC · 最多 32 MiB"
+
+msgid "移除所选字体"
+msgstr "移除所选字体"
+
+msgid "自定义字体覆盖普通字形，加粗与大号保留内置字库。选择在下次启动生效。"
+msgstr "自定义字体覆盖普通字形，加粗与大号保留内置字库。选择在下次启动生效。"
+
+msgid "悬浮菜单不透明度"
+msgstr "悬浮菜单不透明度"
+
+msgid "画面"
+msgstr "画面"
+
+msgid "画面滤镜"
+msgstr "画面滤镜"
+
+msgid "原始画面"
+msgstr "原始画面"
+
+msgid "鲜明"
+msgstr "鲜明"
+
+msgid "柔和"
+msgstr "柔和"
+
+msgid "灰阶"
+msgstr "灰阶"
+
+msgid "夜间"
+msgstr "夜间"
+
+msgid "平滑缩放"
+msgstr "平滑缩放"
+
+msgid "关闭以保留清晰的像素边缘"
+msgstr "关闭以保留清晰的像素边缘"
+
+msgid "整数倍缩放"
+msgstr "整数倍缩放"
+
+msgid "以设备物理像素对齐放大倍率"
+msgstr "以设备物理像素对齐放大倍率"
+
+msgid "性能叠层"
+msgstr "性能叠层"
+
+msgid "外观"
+msgstr "外观"
+
+msgid "界面主题"
+msgstr "界面主题"
+
+msgid "曜石 · 现代"
+msgstr "曜石 · 现代"
+
+msgid "琥珀 · 复古"
+msgstr "琥珀 · 复古"
+
+msgid "冬日 · 圣诞"
+msgstr "冬日 · 圣诞"
+
+msgid "界面密度"
+msgstr "界面密度"
+
+msgid "紧凑 · 更多内容"
+msgstr "紧凑 · 更多内容"
+
+msgid "舒适 · 大触点"
+msgstr "舒适 · 大触点"
+
+msgid "触屏控制器"
+msgstr "触屏控制器"
+
+msgid "显示触屏键盘"
+msgstr "显示触屏键盘"
+
+msgid "按键自定义"
+msgstr "按键自定义"
+
+msgid "拖动、微调与隐藏，分别保存横竖屏"
+msgstr "拖动、微调与隐藏，分别保存横竖屏"
+
+msgid "使用自由布局"
+msgstr "使用自由布局"
+
+msgid "关闭后使用下方固定键盘"
+msgstr "关闭后使用下方固定键盘"
+
+msgid "固定键盘布局"
+msgstr "固定键盘布局"
+
+msgid "完整手机键盘"
+msgstr "完整手机键盘"
+
+msgid "方向与操作键"
+msgstr "方向与操作键"
+
+msgid "左手数字区"
+msgstr "左手数字区"
+
+msgid "按键尺寸"
+msgstr "按键尺寸"
+
+msgid "按键不透明度"
+msgstr "按键不透明度"
+
+msgid "触觉反馈"
+msgstr "触觉反馈"
+
+msgid "按键监视"
+msgstr "按键监视"
+
+msgid "查看实际发送给游戏的按键"
+msgstr "查看实际发送给游戏的按键"
+
+msgid "核心按键映射"
+msgstr "核心按键映射"
+
+msgid "上"
+msgstr "上"
+
+msgid "下"
+msgstr "下"
+
+msgid "左"
+msgstr "左"
+
+msgid "右"
+msgstr "右"
+
+msgid "确认"
+msgstr "确认"
+
+msgid "清除"
+msgstr "清除"
+
+msgid "左软键"
+msgstr "左软键"
+
+msgid "右软键"
+msgstr "右软键"
+
+msgid "隐私"
+msgstr "隐私"
+
+msgid "过滤隐私详情"
+msgstr "过滤隐私详情"
+
+msgid "过滤路径、网络信息与宿主地址，保留客体故障信息"
+msgstr "过滤路径、网络信息与宿主地址，保留客体故障信息"
+
+msgid "备份与恢复"
+msgstr "备份与恢复"
+
+msgid "导出完整备份"
+msgstr "导出完整备份"
+
+msgid "游戏、资源和存档"
+msgstr "游戏、资源和存档"
+
+msgid "恢复游戏库"
+msgstr "恢复游戏库"
+
+msgid "从完整备份中恢复，保留旧库副本"
+msgstr "从完整备份中恢复，保留旧库副本"
+
+msgid "清理恢复副本"
+msgstr "清理恢复副本"
+
+msgid "应用回收区"
+msgstr "应用回收区"
+
+msgid "撤销最近一次移除"
+msgstr "撤销最近一次移除"
+
+msgid "清空回收区"
+msgstr "清空回收区"
+
+msgid "永久删除已移除应用与存档"
+msgstr "永久删除已移除应用与存档"
+
+msgid "基本设置"
+msgstr "基本设置"
+
+msgid "重置所有设置"
+msgstr "重置所有设置"
+
+msgid "保留游戏、存档与收藏"
+msgstr "保留游戏、存档与收藏"
+
+msgid "卸载应用前，请先导出需要保留的数据。"
+msgstr "卸载应用前，请先导出需要保留的数据。"
+
+msgid "已暂停 · 在菜单中继续"
+msgstr "已暂停 · 在菜单中继续"
+
+msgid "正在处理，请稍候…"
+msgstr "正在处理，请稍候…"
+
+msgid "应用详情"
+msgstr "应用详情"
+
+msgid "退出游戏？"
+msgstr "退出游戏？"
+
+msgid "恢复游戏库？"
+msgstr "恢复游戏库？"
+
+msgid "关闭隐私过滤？"
+msgstr "关闭隐私过滤？"
+
+msgid "移除所选应用？"
+msgstr "移除所选应用？"
+
+msgid "移除所选资源？"
+msgstr "移除所选资源？"
+
+msgid "重置基本设置？"
+msgstr "重置基本设置？"
+
+msgid "确认清理？"
+msgstr "确认清理？"
+
+msgid "请先在游戏内保存。未保存的运行进度不会保留。"
+msgstr "请先在游戏内保存。未保存的运行进度不会保留。"
+
+msgid "将用备份替换当前游戏库和存档。原库会保留为恢复副本，请先备份重要数据。"
+msgstr "将用备份替换当前游戏库和存档。原库会保留为恢复副本，请先备份重要数据。"
+
+msgid "错误详情可能包含游戏名称与路径。关闭后，分享日志前请先检查内容。"
+msgstr "错误详情可能包含游戏名称与路径。关闭后，分享日志前请先检查内容。"
+
+msgid "所选应用及存档会移入回收区，可以撤销最近一次移除。共享目录中的应用需要一并选择。"
+msgstr "所选应用及存档会移入回收区，可以撤销最近一次移除。共享目录中的应用需要一并选择。"
+
+msgid "仅删除应用私有库中的这份资源，并恢复内置选择。原始文件和游戏存档不变，当前会话保留已经加载的资源。"
+msgstr "仅删除应用私有库中的这份资源，并恢复内置选择。原始文件和游戏存档不变，当前会话保留已经加载的资源。"
+
+msgid "恢复音量、显示、主题与按键的默认设置。游戏、存档和收藏都会保留。"
+msgstr "恢复音量、显示、主题与按键的默认设置。游戏、存档和收藏都会保留。"
+
+msgid "此操作会永久清理旧副本或回收区，当前游戏库不变。"
+msgstr "此操作会永久清理旧副本或回收区，当前游戏库不变。"
+
+msgid "使用独立配置"
+msgstr "使用独立配置"
+
+msgid "机型"
+msgstr "机型"
+
+msgid "分辨率"
+msgstr "分辨率"
+
+msgid "字库"
+msgstr "字库"
+
+msgid "执行方式"
+msgstr "执行方式"
+
+msgid "保存应用配置"
+msgstr "保存应用配置"
+
+msgid "关闭"
+msgstr "关闭"
+
+msgid "取消"
+msgstr "取消"
+
+msgid "{0}  ·  选择按键"
+msgstr "{0}  ·  选择按键"
+
+msgid "隐藏"
+msgstr "隐藏"
+
+msgid "尺寸"
+msgstr "尺寸"
+
+msgid "透明度"
+msgstr "透明度"
+
+msgid "位置微调"
+msgstr "位置微调"
+
+msgid "拖动定位 · 草稿保存后生效"
+msgstr "拖动定位 · 草稿保存后生效"
+
+msgid "保存"
+msgstr "保存"
+
+msgid "竖屏"
+msgstr "竖屏"
+
+msgid "横屏"
+msgstr "横屏"
+
+msgid "吸附 ✓"
+msgstr "吸附 ✓"
+
+msgid "自由移动"
+msgstr "自由移动"
+
+msgid "预设"
+msgstr "预设"
+
+msgid "竖屏预览 · 拖动按键"
+msgstr "竖屏预览 · 拖动按键"
+
+msgid "横屏预览 · 拖动按键"
+msgstr "横屏预览 · 拖动按键"
+
+msgid "选择按键 · 包含隐藏键"
+msgstr "选择按键 · 包含隐藏键"
+
+msgid "套用布局预设"
+msgstr "套用布局预设"
+
+msgid "完整手机键盘 · 20 键"
+msgstr "完整手机键盘 · 20 键"
+
+msgid "方向与操作键 · 8 键"
+msgstr "方向与操作键 · 8 键"
+
+msgid "左手数字区 · 20 键"
+msgstr "左手数字区 · 20 键"
+
+msgid "替换当前方向的草稿；另一方向的布局保留。"
+msgstr "替换当前方向的草稿；另一方向的布局保留。"
+
+msgid "继续游戏"
+msgstr "继续游戏"
+
+msgid "暂停游戏"
+msgstr "暂停游戏"
+
+msgid "旋转画面"
+msgstr "旋转画面"
+
+msgid "保存截图"
+msgstr "保存截图"
+
+msgid "按键布局"
+msgstr "按键布局"
+
+msgid "运行诊断"
+msgstr "运行诊断"
+
+msgid "收起菜单"
+msgstr "收起菜单"
+
+msgid "返回游戏"
+msgstr "返回游戏"
+
+msgid "退出"
+msgstr "退出"
+
+msgid "界面语言"
+msgstr "界面语言"
+
+msgid "跟随系统"
+msgstr "跟随系统"
+
+msgid "帧率"
+msgstr "帧率"
+
+msgid "画面提交 / 秒"
+msgstr "画面提交 / 秒"
+
+msgid "游戏原始分辨率"
+msgstr "游戏原始分辨率"
+
+msgid "虚拟时钟"
+msgstr "虚拟时钟"
+
+msgid "游戏内部时间"
+msgstr "游戏内部时间"
+
+msgid "执行轮次"
+msgstr "执行轮次"
+
+msgid "已完成的执行轮次"
+msgstr "已完成的执行轮次"
+
+msgid "音频输出"
+msgstr "音频输出"
+
+msgid "等待会话连接"
+msgstr "等待会话连接"
+
+msgid "音频欠载"
+msgstr "音频欠载"
+
+msgid "会话累计次数"
+msgstr "会话累计次数"
+
+msgid "资源已导入；选择后在下次启动生效"
+msgstr "资源已导入；选择后在下次启动生效"
+
+msgid "资源已移除，已恢复使用内置资源"
+msgstr "资源已移除，已恢复使用内置资源"
+
+msgid "请先退出游戏再导出"
+msgstr "请先退出游戏再导出"
+
+msgid "导出所选应用失败"
+msgstr "导出所选应用失败"
+
+msgid "截图失败"
+msgstr "截图失败"
+
+msgid "请先退出游戏再管理应用"
+msgstr "请先退出游戏再管理应用"
+
+msgid "恢复副本已清理"
+msgstr "恢复副本已清理"
+
+msgid "恢复副本清理失败"
+msgstr "恢复副本清理失败"
+
+msgid "请先退出游戏再备份"
+msgstr "请先退出游戏再备份"
+
+msgid "备份失败，游戏库未更改"
+msgstr "备份失败，游戏库未更改"
+
+msgid "请先退出游戏再恢复"
+msgstr "请先退出游戏再恢复"
+
+msgid "游戏库已恢复，原库保留为恢复副本"
+msgstr "游戏库已恢复，原库保留为恢复副本"
+
+msgid "恢复失败，原游戏库已保留"
+msgstr "恢复失败，原游戏库已保留"
+
+msgid "已导入 {0} 项，跳过或失败 {1} 项"
+msgstr "已导入 {0} 项，跳过或失败 {1} 项"
+
+msgid "游戏库已变化，请刷新后重试"
+msgstr "游戏库已变化，请刷新后重试"
+
+msgid "所选资源已不存在，请重新选择或恢复内置资源"
+msgstr "所选资源已不存在，请重新选择或恢复内置资源"
+
+msgid "运行服务异常，请重启应用并导出日志"
+msgstr "运行服务异常，请重启应用并导出日志"
+
+msgid "字体"
+msgstr "字体"
+
+msgid "声效库"
+msgstr "声效库"
+
+msgid "正在初始化"
+msgstr "正在初始化"
+
+msgid "后端选择将在模块初始化前应用"
+msgstr "后端选择将在模块初始化前应用"
+
+msgid "正在初始化会话，诊断日志会记录启动阶段"
+msgstr "正在初始化会话，诊断日志会记录启动阶段"
+
+msgid "正在退出会话…"
+msgstr "正在退出会话…"
+
+msgid "日志已清空，隐私模式已切换"
+msgstr "日志已清空，隐私模式已切换"
+
+msgid "偏好保存失败，仅本次生效"
+msgstr "偏好保存失败，仅本次生效"
+
+msgid "诊断文件已准备好"
+msgstr "诊断文件已准备好"
+
+msgid "无法写入诊断文件"
+msgstr "无法写入诊断文件"
+
+msgid "收藏保存失败，仅本次生效"
+msgstr "收藏保存失败，仅本次生效"
+
+msgid "{0}\n\n版本：{1}\n发行方：{2}\n适配：{3}\n声明分辨率：{4}\n模块大小：{5} KiB\n\n独立配置作用于此应用，下次启动生效。"
+msgstr "{0}\n\n版本：{1}\n发行方：{2}\n适配：{3}\n声明分辨率：{4}\n模块大小：{5} KiB\n\n独立配置作用于此应用，下次启动生效。"
+
+msgid "未声明"
+msgstr "未声明"
+
+msgid "基本设置已重置，游戏和收藏已保留"
+msgstr "基本设置已重置，游戏和收藏已保留"
+
+msgid "尚无可保存的游戏画面"
+msgstr "尚无可保存的游戏画面"
+
+msgid "已保存，下次启动生效"
+msgstr "已保存，下次启动生效"
+
+msgid "应用独立配置已保存，下次启动生效"
+msgstr "应用独立配置已保存，下次启动生效"
+
+msgid "保存失败，仅本次生效"
+msgstr "保存失败，仅本次生效"
+
+msgid "独立配置保存失败，仅本次生效"
+msgstr "独立配置保存失败，仅本次生效"
+
+msgid "布局保存失败，请检查可用空间后重试"
+msgstr "布局保存失败，请检查可用空间后重试"
+
+msgid "布局已保存，点击继续运行"
+msgstr "布局已保存，点击继续运行"
+
+msgid "布局已保存"
+msgstr "布局已保存"
+
+msgid "导入资源"
+msgstr "导入资源"
+
+msgid "所选应用包已准备好，包含资源与存档"
+msgstr "所选应用包已准备好，包含资源与存档"
+
+msgid "截图已准备好"
+msgstr "截图已准备好"
+
+msgid "游戏库备份已准备好"
+msgstr "游戏库备份已准备好"
+
+msgid "会话运行中 · 存档写入应用私有库"
+msgstr "会话运行中 · 存档写入应用私有库"
+
+msgid "会话已结束"
+msgstr "会话已结束"
+
+msgid "会话运行中"
+msgstr "会话运行中"
+
+msgid "{0} 块 · {1} MiB · {2}"
+msgstr "{0} 块 · {1} MiB · {2}"
+
+msgid "单映射"
+msgstr "单映射"
+
+msgid "等待画面"
+msgstr "等待画面"
+
+msgid "不可用"
+msgstr "不可用"
+
+msgid "已连接"
+msgstr "已连接"
+
+msgid "暂停中"
+msgstr "暂停中"
+
+msgid "{0} · {1} · {2} FPS\n{3} · 虚拟时钟 {4} ms · {5} turns\n音频{6} · {7} Hz · 欠载 {8} 次"
+msgstr "{0} · {1} · {2} FPS\n{3} · 虚拟时钟 {4} ms · {5} turns\n音频{6} · {7} Hz · 欠载 {8} 次"
+
+msgid "无法初始化移动界面"
+msgstr "无法初始化移动界面"
+
+msgid "前端初始化失败，请检查版本与设备支持"
+msgstr "前端初始化失败，请检查版本与设备支持"
+
+msgid "原生 JIT · 已生成代码"
+msgstr "原生 JIT · 已生成代码"
+
+msgid "原生 JIT · 等待编译"
+msgstr "原生 JIT · 等待编译"
+
+msgid "解释器 · JIT 不可用"
+msgstr "解释器 · JIT 不可用"
+
+msgid "原生 JIT 不可用，已在初始化前回退到解释器"
+msgstr "原生 JIT 不可用，已在初始化前回退到解释器"
+
+msgid "此构建不包含原生 JIT，已使用解释器"
+msgstr "此构建不包含原生 JIT，已使用解释器"
+
+msgid "尚无运行记录\n启动游戏后会记录必要状态与错误。"
+msgstr "尚无运行记录\n启动游戏后会记录必要状态与错误。"

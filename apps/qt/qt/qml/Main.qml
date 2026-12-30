@@ -792,25 +792,25 @@ ApplicationWindow {
     // when nothing is being composed.
     Shortcut {
         sequence: bridge ? bridge.shortcutName(bridge.shortcutExit) : "Escape"
-        enabled: window.runOpen && !runView.imeActive
+        enabled: window.runOpen && !runView.imeActive && (!bridge || !bridge.hasGameBinding(bridge.shortcutExit,0))
         autoRepeat: false
         onActivated: window.exitRun()
     }
     Shortcut {
         sequence: bridge ? bridge.shortcutName(bridge.shortcutPause) : "F2"
-        enabled: window.runOpen && !runView.imeActive
+        enabled: window.runOpen && !runView.imeActive && (!bridge || !bridge.hasGameBinding(bridge.shortcutPause,0))
         autoRepeat: false
         onActivated: window.togglePause()
     }
     Shortcut {
         sequence: bridge ? bridge.shortcutName(bridge.shortcutScreenshot) : "F12"
-        enabled: window.runOpen && !runView.imeActive
+        enabled: window.runOpen && !runView.imeActive && (!bridge || !bridge.hasGameBinding(bridge.shortcutScreenshot,0))
         autoRepeat: false
         onActivated: window.takeScreenshot()
     }
     Shortcut {
         sequence: bridge ? bridge.shortcutName(bridge.shortcutRotate) : "R"
-        enabled: window.runOpen && !runView.imeActive
+        enabled: window.runOpen && !runView.imeActive && (!bridge || !bridge.hasGameBinding(bridge.shortcutRotate,0))
         autoRepeat: false
         onActivated: if (bridge) bridge.rotation = (bridge.rotation + 90) % 360
     }

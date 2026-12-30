@@ -8,6 +8,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(root);
 const wasmOnly = process.argv.includes("--wasm-only");
 const uiOnly = process.argv.includes("--ui-only");
+const debug = process.argv.includes("--debug");
 function run(command, args, env = process.env) {
   const result = spawnSync(command, args, { cwd: root, env, stdio: "inherit", windowsHide: true });
   if (result.error) throw result.error;
@@ -20,7 +21,7 @@ if (!wasmOnly) {
 }
 if (!uiOnly) {
   const id = randomUUID();
-  run(process.platform === "win32" ? "wasm-pack.exe" : "wasm-pack", ["build", "--target", "web", "--out-dir", "../../out/web-wasm", "--out-name", "quoin_web", "--mode", "no-install", "--no-opt", "--", "--locked"], { ...process.env, QUOIN_WEB_BUILD: id });
+  run(process.platform === "win32" ? "wasm-pack.exe" : "wasm-pack", ["build", ...(debug ? ["--dev"] : []), "--target", "web", "--out-dir", "../../out/web-wasm", "--out-name", "quoin_web", "--mode", "no-install", "--no-opt", "--", "--locked"], { ...process.env, QUOIN_WEB_BUILD: id });
   mkdirSync("../../out/web-wasm", { recursive: true });
   writeFileSync("../../out/web-wasm/build-stamp.json", JSON.stringify({ id, completedAt: Date.now() }) + "\n");
 }

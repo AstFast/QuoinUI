@@ -1,0 +1,89 @@
+name: Build Windows desktop
+description: Build and test the desktop application with the Qt MinGW toolchain.
+inputs:
+  version:
+    description: Override the version from QuoinHLE/VERSION for a tagged release.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Select supported Python for Qt installer
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.14'
+
+    - name: Install Qt and MinGW
+      id: install-qt
+      continue-on-error: true
+      uses: jurplel/install-qt-action@v4
+      with:
+        version: 6.12.1
+        host: windows
+        target: desktop
+        arch: win64_mingw
+        tools: tools_mingw1510
+        modules: qtshadertools qttasktree
+        setup-python: false
+        aqtsource: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
+
+    - name: Retry Qt and MinGW installation
+      if: steps.install-qt.outcome == 'failure'
+      uses: jurplel/install-qt-action@v4
+      with:
+        version: 6.12.1
+        host: windows
+        target: desktop
+        arch: win64_mingw
+        tools: tools_mingw1510
+        modules: qtshadertools qttasktree
+        setup-python: false
+        aqtsource: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
+        dir: ${{ runner.temp }}/qt-retry
+
+    - name: Install native MinGW Rust toolchain
+      shell: pwsh
+      run: |
+        rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        "RUSTUP_TOOLCHAIN=stable-x86_64-pc-windows-gnu" >> $env:GITHUB_ENV
+
+    - name: Configure MinGW toolchain
+      shell: pwsh
+      run: |
+        $qt = $env:QT_ROOT_DIR
+        if (-not $qt) { throw 'Qt installation did not set QT_ROOT_DIR.' }
+        $qtBase = Split-Path -Parent (Split-Path -Parent $qt)
+        $mingw = Join-Path $qtBase 'Tools\mingw1510_64'
+        if (-not (Test-Path (Join-Path $mingw 'bin\g++.exe'))) { throw "MinGW toolchain not found: $mingw" }
+        "QUOIN_QT_HOME=$qt" >> $env:GITHUB_ENV
+        "QUOIN_MINGW_HOME=$mingw" >> $env:GITHUB_ENV
+        "$mingw/bin" >> $env:GITHUB_PATH
+        "CC_x86_64_pc_windows_gnu=$mingw/bin/gcc.exe" >> $env:GITHUB_ENV
+        "CXX_x86_64_pc_windows_gnu=$mingw/bin/g++.exe" >> $env:GITHUB_ENV
+        "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=$mingw/bin/gcc.exe" >> $env:GITHUB_ENV
+        $workspace = $env:GITHUB_WORKSPACE
+        $userHome = $env:USERPROFILE
+        "RUSTFLAGS=--remap-path-prefix=$workspace=/quoin-source --remap-path-prefix=$userHome=/quoin-home" >> $env:GITHUB_ENV
+        $cflags = "-ffile-prefix-map=$workspace=/quoin-source -ffile-prefix-map=$userHome=/quoin-home -fmacro-prefix-map=$workspace=/quoin-source -fmacro-prefix-map=$userHome=/quoin-home"
+        "CFLAGS=$cflags" >> $env:GITHUB_ENV
+
+    - name: Build Windows release
+      env:
+        RELEASE_VERSION: ${{ inputs.version }}
+      working-directory: BREW/QuoinUI
+      shell: pwsh
+      run: |
+        .\build.ps1 -Version $env:RELEASE_VERSION -Target x86_64-pc-windows-gnu -NoWeb -Locked
+
+    - name: Test Qt desktop integration
+      working-directory: BREW/QuoinUI
+      shell: pwsh
+      run: |
+        ctest --test-dir out/qt --build-config Release --output-on-failure
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Test release archive boundaries
+      working-directory: BREW/QuoinUI
+      shell: pwsh
+      run: ./tools/tests/package-release.test.ps1

@@ -139,17 +139,13 @@ function Invoke-WebBuild {
         $install = if (Test-Path (Join-Path $web 'package-lock.json')) { @('ci') } else { @('install') }
         Invoke-External -Executable $Environment.Npm -Arguments $install -WorkingDirectory $web | Out-Host
     }
-    # The wasm first: Vite's release plugin copies this generated bundle into the final Web output.
-    # `--mode no-install` keeps wasm-pack from fetching a second wasm-bindgen from the network.
-    $wasmArguments = @(
-        'build', '--target', 'web', '--out-dir', '../../out/web-wasm', '--out-name', 'quoin_web',
-        '--mode', 'no-install'
-    )
+    # The Web script builds wasm and stamps the same artifact Vite then packages. Building wasm
+    # separately here made the script build it again in release mode, discarding debug diagnostics.
+    $webArguments = @('run', 'build')
     if ($Profile -ne 'release') {
-        $wasmArguments += '--dev'
+        $webArguments += @('--', '--debug')
     }
-    Invoke-External -Executable $Environment.WasmPack -Arguments $wasmArguments -WorkingDirectory $web | Out-Host
-    Invoke-External -Executable $Environment.Npm -Arguments @('run', 'build') -WorkingDirectory $web | Out-Host
+    Invoke-External -Executable $Environment.Npm -Arguments $webArguments -WorkingDirectory $web | Out-Host
     return 'BUILT'
 }
 

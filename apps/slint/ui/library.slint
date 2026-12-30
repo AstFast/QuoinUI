@@ -1,0 +1,52 @@
+import {Palette,Metrics,VBox,HBox,Icon,IconButton} from "components.slint";
+
+export struct Game {title:string,detail:string,icon:image,favorite:bool,selected:bool}
+
+export component GameRow inherits Rectangle {
+    in property<Game> game;
+    in property<bool> selecting;
+    callback launch();callback details();callback favorite();callback select();
+    height:Metrics.library-row;border-radius:10px;
+    background:hit.pressed || (root.selecting && root.game.selected) ? Palette.raised : Palette.panel;
+    border-width:1px;border-color:root.selecting && root.game.selected ? Palette.accent : Palette.line;
+    hit:=TouchArea {clicked=>{if root.selecting{root.select();}else{root.launch();}}}
+    HBox {padding-left:10px;padding-right:4px;spacing:8px;
+        Rectangle {width:36px;
+            Rectangle {width:36px;height:36px;y:(parent.height - self.height)/2;border-radius:8px;background:Palette.raised;
+                Icon {name:"gamepad";x:8px;y:8px;width:20px;height:20px;tint:Palette.subtle;}
+                Image {source:root.game.icon;x:3px;y:3px;width:30px;height:30px;image-fit:contain;image-rendering:pixelated;}
+            }
+        }
+        VBox {alignment:center;spacing:4px;min-width:0px;
+            Text {text:root.game.title;color:Palette.text;font-size:Metrics.body-font;font-weight:600;overflow:elide;vertical-stretch:0;}
+            Text {text:root.game.detail;color:Palette.muted;font-size:10px;overflow:elide;vertical-stretch:0;}
+        }
+        Rectangle {width:36px;IconButton {width:36px;height:40px;y:(parent.height - self.height)/2;
+            icon:root.selecting ? root.game.selected ? "check" : "plus" : "star";active:root.selecting ? root.game.selected : root.game.favorite;
+            clicked=>{if root.selecting{root.select();}else{root.favorite();}}
+        }}
+        Rectangle {width:36px;IconButton {width:36px;height:40px;y:(parent.height - self.height)/2;icon:"more";clicked=>{root.details();}}}
+    }
+}
+
+export component GameCard inherits Rectangle {
+    in property<Game> game;
+    in property<bool> selecting;
+    callback launch();callback details();callback favorite();callback select();
+    height:Metrics.library-card;border-radius:12px;
+    background:hit.pressed || (root.selecting && root.game.selected) ? Palette.raised : Palette.panel;
+    border-width:1px;border-color:root.selecting && root.game.selected ? Palette.accent : Palette.line;
+    hit:=TouchArea {clicked=>{if root.selecting{root.select();}else{root.launch();}}}
+    Rectangle {x:12px;y:12px;width:36px;height:36px;border-radius:8px;background:Palette.raised;
+        Icon {name:"gamepad";x:8px;y:8px;width:20px;height:20px;tint:Palette.subtle;}
+        Image {source:root.game.icon;x:3px;y:3px;width:30px;height:30px;image-fit:contain;image-rendering:pixelated;}
+    }
+    Text {x:56px;y:22px;text:"BREW";color:Palette.subtle;font-size:8px;letter-spacing:0.8px;}
+    IconButton {x:parent.width - 40px;y:6px;width:36px;height:40px;
+        icon:root.selecting ? root.game.selected ? "check" : "plus" : "star";active:root.selecting ? root.game.selected : root.game.favorite;
+        clicked=>{if root.selecting{root.select();}else{root.favorite();}}
+    }
+    Text {x:12px;y:parent.height - 48px;width:parent.width - 24px;text:root.game.title;color:Palette.text;font-size:Metrics.body-font;font-weight:600;overflow:elide;}
+    Text {x:12px;y:parent.height - 26px;width:parent.width - 54px;text:root.game.detail;color:Palette.muted;font-size:10px;overflow:elide;}
+    IconButton {x:parent.width - 40px;y:parent.height - 40px;width:36px;height:40px;icon:"more";clicked=>{root.details();}}
+}

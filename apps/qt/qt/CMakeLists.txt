@@ -22,7 +22,25 @@ set(QUOIN_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../QuoinHLE" CACHE PATH
     "QuoinHLE kernel source checkout")
 set(RUST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../bridge")
 set(RUST_TARGET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../out/qt/bridge-target")
-set(RUST_LIB "${RUST_TARGET_DIR}/release/libquoin_desktop_bridge.a")
+set(QUOIN_RUST_TARGET "" CACHE STRING "Rust target triple for the desktop bridge")
+if(NOT QUOIN_RUST_TARGET)
+    if(MINGW)
+        set(QUOIN_RUST_TARGET "x86_64-pc-windows-gnu")
+    else()
+        execute_process(COMMAND rustc -vV
+            OUTPUT_VARIABLE RUST_VERSION_INFO
+            COMMAND_ERROR_IS_FATAL ANY)
+        string(REGEX MATCH "host: ([^\r\n]+)" RUST_HOST_MATCH "${RUST_VERSION_INFO}")
+        if(NOT RUST_HOST_MATCH)
+            message(FATAL_ERROR "Cannot determine the Rust host target")
+        endif()
+        set(QUOIN_RUST_TARGET "${CMAKE_MATCH_1}")
+    endif()
+endif()
+# The core's debug diagnostics follow Rust's profile, independently of C++ assertions.
+set(RUST_PROFILE "$<IF:$<CONFIG:Debug>,dev,release>")
+set(RUST_OUTPUT_PROFILE "$<IF:$<CONFIG:Debug>,debug,release>")
+set(RUST_LIB "${RUST_TARGET_DIR}/${QUOIN_RUST_TARGET}/${RUST_OUTPUT_PROFILE}/libquoin_desktop_bridge.a")
 
 file(GLOB_RECURSE RUST_SOURCES CONFIGURE_DEPENDS "${RUST_DIR}/src/*.rs")
 # The bridge links the HLE core by path, so a core file is a dependency of the static library too.
@@ -39,13 +57,13 @@ foreach(locale IN ITEMS en zh ja ko)
         endif()
     endforeach()
 endforeach()
-set(BRIDGE_BUILD_COMMAND "${CMAKE_COMMAND}" -E env "CARGO_TARGET_DIR=${RUST_TARGET_DIR}" cargo build --release --locked --manifest-path "${RUST_DIR}/Cargo.toml")
+set(BRIDGE_BUILD_COMMAND "${CMAKE_COMMAND}" -E env "CARGO_TARGET_DIR=${RUST_TARGET_DIR}" cargo build --target "${QUOIN_RUST_TARGET}" --profile "${RUST_PROFILE}" --locked --manifest-path "${RUST_DIR}/Cargo.toml")
 if(MINGW)
     # Compile the bridge's C dependencies with the same CRT/toolchain as Qt.
     get_filename_component(QUOIN_MINGW_BIN "${CMAKE_CXX_COMPILER}" DIRECTORY)
     set(BRIDGE_BUILD_COMMAND "${CMAKE_COMMAND}" -E env
         "CC=${QUOIN_MINGW_BIN}/gcc.exe" "AR=${QUOIN_MINGW_BIN}/ar.exe" "CARGO_TARGET_DIR=${RUST_TARGET_DIR}"
-        cargo build --release --locked --manifest-path "${RUST_DIR}/Cargo.toml")
+        cargo build --target "${QUOIN_RUST_TARGET}" --profile "${RUST_PROFILE}" --locked --manifest-path "${RUST_DIR}/Cargo.toml")
 endif()
 add_custom_command(
     OUTPUT "${RUST_LIB}"

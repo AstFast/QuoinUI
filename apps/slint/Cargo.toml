@@ -1,0 +1,61 @@
+[package]
+name = "quoin-mobile"
+version = "0.0.2"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+build = "build.rs"
+
+[workspace]
+
+[features]
+default = []
+native-jit = ["quoin/jit"]
+
+# Keep device validation representative of the emulator's optimized execution path,
+# while retaining debug assertions and private device-test metrics in the frontend.
+[profile.dev.package.quoin]
+opt-level = 2
+[profile.dev.package.rynarmic]
+opt-level = 2
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "quoin-mobile"
+path = "src/main.rs"
+
+[dependencies]
+slint = { version = "=1.19.0", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2", "backend-android-activity-06"] }
+quoin = { path = "../../../QuoinHLE", default-features = false }
+quoin-ui-fonts = { path = "../../crates/fonts" }
+quoin-host-audio = { path = "../../crates/audio" }
+serde_json = "1"
+regex = "1"
+png = "0.18.1"
+zip = { version = "9.8.2", default-features = false, features = ["deflate"] }
+
+[build-dependencies]
+slint-build = "=1.19.0"
+
+[package.metadata.android]
+package = "org.quoin.mobile"
+apk_name = "Quoin"
+build_targets = ["aarch64-linux-android"]
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 36
+[package.metadata.android.application]
+label = "Quoin"
+[target.'cfg(target_os = "android")'.dependencies]
+libc = "0.2"
+jni = "0.21"
+i-slint-backend-android-activity = {version="=1.19.0",default-features=false,features=["aa-06"]}
+[target.'cfg(not(target_os = "android"))'.dependencies]
+rfd = { version = "0.15", default-features = false }
+[dev-dependencies]
+tempfile = "3"
+
+[patch.crates-io]
+i-slint-backend-android-activity = {path="vendor/i-slint-backend-android-activity"}

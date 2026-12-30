@@ -1,3 +1,6 @@
+import ja from "./locales/ja.js";
+import ko from "./locales/ko.js";
+import extra from "./locales/extra.js";
 // The page's own copy in every language it can speak.
 //
 // A message is a plain string with `{name}` placeholders; components call `T(key, vars)`. The
@@ -8,9 +11,12 @@
 export const LANGS = [
   { id: "en", label: "English" },
   { id: "zh-CN", label: "简体中文" },
+  { id: "ja", label: "日本語" },
+  { id: "ko", label: "한국어" },
 ];
 
 export const MESSAGES = {
+  ja, ko,
   en: {
     "notice.title": "Release notes",
     "notice.auto": "Show release notes after updates",
@@ -265,7 +271,7 @@ export const MESSAGES = {
     "player.exitFullscreen": "Exit fullscreen",
     "player.settings": "Settings",
     "player.back": "Back to applications",
-    "player.hint": "P pause · F fullscreen · tap or move shows the bar",
+    "player.hint": "Tap or move to show the toolbar",
     "player.text": "Text",
     "update.available": "A newer version is ready.",
     "update.reload": "Reload",
@@ -325,6 +331,8 @@ export const MESSAGES = {
     "settings.langHint": "takes effect immediately",
 
     "lang.auto": "Auto (browser)",
+    "lang.ja": "日本語",
+    "lang.ko": "한국어",
     "lang.en": "English",
     "lang.zh-CN": "简体中文",
 
@@ -777,6 +785,8 @@ export const MESSAGES = {
     "settings.langHint": "立即生效",
 
     "lang.auto": "自动（跟随浏览器）",
+    "lang.ja": "日本語",
+    "lang.ko": "한국어",
     "lang.en": "English",
     "lang.zh-CN": "简体中文",
 
@@ -916,17 +926,24 @@ export const MESSAGES = {
   },
 };
 
+for (const [lang, messages] of Object.entries(extra)) Object.assign(MESSAGES[lang], messages);
+
+function canonicalLanguage(value) {
+  const base = String(value || "").toLowerCase().split(/[-_]/)[0];
+  return base === "zh" ? "zh-CN" : ["en", "ja", "ko"].includes(base) ? base : null;
+}
+
 /** The language id to render: an explicit preference wins; "auto" follows the browser. */
 export function resolveLang(pref) {
-  if (pref && pref !== "auto" && MESSAGES[pref]) return pref;
+  const explicit = canonicalLanguage(pref);
+  if (pref && pref !== "auto" && explicit) return explicit;
   const list =
     (typeof navigator !== "undefined" && navigator.languages && navigator.languages.length
       ? navigator.languages
       : [typeof navigator !== "undefined" ? navigator.language : "en"]) || ["en"];
   for (const raw of list) {
-    const tag = String(raw).toLowerCase();
-    if (tag.startsWith("zh")) return "zh-CN";
-    if (tag.startsWith("en")) return "en";
+    const tag = canonicalLanguage(raw);
+    if (tag) return tag;
   }
   return "en";
 }

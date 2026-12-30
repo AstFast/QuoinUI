@@ -44,3 +44,19 @@ test('privacy is enabled by default; changing modes discards previous records',(
   log.record('error',{message:secret});
   assert(!JSON.stringify(log.snapshot()).includes(secret));
 });
+
+test('debug fault reports survive logging and export only with privacy disabled',()=>{
+  const log=createRuntimeLog(()=>100);
+  const message='instruction fetch from 0x00001000 at 0x00001000 (ARM)\n\nQuoinHLE debug diagnostics v1\n'+'registers '.repeat(700);
+  const base={version:'test',stats:{},settings:{},library:[],status:'ready'};
+  log.record('error',{message});
+  assert.equal(log.snapshot()[0].detail,undefined);
+  log.setPrivacy(false);
+  log.record('error',{message});
+  assert.equal(log.snapshot()[0].detail,message);
+  assert.equal(log.snapshot()[0].code,'guest-instruction-fault');
+  assert.equal(diagnosticReport({...base,logs:log.snapshot(),privacyFiltered:false}).logs[0].detail,message);
+  assert.equal(diagnosticReport({...base,logs:log.snapshot()}).logs[0].detail,undefined);
+  log.record('error',{message:'x'.repeat(20000)});
+  assert.equal(log.snapshot()[1].detail.length,16384);
+});

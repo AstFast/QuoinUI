@@ -63,18 +63,37 @@ function Update-ProjectVersion {
     # excluded from the workspace and keeps its own.
     Replace-CargoVersion (Join-Path $Root 'Cargo.toml') $Version
     Replace-CargoVersion (Join-Path $Root 'apps/web/Cargo.toml') $Version
+    Replace-CargoVersion (Join-Path $Root 'apps/qt/bridge/Cargo.toml') $Version
+    Replace-CargoVersion (Join-Path $Root 'apps/slint/Cargo.toml') $Version
     Replace-CargoVersion (Join-Path $Root 'crates/fonts/Cargo.toml') $Version
     Replace-CargoVersion (Join-Path $Root 'crates/audio/Cargo.toml') $Version
 
     # One lock file per workspace: the front ends' and the excluded Web bundle's.
     Replace-LockVersion (Join-Path $Root 'Cargo.lock') @('quoin', 'quoin-cli', 'quoin-egui', 'quoin_libretro', 'quoin-ui-fonts', 'quoin-host-audio') $Version
     Replace-LockVersion (Join-Path $Root 'apps/web/Cargo.lock') @('quoin', 'quoin_web', 'quoin-ui-fonts') $Version
-    Replace-LockVersion (Join-Path $Root 'apps/qt/bridge/Cargo.lock') @('quoin', 'quoin-host-audio', 'quoin-ui-fonts') $Version
+    Replace-LockVersion (Join-Path $Root 'apps/qt/bridge/Cargo.lock') @('quoin', 'quoin_desktop_bridge', 'quoin-host-audio', 'quoin-ui-fonts') $Version
+    Replace-LockVersion (Join-Path $Root 'apps/slint/Cargo.lock') @('quoin', 'quoin-mobile', 'quoin-host-audio', 'quoin-ui-fonts') $Version
 
     # The Web UI displays the version from package.json, and npm ci verifies the root package
     # entry in its lock file. Keep both in sync without reserializing the dependency lock data.
     Replace-NpmVersion (Join-Path $Root 'apps/web/package.json') $Version
     Replace-NpmVersion (Join-Path $Root 'apps/web/package-lock.json') $Version -LockFile
+
+    # Android requires an increasing build code for upgrades; repeating a version sync
+    # must not increment it again.
+    $gradle = Join-Path $Root 'apps/slint/android/app/build.gradle'
+    if (Test-Path -LiteralPath $gradle) {
+        $text = [System.IO.File]::ReadAllText($gradle)
+        $current = [regex]::Match($text, "versionName\s+'([^']+)'")
+        if ($current.Success -and $current.Groups[1].Value -ne $Version) {
+            $text = [regex]::Replace($text, '(versionCode\s+)(\d+)', {
+                param($match)
+                $match.Groups[1].Value + ([int]$match.Groups[2].Value + 1)
+            })
+        }
+        $text = $text -replace "versionName\s+'[^']+'", ("versionName '" + $Version + "'")
+        Write-Utf8 $gradle $text
+    }
 
     # What RetroArch shows in its core list. It is a plain text field, so nothing
     # else in the build would notice it going stale.

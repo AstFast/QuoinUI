@@ -664,6 +664,7 @@ export function createEngine({ library, translate, download }, platform = global
   /** Hold the guest where it stands. The worker stops stepping and stops producing audio; the page
    *  keeps its canvas, the pack keeps its memory, and a resume continues from the same turn. */
   function setPaused(on) {
+    if (on) releaseAll();
     paused = !!on;
     updateAudioPlayback();
     if (worker) sendToWorker(worker, { type: "pause", paused });

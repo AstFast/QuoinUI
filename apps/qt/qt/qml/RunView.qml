@@ -43,6 +43,7 @@ Rectangle {
     property bool devImeTest: Qt.application.arguments.indexOf("--ime-test") >= 0
     property bool devImeLive: Qt.application.arguments.indexOf("--ime-live") >= 0
     property var heldMods: ({})
+    property var heldKeyCodes: ({})
     property bool pointerHeld: false
     property string lastPointer: ""
     property int pointerEventCount: 0
@@ -70,6 +71,10 @@ Rectangle {
         view.clear()
         gpuView.clear()
     }
+    onActiveFocusChanged: if (!activeFocus) releaseAllKeys()
+    onPausedChanged: if (paused) {
+        releaseAllKeys();imeCancel.stop();preeditWasActive=false;imeInput.text="";imeActive=false;Qt.inputMethod.hide();Qt.callLater(forceActiveFocus)
+    }
     onVisibleChanged: {
         if (visible) {
             lastInput = ""
@@ -79,7 +84,7 @@ Rectangle {
             preeditWasActive = false
             imeCancel.stop()
             imeInput.text = ""
-            heldMods = ({})
+            heldMods = ({}); heldKeyCodes = ({})
             // A session that ended while this view was hidden was cleared without a repaint: an item
             // that is not visible is not asked for a node, so the picture it had would still be there
             // the moment the view is shown again — the previous game, under the new one's title.
@@ -99,7 +104,7 @@ Rectangle {
     // input method taking focus. No key-up arrives then, so the guest would keep the key down (a
     // character walking into a wall) and the next press would be dropped as an already-held key.
     function releaseAllKeys() {
-        heldMods = ({})
+        heldMods = ({}); heldKeyCodes = ({})
         if (pointerHeld) {
             pointerHeld = false
             if (root.bridge && pointerArea.lastGuestX >= 0)
@@ -135,6 +140,7 @@ Rectangle {
     }
 
     function toggleIme() {
+        if (root.paused) return
         if (!imeActive)
             releaseAllKeys()    // the hidden field is about to take the keyboard; see releaseAllKeys
         imeActive = !imeActive
@@ -470,6 +476,7 @@ Rectangle {
             // here would be a second copy of that transform, free to disagree with the picture.
             MouseArea {
                 id: pointerArea
+                enabled: !root.paused
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton
                 cursorShape: Qt.CrossCursor
@@ -526,6 +533,7 @@ Rectangle {
 
             TextInput {
                 id: imeInput
+                enabled: !root.paused
                 x: parent.width / 2
                 y: parent.height / 2
                 width: 1
@@ -718,7 +726,9 @@ Rectangle {
 
     /// Keys the window uses itself: they must not reach the guest, or a shortcut would also type
     /// into the game.
-    function isWindowShortcut(key) {
+    function isWindowShortcut(key, mods) {
+        if (mods & KeyLabels.modifierMask) return false
+        if (root.bridge && root.bridge.hasGameBinding(key, mods)) return false
         if (!root.bridge)
             return key === Qt.Key_Escape || key === Qt.Key_F2 || key === Qt.Key_F12
         return key === root.bridge.shortcutExit || key === root.bridge.shortcutPause
@@ -727,21 +737,24 @@ Rectangle {
 
     focus: true
     Keys.onPressed: (event) => {
-        if (isWindowShortcut(event.key))
+        var identity = event.nativeScanCode > 0 ? "scan:" + event.nativeScanCode : String(event.key)
+        if (heldMods[identity] === undefined && isWindowShortcut(event.key,event.modifiers))
             return
         if (KeyLabels.isModifier(event.key))
             return
+        if (root.paused) {event.accepted=true;return}
         // A held key's repeats come from the keyboard we are typing on: forwarding them keeps the
         // rate the player feels, and the device's own slower schedule is pushed back.
         if (event.isAutoRepeat) {
-            if (root.bridge && heldMods[event.key] !== undefined)
-                root.bridge.keyRepeat(event.key, heldMods[event.key])
+            if (root.bridge && heldMods[identity] !== undefined)
+                root.bridge.keyRepeat(heldKeyCodes[identity], heldMods[identity], event.nativeScanCode)
             event.accepted = true
             return
         }
-        heldMods[event.key] = event.modifiers
+        heldMods[identity] = event.modifiers
+        heldKeyCodes[identity] = event.key
         if (root.bridge)
-            root.bridge.keyEvent(event.key, event.modifiers, true, true)
+            root.bridge.keyEvent(event.key, event.modifiers, true, true, event.nativeScanCode)
         // A character is what the keyboard typed, so Ctrl, Alt and Win all disqualify it; Shift is part
         // of what was typed and stays.
         if (root.bridge && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
@@ -756,23 +769,26 @@ Rectangle {
     }
 
     Keys.onReleased: (event) => {
+        var identity = event.nativeScanCode > 0 ? "scan:" + event.nativeScanCode : String(event.key)
         // A synthetic release in an auto-repeat pair is not the finger coming off the key.
         // Dropping heldMods here would turn the next repeat into an orphan and break the hold.
         if (event.isAutoRepeat) {
             event.accepted = true
             return
         }
-        if (isWindowShortcut(event.key))
+        if (heldMods[identity] === undefined && isWindowShortcut(event.key,event.modifiers))
             return
         if (KeyLabels.isModifier(event.key))
             return
         // The press and its release must resolve to the same binding; the modifiers that count are the
         // ones it went down with, since the player may let go of Ctrl before the letter.
-        var pressedWith = heldMods[event.key]
-        delete heldMods[event.key]
+        var pressedWith = heldMods[identity]
+        var pressedKey = heldKeyCodes[identity]
+        delete heldMods[identity]
+        delete heldKeyCodes[identity]
         if (root.bridge)
-            root.bridge.keyEvent(event.key, pressedWith !== undefined ? pressedWith : event.modifiers,
-                                 false, true)
+            root.bridge.keyEvent(pressedKey !== undefined ? pressedKey : event.key, pressedWith !== undefined ? pressedWith : event.modifiers,
+                                 false, true, event.nativeScanCode)
         event.accepted = true
     }
 

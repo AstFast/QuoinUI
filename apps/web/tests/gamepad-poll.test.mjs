@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {gameInputAllowed} from '../src/ui/player-input.js';
+const source=fs.readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+const start=source.indexOf('    const poll = () => {');
+const end=source.indexOf('\n    };\n    rAF.current',start);
+assert(start>=0&&end>start,'production poll boundary');
+const code=source.slice(start+'    const poll = '.length,end+'\n    }'.length);
+const buttons=source.slice(source.indexOf('const GAMEPAD_BUTTONS ='),source.indexOf('};',source.indexOf('const GAMEPAD_BUTTONS ='))+2);
+function host(){const events=[];const pad={index:0,id:'test',connected:true,buttons:Array.from({length:16},()=>({pressed:false})),axes:[0,0,0,0]};
+ const ref=v=>({current:v});
+ const state={focused:true,hidden:false,pads:[pad],running:true};
+ const ctx={gameInputAllowed,requestAnimationFrame:()=>1,rAF:ref(0),navigator:{getGamepads:()=>state.pads},document:{get hidden(){return state.hidden},hasFocus:()=>state.focused},engine:{isRunning:()=>state.running,press:c=>events.push(['press',c]),release:c=>events.push(['release',c])},viewRef:ref('play'),pausedRef:ref(false),modalOpenRef:ref(false),gamepadCodes:ref(new Set()),gamepadPerPad:ref(new Map()),gamepadStick:ref(new Map()),gamepadSignature:ref(''),gamepadIndexRef:ref('auto'),gamepadStickModeRef:ref('left'),padHapticRef:ref(false),padMapRef:ref({up:1,down:2,left:3,right:4,ok:5,clear:6,soft1:7,soft2:8}),setGamepads:()=>{}};
+ const poll=vm.runInNewContext(buttons+'\n('+code+')',ctx);ctx.poll=poll;return{ctx,state,pad,events,poll};
+}
+test('production poll releases once and never reacquires while blurred or modal',()=>{const h=host();h.pad.buttons[12].pressed=true;h.poll();assert.deepEqual(h.events,[['press',1]]);h.state.focused=false;h.poll();h.poll();assert.deepEqual(h.events,[['press',1],['release',1]]);h.state.focused=true;h.ctx.modalOpenRef.current=true;h.poll();assert.equal(h.events.length,2);h.ctx.modalOpenRef.current=false;h.poll();assert.deepEqual(h.events.at(-1),['press',1]);});
+test('production poll drops navigation/pause holds and resets stick hysteresis',()=>{const h=host();h.pad.axes[0]=0.9;h.poll();assert.deepEqual(h.events,[['press',4]]);h.ctx.pausedRef.current=true;h.poll();h.pad.axes[0]=0.5;h.ctx.pausedRef.current=false;h.poll();assert.deepEqual(h.events,[['press',4],['release',4]]);h.pad.axes[0]=-0.9;h.poll();h.ctx.viewRef.current='library';h.poll();h.poll();assert.deepEqual(h.events.slice(-2),[['press',3],['release',3]]);});
+test('two controllers share one logical owner and disconnect releases the last',()=>{const h=host();const other={...h.pad,index:1,id:'other',buttons:h.pad.buttons.map(b=>({...b}))};h.state.pads.push(other);h.pad.buttons[12].pressed=other.buttons[12].pressed=true;h.poll();h.pad.connected=false;h.poll();assert.deepEqual(h.events,[['press',1]]);other.connected=false;h.poll();assert.deepEqual(h.events,[['press',1],['release',1]]);});

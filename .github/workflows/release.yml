@@ -3,182 +3,156 @@ name: Release Quoin
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build (for example v0.0.1-fixed). Optional when running on that tag.
+        type: string
+        required: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  windows:
-    runs-on: ${{ github.ref_name == 'v0.0.1' && 'ubuntu-latest' || 'windows-latest' }}
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.source.outputs.commit }}
     steps:
-      - name: Download the published Windows package
-        if: github.ref_name == 'v0.0.1'
+      - name: Validate release tag
+        id: version
         shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          mkdir -p release-assets
-          curl --fail --location --retry 3 \
-            'https://github.com/AstFast/QuoinUI/releases/download/v0.0.1/Quoin-0.0.1-Windows-x64.zip' \
-            --output release-assets/Quoin-0.0.1-Windows-x64.zip
+          tag=$INPUT_TAG
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            if [[ -n "$tag" && "$tag" != "$GITHUB_REF_NAME" ]]; then
+              echo "::error::The requested tag differs from the selected tag."
+              exit 1
+            fi
+            tag=$GITHUB_REF_NAME
+          fi
+          num='(0|[1-9][0-9]*)'
+          id='(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
+          if ! [[ "$tag" =~ ^v${num}\.${num}\.${num}(-${id}(\.${id})*)?$ ]]; then
+            echo "::error::Select or enter an existing release tag such as v1.2.3 or v1.2.3-rc.1."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
-      - name: Check out QuoinUI
-        if: github.ref_name != 'v0.0.1'
-        uses: actions/checkout@v4
+      - name: Resolve tagged source
+        id: source
+        uses: actions/checkout@v6
         with:
+          ref: refs/tags/${{ steps.version.outputs.tag }}
+          persist-credentials: false
+
+  windows:
+    needs: prepare
+    env:
+      RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+    runs-on: windows-latest
+    steps:
+      - name: Check out QuoinUI
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
           path: BREW/QuoinUI
 
       - name: Check out QuoinHLE
-        if: github.ref_name != 'v0.0.1'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: AstFast/QuoinHLE
-          ref: main
+          ref: a98f69bacff6ad5c73d3a11d4986d168d4bf13df # Compatible QuoinHLE revision
           path: BREW/QuoinHLE
           submodules: recursive
 
-      - name: Select supported Python for Qt installer
-        if: github.ref_name != 'v0.0.1'
-        uses: actions/setup-python@v5
+      - name: Build Windows desktop
+        uses: ./BREW/QuoinUI/.github/actions/build-windows
         with:
-          python-version: '3.12'
-
-      - name: Install Qt and MinGW
-        if: github.ref_name != 'v0.0.1'
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: 6.12.1
-          host: windows
-          target: desktop
-          arch: win64_mingw
-          tools: tools_mingw,15.1.0
-          setup-python: false
-
-      - name: Install Rust GNU target
-        if: github.ref_name != 'v0.0.1'
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: x86_64-pc-windows-gnu
-
-      - name: Configure MinGW toolchain
-        if: github.ref_name != 'v0.0.1'
-        shell: pwsh
-        run: |
-          $qt = $env:QT_ROOT_DIR
-          if (-not $qt) { throw 'Qt installation did not set QT_ROOT_DIR.' }
-          $qtBase = Split-Path -Parent (Split-Path -Parent $qt)
-          $mingw = Join-Path $qtBase 'Tools\mingw1510_64'
-          if (-not (Test-Path (Join-Path $mingw 'bin\g++.exe'))) { throw "MinGW toolchain not found: $mingw" }
-          "QUOIN_QT_HOME=$qt" >> $env:GITHUB_ENV
-          "QUOIN_MINGW_HOME=$mingw" >> $env:GITHUB_ENV
-          "CARGO_BUILD_TARGET=x86_64-pc-windows-gnu" >> $env:GITHUB_ENV
-
-      - name: Build Windows release
-        if: github.ref_name != 'v0.0.1'
-        working-directory: BREW/QuoinUI
-        shell: pwsh
-        run: .\build.ps1 -Version 0.0.1 -Target x86_64-pc-windows-gnu -NoWeb -Package
+          version: ${{ env.RELEASE_VERSION }}
 
       - name: Package Windows release
-        if: github.ref_name != 'v0.0.1'
         working-directory: BREW/QuoinUI
         shell: pwsh
-        run: .\tools\package-release.ps1 -Version 0.0.1 -Target x86_64-pc-windows-gnu -Platform windows
-
-      - name: Copy compiled Windows package
-        if: github.ref_name != 'v0.0.1'
-        shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
-          Copy-Item 'BREW/QuoinUI/out/release/v0.0.1/Quoin-0.0.1-Windows-x64.zip' 'release-assets/Quoin-0.0.1-Windows-x64.zip'
+          .\tools\package-release.ps1 -Version $env:RELEASE_VERSION -Target x86_64-pc-windows-gnu -Platform windows
 
       - name: Upload Windows package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: windows-release
-          path: release-assets/Quoin-0.0.1-Windows-x64.zip
+          path: BREW/QuoinUI/out/release/v${{ env.RELEASE_VERSION }}/Quoin-${{ env.RELEASE_VERSION }}-Windows-x64.zip
           if-no-files-found: error
 
   web:
+    needs: prepare
+    env:
+      RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out QuoinUI
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
+          ref: ${{ needs.prepare.outputs.sha }}
           path: BREW/QuoinUI
 
       - name: Check out QuoinHLE
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: AstFast/QuoinHLE
-          ref: main
+          ref: a98f69bacff6ad5c73d3a11d4986d168d4bf13df # Compatible QuoinHLE revision
           path: BREW/QuoinHLE
           submodules: recursive
 
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: BREW/QuoinUI/apps/web/package-lock.json
-
-      - name: Install Rust and WebAssembly target
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Sync release version
-        working-directory: BREW/QuoinUI
-        shell: pwsh
-        run: ./build.ps1 -Version 0.0.1 -ConfigureOnly -NoCore -NoWeb -NoQt
-
-      - name: Install WebAssembly tools
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang llvm
-          cargo install wasm-pack --locked
-          cargo install wasm-bindgen-cli --version 0.2.130 --locked
-
-      - name: Install Web dependencies
-        working-directory: BREW/QuoinUI/apps/web
-        run: npm ci
-
       - name: Build Web release
-        working-directory: BREW/QuoinUI/apps/web
-        run: npm run build
+        uses: ./BREW/QuoinUI/.github/actions/build-web
+        with:
+          version: ${{ env.RELEASE_VERSION }}
 
       - name: Package Web release
         working-directory: BREW/QuoinUI
         shell: pwsh
-        run: ./tools/package-release.ps1 -Version 0.0.1 -Platform web
+        run: |
+          ./tools/package-release.ps1 -Version $env:RELEASE_VERSION -Platform web
 
       - name: Upload Web package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: web-release
-          path: BREW/QuoinUI/out/release/v0.0.1/Quoin-0.0.1-Web.zip
+          path: BREW/QuoinUI/out/release/v${{ env.RELEASE_VERSION }}/Quoin-${{ env.RELEASE_VERSION }}-Web.zip
           if-no-files-found: error
 
   publish:
-    needs: [windows, web]
+    needs: [prepare, windows, web]
+    permissions:
+      contents: write
+    concurrency: release-${{ needs.prepare.outputs.tag }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out release notes
-        uses: actions/checkout@v4
-
       - name: Download release packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           path: release-assets
           merge-multiple: true
 
       - name: Write release checksums
-        run: sha256sum release-assets/*.zip > release-assets/SHA256SUMS.txt
+        working-directory: release-assets
+        env:
+          RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          sha256sum "Quoin-$RELEASE_VERSION-Windows-x64.zip" "Quoin-$RELEASE_VERSION-Web.zip" > SHA256SUMS.txt
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: Quoin 0.0.1
-          body_path: docs/releases/v0.0.1.md
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: Quoin ${{ needs.prepare.outputs.version }}
+          target_commitish: ${{ needs.prepare.outputs.sha }}
           files: release-assets/*
           overwrite_files: true
           draft: false

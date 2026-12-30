@@ -1,0 +1,385 @@
+export {PadRegistry} from "components.slint";
+export {PadKey,PadEditorRegistry} from "pad-surface.slint";
+import {PadKey,PadSurface} from "pad-surface.slint";
+import {PadEditor} from "pad-editor.slint";
+import {SessionMenu,GameMenuButton} from "session-menu.slint";
+import {DiagnosticsPage,DiagnosticMetric} from "diagnostics.slint";
+import {CompactVolume} from "compact-volume.slint";
+import "../../../assets/fonts/mobile/NotoSansCJKsc-Regular.otf";
+import {ScrollView} from "std-widgets.slint";
+import {Palette,Metrics,Picker,VBox,HBox,Icon,SlotIcon,Action,IconButton,SlotButton,SectionTitle,Group,SelectRow,ToggleRow,RangeRow,LinkRow,Key,SegmentedBar,InfoRow,RowScroll,RowTouch} from "components.slint";
+export {Game} from "library.slint";
+import {Game,GameRow,GameCard} from "library.slint";
+export component MobileWindow inherits Window {
+    title:"Quoin";preferred-width:420px;preferred-height:860px;min-width:300px;min-height:480px;
+    background:Palette.bg;default-font-family:"Noto Sans CJK SC";
+    in property <bool> native-picker; in property <bool> working;
+    in property <[Game]> games; in property <image> frame;
+    in-out property <bool> run-settings; in-out property <bool> run-diagnostics;
+    in-out property <bool> playing; in-out property <bool> paused; in-out property <bool> preferences;
+    in-out property <int> page: 0; in-out property <int> settings-tab: 0;
+    in-out property <bool> muted; in-out property <bool> privacy: true;
+    in-out property <float> volume: 80; in-out property <int> theme;
+    in-out property <int> platform; in-out property <int> carrier; in-out property <int> color-depth;
+    in-out property <int> device; in-out property <int> resolution; in-out property <int> font-region;
+    in-out property <int> execution-mode; in property<bool> jit-available;
+    in property<int> session-execution;
+    in-out property <int> display-filter; in-out property <bool> smooth; in-out property <bool> integer-scale;
+    in property <int> frame-width:1; in property <int> frame-height:1; in property <float> pixel-ratio:1;
+    in-out property <int> rotation; in-out property <bool> pad-visible: true;
+    in-out property <bool> show-keys: true; in-out property <bool> hud: true;
+    in-out property <bool> pad-haptic: true; in-out property <int> pad-layout;
+    in-out property <float> pad-opacity: 100; in-out property <float> pad-scale: 100;
+    in-out property<float> menu-opacity:75;
+    in-out property<int> language;
+    in property<[string]> font-options:[@tr("内置区域字库")]; in property<[string]> bank-options:[@tr("内置声效库")];
+    in-out property<int> font-selection; in-out property<int> bank-selection;
+    in-out property<string> font-resource; in-out property<string> bank-resource;
+    callback resource-action(int);
+    in-out property <[int]> key-map: [0,1,2,3,4,5,6,7];
+    in-out property <string> query; in-out property <int> sort-order; in-out property <bool> favorites-only;
+    in-out property <bool> selection-mode; in property <int> selected-count; in property <int> application-count;
+    in property <string> monitor; in property <string> runtime-info: @tr("尚未启动会话");
+    in property <string> log-text; in property <string> details;
+    in property<[DiagnosticMetric]> diagnostic-metrics;
+    in property<string> cpu-engine:@tr("解释器");
+    in property<string> jit-detail:@tr("逐条执行 ARM / Thumb 指令");
+    in property<bool> has-session;
+    in property<string> input-summary:"0 / 0 / 0";
+    in property<int> log-count;
+    in-out property <string> import-path; in property <string> status: @tr("就绪"); in property <string> game-title;
+    in-out property <string> confirm-action;
+    in property<image> game-icon;
+    in-out property<bool> session-menu;
+    callback session-action(int);
+    callback navigation-key(string,bool)->bool;
+    callback navigate-back();
+    in property <string> game-config-note;
+    in-out property <bool> game-config-enabled;
+    in-out property <int> game-device; in-out property <int> game-resolution; in-out property <int> game-font;
+    in-out property<int> game-execution;
+    callback save-game-config();
+    callback launch(int); callback refresh(); callback import-game(string); callback key-edge(int,bool,int);
+    callback pause-game(); callback stop-game(); callback save-settings(); callback export-diagnostics();
+    callback backup-library(); callback restore-library(); callback discard-recovery();
+    callback toggle-favorite(int); callback select-game(int); callback select-all(); callback delete-selected();
+    callback export-selected(); callback undo-delete(); callback empty-trash(); callback show-details(int); callback reset-settings();
+    callback clear-logs(); callback map-key(int,int); callback rotate-game(); callback screenshot();
+    callback pointer(int,float,float,float,float); callback host-key(string,bool);
+
+    in-out property<int> library-view:1;
+    in-out property<int> density-mode;
+    property<int> library-columns:max(2,min(5,floor((root.width/1px - 24)/152)));
+    changed density-mode=>{Metrics.comfortable=root.density-mode==1;}
+    property<bool> row-scroll-active:((!root.playing && root.page==1) || (root.playing && root.run-settings)) && !root.pad-editing && !root.session-menu && root.confirm-action=="";
+    changed row-scroll-active=>{RowScroll.active=root.row-scroll-active;}
+    property<bool> choice-scroll-active:root.confirm-action=="choice" && !root.pad-editing;
+    changed choice-scroll-active=>{RowScroll.choosing=root.choice-scroll-active;if root.choice-scroll-active{RowScroll.choice-position=0px;}}
+    changed settings-tab=>{RowScroll.position=0px;}
+    in property<[bool]> key-states;
+    in-out property<bool> custom-pad;
+    in-out property<string> pad-config;
+    in-out property<bool> pad-editing;
+    in-out property<int> pad-panel;
+    in-out property<string> pad-error;
+    in-out property<bool> pad-snap:true;
+    out property<bool> landscape:root.width>root.height;
+    in property<[PadKey]> pad-buttons;
+    in-out property<int> pad-selected;
+    in-out property<int> pad-orientation;
+    in-out property<float> selected-scale:100;
+    in-out property<float> selected-alpha:80;
+    in-out property<bool> selected-shown:true;
+    callback pad-action(int,int);
+    callback pad-reposition(int,float,float,bool);
+    callback pad-adjust(float,float,bool);
+    callback pad-edit-pointer(int,float,float);
+
+
+    in-out property<string> choice-return;property<int> choice-id;property<string> choice-title;property<[string]> choice-options;property<int> choice-index;
+    changed theme=>{Palette.theme=root.theme;}
+    changed playing=>{if root.playing{keyboard.focus();}}
+    property<bool> picker-requested:Picker.requested;
+    changed picker-requested=>{if root.picker-requested{root.choice-return=root.confirm-action=="details" ? "details" : "";root.choice-id=Picker.setting;root.choice-title=Picker.title;root.choice-options=Picker.options;root.choice-index=Picker.index;root.confirm-action="choice";Picker.requested=false;}}
+
+    function choose(value:int){
+        if root.choice-id==1{root.device=value;}if root.choice-id==2{root.platform=value;}if root.choice-id==3{root.carrier=value;}if root.choice-id==4{root.color-depth=value;}
+        if root.choice-id==5{root.display-filter=value;}if root.choice-id==6{root.resolution=value;}if root.choice-id==7{root.font-region=value;}if root.choice-id==8{root.theme=value;}if root.choice-id==10{root.density-mode=value;}if root.choice-id==9{root.pad-layout=value;}
+        if root.choice-id==11{root.execution-mode=value;}if root.choice-id==33{root.game-execution=value;}
+        if root.choice-id==14{root.language=value;}if root.choice-id==12{root.font-selection=value;}if root.choice-id==13{root.bank-selection=value;}
+        if root.choice-id==30{root.game-device=value;}if root.choice-id==31{root.game-resolution=value;}if root.choice-id==32{root.game-font=value;}
+        if root.choice-id==40{root.sort-order=value;}if root.choice-id>=100{root.map-key(root.choice-id - 100,value);}
+        if root.choice-id<30{root.save-settings();}root.confirm-action=root.choice-return;
+    }
+    forward-focus:keyboard;
+    keyboard := FocusScope {
+        width:parent.width;height:parent.height;
+        key-pressed(event)=>{if root.navigation-key(event.text,true){accept}else if root.playing && !root.session-menu && !root.pad-editing && !root.run-settings && !root.run-diagnostics && root.confirm-action==""{root.host-key(event.text,true);accept}else{reject}}
+        key-released(event)=>{if root.navigation-key(event.text,false){accept}else if root.playing && !root.run-settings && !root.run-diagnostics{root.host-key(event.text,false);accept}else{reject}}
+        VBox {x:0px;y:0px;width:parent.width;height:parent.height;padding-top:root.safe-area-insets.top + (root.playing && !root.run-settings && !root.run-diagnostics ? 6px : 8px);padding-bottom:root.safe-area-insets.bottom + 8px;padding-left:root.playing && !root.run-settings && !root.run-diagnostics ? 8px : 12px;padding-right:self.padding-left;spacing:8px;
+            if !root.playing || root.run-settings || root.run-diagnostics: HBox {height:44px;spacing:8px;
+                if !root.playing: Rectangle {width:24px;Image {source:@image-url("../../../assets/app-icon.png");width:24px;height:24px;y:(parent.height - self.height)/2;image-fit:contain;}}
+                if root.playing: IconButton {icon:"back";width:40px;height:40px;clicked=>{root.navigate-back();}}
+                VBox {alignment:center;spacing:2px;min-width:0px;
+                    Text {text:root.playing ? root.run-settings ? @tr("运行设置") : @tr("会话诊断") : root.page==0 ? @tr("游戏库") : root.page==1 ? @tr("设置") : @tr("诊断");color:Palette.text;font-size:18px;font-weight:700;overflow:elide;vertical-stretch:0;}
+                    Text {text:root.playing ? root.paused ? @tr("已暂停") : @tr("运行中") : root.page==0 ? root.query!="" || root.favorites-only ? @tr("筛选 {0} / {1}", root.games.length, root.application-count) : @tr("{0} 款应用 · 本地库", root.application-count) : root.page==1 ? @tr("运行、操控与数据") : @tr("会话与运行记录");color:Palette.subtle;font-size:9px;vertical-stretch:0;}
+                }
+                if !root.playing && root.page==0: Action {text:@tr("导入游戏");icon:"import";width:100px;height:44px;primary:true;blocked:root.working;clicked=>{root.import-game(root.import-path);}}
+            }
+            if !root.playing && root.page==0: VBox {spacing:8px;
+                Rectangle {height:40px;border-radius:10px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+                    Icon {x:12px;y:10px;width:20px;height:20px;name:"search";tint:Palette.subtle;}
+                    if root.query=="": Text {x:44px;y:0px;height:parent.height;text:@tr("搜索应用名称");color:Palette.subtle;font-size:13px;vertical-alignment:center;}
+                    TextInput {x:44px;y:0px;width:parent.width - 84px;height:parent.height;text<=>root.query;single-line:true;color:Palette.text;font-size:13px;vertical-alignment:center;selection-background-color:Palette.accent;selection-foreground-color:Palette.ink;}
+                    if root.query!="": IconButton {x:parent.width - 42px;y:1px;icon:"close";clicked=>{root.query="";}}
+                }
+                HBox {height:40px;spacing:6px;
+                    Rectangle {width:112px;height:36px;border-radius:10px;background:Palette.panel;
+                        HBox {padding:3px;spacing:2px;
+                            for label[index] in [@tr("全部"),@tr("收藏")]: Rectangle {border-radius:8px;background:root.favorites-only==(index==1) ? Palette.raised : transparent;Text {text:label;color:root.favorites-only==(index==1) ? Palette.text : Palette.subtle;font-size:12px;horizontal-alignment:center;vertical-alignment:center;}TouchArea {clicked=>{root.favorites-only=index==1;}}}
+                        }
+                    }
+                    Rectangle {horizontal-stretch:1;}
+                    IconButton {width:36px;height:36px;icon:root.library-view==0 ? "list" : "grid";clicked=>{root.library-view=1 - root.library-view;root.save-settings();}}
+                    IconButton {width:36px;height:40px;icon:"refresh";blocked:root.working;clicked=>{root.refresh();}}
+                    IconButton {width:36px;height:36px;icon:"sort";clicked=>{Picker.open(40,@tr("排列方式"),[@tr("按名称排序"),@tr("最近游玩优先"),@tr("收藏优先")],root.sort-order);}}
+                    IconButton {width:36px;height:36px;icon:root.selection-mode ? "check" : "more";active:root.selection-mode;clicked=>{root.selection-mode=!root.selection-mode;}}
+                }
+                if root.selection-mode: Rectangle {height:86px;border-radius:14px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+                    VBox {padding:8px;spacing:4px;
+                        HBox {height:22px;Text {text:@tr("已选择 {0} 项", root.selected-count);color:Palette.accent;font-size:11px;vertical-alignment:center;}Text {text:@tr("全选");color:Palette.muted;font-size:11px;horizontal-alignment:right;vertical-alignment:center;TouchArea {clicked=>{root.select-all();}}}}
+                        HBox {height:44px;spacing:8px;
+                            Action {text:@tr("导出");icon:"download";blocked:root.working || root.selected-count==0;clicked=>{root.export-selected();}}
+                            Action {text:@tr("移除");icon:"trash";danger:true;blocked:root.working || root.selected-count==0;clicked=>{root.confirm-action="delete";}}
+                            Action {text:@tr("撤销");blocked:root.working;clicked=>{root.undo-delete();}}
+                        }
+                    }
+                }
+                ScrollView {VBox {spacing:6px;padding-bottom:4px;
+                    if root.library-view==0: VBox {spacing:8px;
+                        for row in ceil(root.games.length/root.library-columns): HBox {spacing:8px;
+                            for col in root.library-columns: Rectangle {height:Metrics.library-card;
+                                if row*root.library-columns+col<root.games.length: GameCard {
+                                    width:parent.width;height:parent.height;game:root.games[row*root.library-columns+col];selecting:root.selection-mode;
+                                    launch=>{root.launch(row*root.library-columns+col);}details=>{root.show-details(row*root.library-columns+col);root.confirm-action="details";}
+                                    favorite=>{root.toggle-favorite(row*root.library-columns+col);}select=>{root.select-game(row*root.library-columns+col);}
+                                }
+                            }
+                        }
+                    }
+                    if root.library-view==1: VBox {spacing:6px;
+                        for game[index] in root.games: GameRow {
+                            game:game;selecting:root.selection-mode;
+                            launch=>{root.launch(index);}details=>{root.show-details(index);root.confirm-action="details";}
+                            favorite=>{root.toggle-favorite(index);}select=>{root.select-game(index);}
+                        }
+                    }
+                    if root.games.length==0: Rectangle {height:210px;
+                        VBox {alignment:center;spacing:10px;
+                            Rectangle {height:56px;Rectangle {width:52px;height:52px;x:(parent.width - self.width)/2;y:0px;border-radius:14px;background:Palette.panel;border-width:1px;border-color:Palette.line;Icon {x:13px;y:13px;name:root.query!="" ? "search" : root.favorites-only ? "star" : "gamepad";width:26px;height:26px;tint:Palette.accent;}}}
+                            Text {text:root.query!="" ? @tr("没有匹配的应用") : root.favorites-only ? @tr("收藏你喜欢的游戏") : @tr("从第一款游戏开始");color:Palette.text;font-size:17px;font-weight:600;horizontal-alignment:center;vertical-stretch:0;}
+                            Text {text:root.query!="" ? @tr("换一个名称试试") : root.favorites-only ? @tr("在应用卡片上点亮星标，即可快速找到它。") : @tr("导入完整游戏包，资源与存档会一起管理。");color:Palette.muted;font-size:12px;horizontal-alignment:center;wrap:word-wrap;vertical-stretch:0;}
+                            if root.query=="" && !root.favorites-only: Action {text:@tr("导入游戏");icon:"import";primary:true;preferred-width:160px;horizontal-stretch:0;blocked:root.working;clicked=>{root.import-game(root.import-path);}}
+                            Text {text:@tr("ZIP 多选 / 完整文件夹");color:Palette.subtle;font-size:9px;letter-spacing:0.5px;horizontal-alignment:center;vertical-stretch:0;}
+                        }
+                    }
+                }}
+                if !root.native-picker: Rectangle {height:44px;background:Palette.panel;border-radius:10px;TextInput {x:12px;width:parent.width - 24px;height:parent.height;text<=>root.import-path;single-line:true;color:Palette.text;font-size:12px;vertical-alignment:center;}}
+            }
+            if (!root.playing && root.page==1) || (root.playing && root.run-settings): VBox {spacing:8px;
+                SegmentedBar {labels:[@tr("运行"),@tr("显示"),@tr("操控"),@tr("维护")];current:root.settings-tab;activated(i)=>{root.settings-tab=i;}}
+                ScrollView {mouse-drag-pan-enabled:true;horizontal-scrollbar-policy:ScrollBarPolicy.always-off;
+                    content-y<=>RowScroll.position;
+                    changed content-height=>{RowScroll.content=self.content-height;}
+                    changed visible-height=>{RowScroll.extent=self.visible-height;}
+                    VBox {spacing:8px;padding-bottom:8px;
+                    if root.settings-tab==0: VBox {spacing:10px;
+                        Group {
+                            SelectRow {label:@tr("CPU 执行方式");setting-id:11;options:root.jit-available ? [@tr("解释器（兼容优先）"),@tr("原生 JIT（实验性）")] : [@tr("解释器（此构建未包含 JIT）")];index:root.execution-mode;}
+                            InfoRow {label:root.has-session ? @tr("实际引擎") : @tr("执行状态");value:root.has-session ? root.cpu-engine : @tr("等待启动");hint:@tr("下次启动生效 · 当前会话不更换后端");}
+                        }
+                        SectionTitle {text:@tr("设备与兼容性");}
+                        Group {
+                            SelectRow {label:@tr("机型配置");setting-id:1;options:[@tr("标准机型"),"KDDI W53S","KTF KP2100","KDDI W61S","KDDI W42S"];index:root.device;}
+                            SelectRow {label:@tr("BREW 平台");setting-id:2;options:[@tr("按机型自动"),"Classic 1.1","Classic 1.2.3","Classic 2.0","Classic 3.1.2","Classic 4.0.2","MP 7.12.5"];index:root.platform;}
+                            SelectRow {label:@tr("运营商接口");setting-id:3;options:[@tr("按机型自动"),@tr("通用"),"KDDI","KTF","Zeebo"];index:root.carrier;}
+                            SelectRow {label:@tr("报告色深");setting-id:4;options:[@tr("跟随机型"),@tr("16 位"),@tr("32 位"),@tr("8 位")];index:root.color-depth;}
+                            SelectRow {label:@tr("游戏分辨率");setting-id:6;options:[@tr("自动识别"),"240 × 320","320 × 240","240 × 400","176 × 220"];index:root.resolution;}
+                        }
+                        Text {text:@tr("下次启动生效；应用详情可单独覆盖执行方式、机型、分辨率与字库。JIT 异常时可切回解释器。");color:Palette.subtle;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
+                        SectionTitle {text:@tr("音频");}
+                        Group {
+                            CompactVolume {value<=>root.volume;muted<=>root.muted;volume-changed=>{root.save-settings();}mute-changed=>{root.save-settings();}}
+                            SelectRow {label:@tr("MIDI 声效库");setting-id:13;options:root.bank-options;index:root.bank-selection;hint:@tr("下次启动生效");}
+                            LinkRow {label:@tr("导入声效库");hint:@tr("SF2 · 单文件最多 128 MiB");icon:"import";blocked:root.working;clicked=>{root.resource-action(3);}}
+                            if root.bank-selection>0: LinkRow {label:@tr("移除所选声效库");icon:"trash";danger:true;blocked:root.working;clicked=>{root.confirm-action="remove-bank";}}
+                        }
+                        SectionTitle {text:@tr("游戏字体");}
+                        Group {
+                            SelectRow {label:@tr("内置字库");setting-id:7;options:[@tr("跟随机型"),@tr("中文"),@tr("英文"),@tr("日语"),@tr("韩语")];index:root.font-region;}
+                            SelectRow {label:@tr("普通字体来源");setting-id:12;options:root.font-options;index:root.font-selection;}
+                            LinkRow {label:@tr("导入字体");hint:@tr("BBF / TTF / OTF / TTC · 最多 32 MiB");icon:"import";blocked:root.working;clicked=>{root.resource-action(2);}}
+                            if root.font-selection>0: LinkRow {label:@tr("移除所选字体");icon:"trash";danger:true;blocked:root.working;clicked=>{root.confirm-action="remove-font";}}
+                        }
+                        Text {text:@tr("自定义字体覆盖普通字形，加粗与大号保留内置字库。选择在下次启动生效。");color:Palette.subtle;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
+                    }
+                    if root.settings-tab==1: VBox {spacing:8px;
+                        Group {SelectRow {label:@tr("界面语言");setting-id:14;options:[@tr("跟随系统"),"简体中文","English","日本語","한국어"];index:root.language;}}
+                        Group {RangeRow {label:@tr("悬浮菜单不透明度");minimum:0;maximum:100;value<=>root.menu-opacity;changed=>{root.save-settings();}}}
+                        SectionTitle {text:@tr("画面");}
+                        Group {
+                            SelectRow {label:@tr("画面滤镜");setting-id:5;options:[@tr("原始画面"),@tr("鲜明"),@tr("柔和"),@tr("灰阶"),@tr("夜间")];index:root.display-filter;}
+                            ToggleRow {label:@tr("平滑缩放");hint:@tr("关闭以保留清晰的像素边缘");checked<=>root.smooth;changed=>{root.save-settings();}}
+                            ToggleRow {label:@tr("整数倍缩放");hint:@tr("以设备物理像素对齐放大倍率");checked<=>root.integer-scale;changed=>{root.save-settings();}}
+                            ToggleRow {label:@tr("性能叠层");checked<=>root.hud;changed=>{root.save-settings();}}
+                        }
+                        SectionTitle {text:@tr("外观");}
+                        Group {SelectRow {label:@tr("界面主题");setting-id:8;options:[@tr("曜石 · 现代"),@tr("琥珀 · 复古"),@tr("冬日 · 圣诞")];index:root.theme;}SelectRow {label:@tr("界面密度");setting-id:10;options:[@tr("紧凑 · 更多内容"),@tr("舒适 · 大触点")];index:root.density-mode;}}
+                    }
+                    if root.settings-tab==2: VBox {spacing:8px;
+                        SectionTitle {text:@tr("触屏控制器");}
+                        Group {
+                            ToggleRow {label:@tr("显示触屏键盘");checked<=>root.pad-visible;changed=>{root.save-settings();}}
+                            LinkRow {label:@tr("按键自定义");hint:@tr("拖动、微调与隐藏，分别保存横竖屏");icon:"gamepad";blocked:root.working;clicked=>{root.pad-action(0,0);}}
+                            ToggleRow {label:@tr("使用自由布局");hint:@tr("关闭后使用下方固定键盘");checked<=>root.custom-pad;changed=>{root.save-settings();}}
+                            if !root.custom-pad: SelectRow {label:@tr("固定键盘布局");setting-id:9;options:[@tr("完整手机键盘"),@tr("方向与操作键"),@tr("左手数字区")];index:root.pad-layout;}
+                            if !root.custom-pad: RangeRow {label:@tr("按键尺寸");minimum:80;maximum:130;value<=>root.pad-scale;changed=>{root.save-settings();}}
+                            if !root.custom-pad: RangeRow {label:@tr("按键不透明度");minimum:40;maximum:100;value<=>root.pad-opacity;changed=>{root.save-settings();}}
+                            ToggleRow {label:@tr("触觉反馈");checked<=>root.pad-haptic;changed=>{root.save-settings();}}
+                            ToggleRow {label:@tr("按键监视");hint:@tr("查看实际发送给游戏的按键");checked<=>root.show-keys;changed=>{root.save-settings();}}
+                        }
+                        SectionTitle {text:@tr("核心按键映射");}
+                        VBox {spacing:6px;for row in 4: HBox {spacing:6px;for col in 2: Rectangle {
+                            property<int> slot:row*2+col;
+                            height:Metrics.comfortable ? 52px : 44px;border-radius:10px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+                            HBox {padding-left:12px;padding-right:12px;spacing:6px;
+                                Text {text:[@tr("上"),@tr("下"),@tr("左"),@tr("右"),@tr("确认"),@tr("清除"),@tr("左软键"),@tr("右软键")][row*2+col];color:Palette.text;font-size:12px;vertical-alignment:center;}
+                                Text {text:["↑","↓","←","→","OK","CLR","L","R","2","4","6","8","5","0","*","#"][root.key-map[row*2+col]];color:Palette.accent;font-size:13px;font-weight:600;vertical-alignment:center;horizontal-alignment:right;}
+                            }
+                            RowTouch {activated=>{Picker.open(100+parent.slot,[@tr("上"),@tr("下"),@tr("左"),@tr("右"),@tr("确认"),@tr("清除"),@tr("左软键"),@tr("右软键")][parent.slot],["↑","↓","←","→","OK","CLR","L","R","2","4","6","8","5","0","*","#"],root.key-map[parent.slot]);}}
+                        }}}
+                    }
+                    if root.settings-tab==3: VBox {spacing:8px;
+                        SectionTitle {text:@tr("隐私");}
+                        Group {ToggleRow {label:@tr("过滤隐私详情");hint:@tr("过滤路径、网络信息与宿主地址，保留客体故障信息");checked<=>root.privacy;changed=>{if !root.privacy{root.privacy=true;root.confirm-action="privacy";}else{root.save-settings();}}}}
+                        SectionTitle {text:@tr("备份与恢复");}
+                        Group {
+                            LinkRow {label:@tr("导出完整备份");hint:@tr("游戏、资源和存档");icon:"download";blocked:root.working || root.playing;clicked=>{root.backup-library();}}
+                            if root.native-picker: LinkRow {label:@tr("恢复游戏库");hint:@tr("从完整备份中恢复，保留旧库副本");icon:"folder";blocked:root.working || root.playing;clicked=>{root.confirm-action="restore";}}
+                            LinkRow {label:@tr("清理恢复副本");icon:"trash";blocked:root.working;clicked=>{root.confirm-action="discard";}}
+                        }
+                        SectionTitle {text:@tr("应用回收区");}
+                        Group {
+                            LinkRow {label:@tr("撤销最近一次移除");icon:"refresh";blocked:root.working;clicked=>{root.undo-delete();}}
+                            LinkRow {label:@tr("清空回收区");hint:@tr("永久删除已移除应用与存档");icon:"trash";danger:true;blocked:root.working;clicked=>{root.confirm-action="empty-trash";}}
+                        }
+                        SectionTitle {text:@tr("基本设置");}
+                        Group {LinkRow {label:@tr("重置所有设置");hint:@tr("保留游戏、存档与收藏");icon:"refresh";clicked=>{root.confirm-action="reset";}}}
+                        Text {text:@tr("卸载应用前，请先导出需要保留的数据。");color:Palette.subtle;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
+                    }
+                }}
+            }
+            if (!root.playing && root.page==2) || (root.playing && root.run-diagnostics): DiagnosticsPage {
+                metrics:root.diagnostic-metrics;playing:root.playing;paused:root.paused;has-session:root.has-session;
+                engine:root.cpu-engine;jit-detail:root.jit-detail;privacy:root.privacy;working:root.working;log-text:root.log-text;log-count:root.log-count;
+                input-summary:root.input-summary;monitor:root.monitor;
+                export=>{root.export-diagnostics();}clear=>{root.clear-logs();}
+                privacy-settings=>{root.settings-tab=3;if root.playing{root.run-diagnostics=false;root.run-settings=true;}else{root.page=1;}}
+            }
+            if root.playing && !root.run-settings && !root.run-diagnostics: VBox {spacing:12px;
+                viewport := Rectangle {
+                    property<float> fit-scale:min(self.width/1px/(mod(root.rotation,2)==1 ? root.frame-height : root.frame-width),self.height/1px/(mod(root.rotation,2)==1 ? root.frame-width : root.frame-height));
+                    property<float> draw-scale:root.integer-scale && self.fit-scale*root.pixel-ratio>=1 ? floor(self.fit-scale*root.pixel-ratio)/root.pixel-ratio : self.fit-scale;
+                    background:#03060a;border-radius:16px;border-width:1px;border-color:Palette.line;vertical-stretch:1;clip:true;
+                    Image {source:root.frame;image-fit:contain;image-rendering:root.smooth ? ImageRendering.smooth : ImageRendering.pixelated;
+                        width:root.frame-width*viewport.draw-scale*1px;height:root.frame-height*viewport.draw-scale*1px;x:(parent.width - self.width)/2;y:(parent.height - self.height)/2;
+                        transform-rotation:root.rotation*90deg;transform-origin:{x:self.width/2,y:self.height/2};
+                    }
+                    canvas-touch := TouchArea {enabled:!root.paused && !root.session-menu;
+                        pointer-event(e)=>{if e.kind==PointerEventKind.down{root.pointer(0,self.mouse-x/1px,self.mouse-y/1px,self.width/1px,self.height/1px);}if e.kind==PointerEventKind.up || e.kind==PointerEventKind.cancel{root.pointer(2,self.mouse-x/1px,self.mouse-y/1px,self.width/1px,self.height/1px);}}
+                        moved=>{if self.pressed{root.pointer(1,self.mouse-x/1px,self.mouse-y/1px,self.width/1px,self.height/1px);}}
+                    }
+                    if root.hud: Rectangle {x:64px;y:8px;width:parent.width - 72px;height:58px;border-radius:9px;background:#0b111ce6;Text {x:10px;y:7px;width:parent.width - 20px;height:parent.height - 14px;text:root.runtime-info;color:Palette.muted;font-size:9px;wrap:word-wrap;}}
+                    if root.paused: Rectangle {width:190px;height:38px;x:(parent.width - self.width)/2;y:(parent.height - self.height)/2;border-radius:19px;background:#0b111ce6;border-width:1px;border-color:Palette.line;Text {text:@tr("已暂停 · 在菜单中继续");color:Palette.accent;font-size:13px;horizontal-alignment:center;vertical-alignment:center;}}
+                    if root.custom-pad && root.pad-visible: PadSurface {width:parent.width;height:parent.height;keys:root.pad-buttons;key-states:root.key-states;active:!root.paused && !root.session-menu;edge(c,d,f)=>{root.key-edge(c,d,f);}}
+                    GameMenuButton {x:12px;y:8px;opacity:root.menu-opacity/100;clicked=>{root.session-action(0);}}
+                }
+                if root.show-keys: HBox {height:16px;Text {text:"INPUT";color:Palette.subtle;font-size:8px;letter-spacing:1px;}Text {text:root.monitor=="" ? "—" : root.monitor;color:Palette.accent;font-size:10px;horizontal-alignment:right;}}
+                if root.pad-visible && !root.custom-pad: pad-control := HBox {
+                    height:194px*root.pad-scale/100;spacing:12px;opacity:root.pad-opacity/100;
+                    if root.pad-layout==2: VBox {spacing:6px;for row in 4: HBox {spacing:6px;for col in 3: Key {text:row==3 ? col==0 ? "*" : col==1 ? "0" : "#" : "\{row*3+col+1}";code:row==3 ? col==0 ? 57387 : col==1 ? 57377 : 57388 : 57378+row*3+col;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}}}
+                    VBox {spacing:6px;
+                        HBox {spacing:6px;Key {text:"L";code:57398;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}Key {text:"R";code:57399;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}}
+                        HBox {Rectangle{}Key {icon:"arrow-up";code:57393;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}Rectangle{}}
+                        HBox {spacing:6px;Key {icon:"arrow-left";code:57395;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}Key {text:"OK";primary:true;code:57397;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}Key {icon:"arrow-right";code:57396;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}}
+                        HBox {spacing:6px;Key {text:"CLR";code:57392;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}Key {icon:"arrow-down";code:57394;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}Rectangle{}}
+                    }
+                    if root.pad-layout==0: VBox {spacing:6px;for row in 4: HBox {spacing:6px;for col in 3: Key {text:row==3 ? col==0 ? "*" : col==1 ? "0" : "#" : "\{row*3+col+1}";caption:row==3 ? "" : ["","ABC","DEF","GHI","JKL","MNO","PQRS","TUV","WXYZ"][row*3+col];code:row==3 ? col==0 ? 57387 : col==1 ? 57377 : 57388 : 57378+row*3+col;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}}}
+                }
+            }
+            if !root.playing || root.run-settings || root.run-diagnostics: HBox {height:16px;spacing:6px;
+                if root.working: Rectangle {width:4px;Rectangle {width:4px;height:4px;x:0px;y:(parent.height - self.height)/2;border-radius:2px;background:Palette.accent;}}
+                Text {text:root.working ? @tr("正在处理，请稍候…") : root.status;color:Palette.subtle;font-size:9px;overflow:elide;vertical-alignment:center;}
+            }
+            if !root.playing: Rectangle {height:52px;border-radius:14px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+                HBox {padding:4px;spacing:4px;for label[index] in [@tr("游戏库"),@tr("设置"),@tr("诊断")]: Rectangle {horizontal-stretch:1;border-radius:15px;background:root.page==index ? Palette.raised : transparent;
+                    VBox {alignment:center;spacing:3px;Rectangle {height:18px;Icon {name:["grid","settings","pulse"][index];width:18px;height:18px;x:(parent.width - self.width)/2;y:0px;tint:root.page==index ? Palette.accent : Palette.subtle;}}Text {text:label;color:root.page==index ? Palette.text : Palette.subtle;font-size:10px;font-weight:root.page==index ? 600 : 400;horizontal-alignment:center;vertical-stretch:0;}}
+                    TouchArea {clicked=>{root.page=index;}}
+                }}
+            }
+        }
+        if root.playing: SessionMenu {
+            width:parent.width;height:parent.height;open:root.session-menu;paused:root.paused;
+            game-title:root.game-title;game-icon:root.game-icon;rotation:root.rotation;
+            pad-visible<=>root.pad-visible;muted<=>root.muted;hud<=>root.hud;monitor<=>root.show-keys;volume<=>root.volume;
+            safe-top:root.safe-area-insets.top;safe-bottom:root.safe-area-insets.bottom;
+            action(a)=>{root.session-action(a);}
+        }
+        if root.confirm-action!="": Rectangle {width:parent.width;height:parent.height;background:#0009;
+            TouchArea {clicked=>{root.confirm-action="";}}
+            Rectangle {x:12px;y:parent.height - self.height - 12px - root.safe-area-insets.bottom;width:parent.width - 24px;
+                height:min(parent.height - root.safe-area-insets.top - root.safe-area-insets.bottom - 40px,root.confirm-action=="details" ? 640px : root.confirm-action=="choice" ? min(580px,root.choice-options.length*52px+112px) : 244px);
+                border-radius:14px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+                TouchArea{}
+                VBox {padding:12px;spacing:8px;
+                    Rectangle {height:3px;Rectangle {width:32px;height:3px;x:(parent.width - self.width)/2;y:0px;border-radius:2px;background:Palette.subtle;}}
+                    HBox {height:44px;Text {text:root.confirm-action=="details" ? @tr("应用详情") : root.confirm-action=="choice" ? root.choice-title : root.confirm-action=="exit" ? @tr("退出游戏？") : root.confirm-action=="restore" ? @tr("恢复游戏库？") : root.confirm-action=="privacy" ? @tr("关闭隐私过滤？") : root.confirm-action=="delete" ? @tr("移除所选应用？") : root.confirm-action=="remove-font" || root.confirm-action=="remove-bank" ? @tr("移除所选资源？") : root.confirm-action=="reset" ? @tr("重置基本设置？") : @tr("确认清理？");color:Palette.text;font-size:16px;font-weight:600;vertical-alignment:center;}IconButton {width:44px;height:44px;icon:"close";clicked=>{root.confirm-action="";}}}
+                    if root.confirm-action=="choice": ScrollView {mouse-drag-pan-enabled:true;horizontal-scrollbar-policy:ScrollBarPolicy.always-off;
+                        content-y<=>RowScroll.choice-position;changed content-height=>{RowScroll.choice-content=self.content-height;}changed visible-height=>{RowScroll.choice-extent=self.visible-height;}
+                        VBox {for option[index] in root.choice-options: Rectangle {height:52px;border-radius:10px;background:root.choice-index==index ? Palette.raised : transparent;
+                        HBox {padding-left:12px;padding-right:12px;Text {text:option;color:root.choice-index==index ? Palette.accent : Palette.text;font-size:14px;vertical-alignment:center;}if root.choice-index==index: SlotIcon {name:"check";size:18px;tint:Palette.accent;}}
+                        RowTouch {channel:1;activated=>{root.choose(index);}}
+                    }}}
+                    if root.confirm-action!="choice": ScrollView {VBox {spacing:14px;
+                        Text {text:root.confirm-action=="details" ? root.details : root.confirm-action=="exit" ? @tr("请先在游戏内保存。未保存的运行进度不会保留。") : root.confirm-action=="restore" ? @tr("将用备份替换当前游戏库和存档。原库会保留为恢复副本，请先备份重要数据。") : root.confirm-action=="privacy" ? @tr("错误详情可能包含游戏名称与路径。关闭后，分享日志前请先检查内容。") : root.confirm-action=="delete" ? @tr("所选应用及存档会移入回收区，可以撤销最近一次移除。共享目录中的应用需要一并选择。") : root.confirm-action=="remove-font" || root.confirm-action=="remove-bank" ? @tr("仅删除应用私有库中的这份资源，并恢复内置选择。原始文件和游戏存档不变，当前会话保留已经加载的资源。") : root.confirm-action=="reset" ? @tr("恢复音量、显示、主题与按键的默认设置。游戏、存档和收藏都会保留。") : @tr("此操作会永久清理旧副本或回收区，当前游戏库不变。");color:Palette.muted;font-size:12px;wrap:word-wrap;vertical-stretch:0;}
+                        if root.confirm-action=="details": VBox {spacing:12px;
+                            Group {ToggleRow {label:@tr("使用独立配置");checked<=>root.game-config-enabled;}}
+                            if root.game-config-enabled: Group {
+                                SelectRow {label:@tr("机型");setting-id:30;options:[@tr("标准机型"),"KDDI W53S","KTF KP2100","KDDI W61S","KDDI W42S"];index:root.game-device;}
+                                SelectRow {label:@tr("分辨率");setting-id:31;options:[@tr("自动识别"),"240 × 320","320 × 240","240 × 400","176 × 220"];index:root.game-resolution;}
+                                SelectRow {label:@tr("字库");setting-id:32;options:[@tr("跟随机型"),@tr("中文"),@tr("英文"),@tr("日语"),@tr("韩语")];index:root.game-font;}
+                                SelectRow {label:@tr("执行方式");setting-id:33;options:root.jit-available ? [@tr("跟随全局设置"),@tr("解释器"),@tr("原生 JIT（实验性）")] : [@tr("跟随全局设置"),@tr("解释器")];index:root.game-execution;}
+                            }
+                            Action {text:@tr("保存应用配置");icon:"check";primary:true;clicked=>{root.save-game-config();}}
+                            Text {text:root.game-config-note;color:Palette.accent;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
+                        }
+                    }}
+                    if root.confirm-action!="choice": HBox {height:46px;spacing:10px;
+                        Action {text:root.confirm-action=="details" ? @tr("关闭") : @tr("取消");clicked=>{root.confirm-action="";}}
+                        if root.confirm-action!="details": Action {text:@tr("确认");primary:true;danger:root.confirm-action=="delete" || root.confirm-action=="empty-trash" || root.confirm-action=="discard";
+                            clicked=>{if root.confirm-action=="exit"{root.stop-game();}if root.confirm-action=="restore"{root.restore-library();}if root.confirm-action=="discard"{root.discard-recovery();}if root.confirm-action=="privacy"{root.privacy=false;root.save-settings();}if root.confirm-action=="delete"{root.delete-selected();}if root.confirm-action=="empty-trash"{root.empty-trash();}if root.confirm-action=="reset"{root.reset-settings();}if root.confirm-action=="remove-font"{root.resource-action(4);}if root.confirm-action=="remove-bank"{root.resource-action(5);}root.confirm-action="";}
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if root.pad-editing: PadEditor {
+        x:0px;y:root.safe-area-insets.top;width:parent.width;height:parent.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
+        keys:root.pad-buttons;frame:root.frame;selected:root.pad-selected;orientation:root.pad-orientation;error:root.pad-error;
+        scale<=>root.selected-scale;alpha<=>root.selected-alpha;shown<=>root.selected-shown;
+        panel<=>root.pad-panel;grid<=>root.pad-snap;edit-pointer(a,x,y)=>{root.pad-edit-pointer(a,x,y);}
+        action(a,v)=>{root.pad-action(a,v);}reposition(i,x,y,s)=>{root.pad-reposition(i,x,y,s);}adjust(s,a,v)=>{root.pad-adjust(s,a,v);}
+    }
+
+}

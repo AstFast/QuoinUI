@@ -24,7 +24,7 @@ export function createRuntimeLog(clock=()=>performance.now(), capacity=200) {
     } else if(!['session-start','exit','library','update','pause','resume','import-start','import-complete'].includes(type)) return;
     if(!privacy) {
       const text=typeof data.message==='string'?data.message:typeof data.message?.message==='string'?data.message.message:typeof data.text==='string'?data.text:'';
-      if(text) row.detail=text.slice(0,2048);
+      if(text) row.detail=text.slice(0,type==='error'?16384:2048);
     }
     const previous=entries.at(-1);
     const signature=JSON.stringify({...row,elapsedMs:0});

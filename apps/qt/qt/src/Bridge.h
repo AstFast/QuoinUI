@@ -1,4 +1,7 @@
 #pragma once
+#include <QSet>
+class QQuickWindow;
+class QQuickItem;
 
 #include <QElapsedTimer>
 #include <QFileSystemWatcher>
@@ -312,9 +315,10 @@ public:
     Q_INVOKABLE QString loadInputMap() const;
     Q_INVOKABLE bool saveInputMap(const QString &json);
     Q_INVOKABLE bool inputMapExists() const;
-    Q_INVOKABLE void keyEvent(int key, int modifiers, bool down, bool external);
+    Q_INVOKABLE void keyEvent(int key, int modifiers, bool down, bool external, quint32 scanCode=0);
     /// One auto-repeat from the window's keyboard while the key is held.
-    Q_INVOKABLE void keyRepeat(int key, int modifiers);
+    Q_INVOKABLE bool hasGameBinding(int key,int modifiers) {return !avkFor(key,modifiers).isEmpty();}
+    Q_INVOKABLE void keyRepeat(int key, int modifiers, quint32 scanCode=0);
     Q_INVOKABLE void keyChar(int character, int modifiers, bool external);
     Q_INVOKABLE void keyUpdateChar(int character, int modifiers, bool external);
     Q_INVOKABLE void keyAvk(const QString &avk, int modifiers, bool down);
@@ -445,6 +449,9 @@ private:
     bool m_scanStarted = false;
     quoin_demo *m_demo = nullptr;
     quoin_session *m_session = nullptr;
+    bool m_paused=false;
+    bool m_pointerActive=false;
+    int m_lastPointerX=0,m_lastPointerY=0;
     // Session-only: set when the run view's GPU item could not build its shader pipeline.
     bool m_gpuFailed = false;
 
@@ -496,6 +503,10 @@ private:
         int modifiers = 0;
     };
     QHash<QString, HeldKey> m_heldKeys;
+    QSet<QString> m_directKeys;
+    bool avkHeld(const QString &avk) const;
+    static QString rotatedAvk(const QString &avk,int degrees);
+    friend int runKeyHoldSelfTest(QQuickWindow *, QQuickItem *, Bridge *);
 
     // A tap shorter than this is held back so its release lands in a later turn than its press; see
     // the comment on `kMinimumPointerHold`.

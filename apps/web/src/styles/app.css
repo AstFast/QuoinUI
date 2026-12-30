@@ -1,6 +1,8 @@
 * { box-sizing: border-box; }
 html { margin: 0; min-height: 100%; scrollbar-gutter: stable; scroll-behavior: smooth; }
 body { margin: 0; min-width: 300px; min-height: 100vh; color: var(--text); background: var(--bg); font: 14px/1.65 "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+html.quoin-player-active, html.quoin-player-active body { overflow: hidden; overscroll-behavior: none; scroll-behavior: auto; }
+html.quoin-player-active .workspace.is-playing { position: fixed; inset: 0; min-height: 0; overflow: hidden; }
 button,input,select,textarea { font: inherit; }
 button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 9px 17px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); cursor: pointer; font-weight: 550; transition: background .18s, border-color .18s, transform .18s; }
 button:hover:not(:disabled) { background: var(--panel-2); border-color: var(--line); }

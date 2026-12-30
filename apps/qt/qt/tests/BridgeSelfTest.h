@@ -25,7 +25,11 @@ inline int runBridgeSelfTest() {
     if (!bridge.filterLogText("instruction fetch from 0x00000000 at 0x10001234 (ARM)").contains("0x10001234")) return 81;
     bridge.setLogPrivacy(false);
     if (bridge.logPrivacy() || bridge.filterLogText(privateLog) != privateLog || QSettings().value("privacy/logFilter").toBool()) return 82;
+    const QString debugReport = QStringLiteral("QuoinHLE debug diagnostics v1\n") + QString(7000, QLatin1Char('x'));
+    if (bridge.filterLogText(debugReport) != debugReport) return 84;
+    if (bridge.filterLogText(QString(20000, QLatin1Char('x'))).size() != 16384) return 85;
     bridge.setLogPrivacy(true);
+    if (bridge.filterLogText(debugReport).contains("QuoinHLE debug diagnostics")) return 86;
     if (!bridge.logPrivacy() || bridge.filterLogText(privateLog).contains("secret")) return 83;
     if (!bridge.releaseNoticeSource().trimmed().isEmpty() && !QJsonDocument::fromJson(bridge.releaseNoticeSource().toUtf8()).isObject()) return 70;
     const QString noticeState = QStringLiteral("{\"sequence\":1,\"lastShown\":0,\"disabled\":false}");
