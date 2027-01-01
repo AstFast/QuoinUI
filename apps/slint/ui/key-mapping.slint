@@ -1,0 +1,102 @@
+import {ScrollView} from "std-widgets.slint";
+import {Palette,VBox,HBox,IconButton,Action,SectionTitle,SegmentedBar,RowTouch,RowScroll,SlotIcon} from "components.slint";
+export struct MappingKey {slot:int,label:string,glyph:string,target:int,target-label:string,target-glyph:string,group:int,changed:bool}
+export struct MappingTarget {value:int,group:int,label:string,glyph:string}
+
+component MappingCard inherits Rectangle {
+    in property<MappingKey> binding;
+    callback activated();
+    height:76px;border-radius:12px;border-width:1px;
+    border-color:root.binding.changed ? Palette.accent : Palette.line;
+    background:touch.pressed ? Palette.raised : Palette.panel;
+    VBox {padding:8px;spacing:5px;alignment:center;
+        HBox {alignment:center;spacing:8px;
+            Rectangle {width:28px;height:30px;border-radius:6px;background:Palette.raised;border-width:1px;border-color:Palette.line;horizontal-stretch:0;
+                Text {text:root.binding.glyph;color:Palette.text;font-size:14px;font-weight:700;vertical-alignment:center;horizontal-alignment:center;}
+            }
+            Text {text:"→";color:Palette.subtle;font-size:12px;vertical-alignment:center;horizontal-stretch:0;}
+            Text {text:root.binding.target-glyph;color:root.binding.changed ? Palette.accent : Palette.muted;font-size:13px;font-weight:600;vertical-alignment:center;horizontal-alignment:center;min-width:0px;overflow:elide;horizontal-stretch:1;}
+        }
+        Text {text:root.binding.label+" → "+root.binding.target-label;color:Palette.muted;font-size:10px;horizontal-alignment:center;overflow:elide;vertical-stretch:0;}
+    }
+    touch:=RowTouch {channel:2;activated=>{root.activated();}}
+}
+
+export component KeyMappingEditor inherits Rectangle {
+    in property<[MappingKey]> keys;
+    in property<[MappingTarget]> targets;
+    in property<int> changed-count;
+    in-out property<int> selected:-1;
+    callback close();callback assign(int,int);callback restore(int);callback reset();
+    property<int> category;
+    property<int> action-columns:root.width>600px ? 4 : 2;
+    property<int> number-columns:root.width>600px ? 6 : 3;
+    property<int> target-columns:root.width>600px ? 6 : 3;
+    property<int> category-count:root.category==0 ? 8 : root.category==1 ? 12 : root.category==2 ? 14 : 8;
+    background:Palette.bg;
+    TouchArea {}
+    changed selected=>{RowScroll.mapping-choosing=root.selected>=0;if root.selected>=0 {root.category=root.keys[root.selected].group==4 ? 0 : root.keys[root.selected].group;RowScroll.mapping-choice-position=0px;}}
+    changed category=>{RowScroll.mapping-choice-position=0px;}
+    VBox {padding:12px;spacing:10px;
+        HBox {height:48px;spacing:6px;
+            IconButton {icon:"back";clicked=>{root.close();}}
+            Text {text:@tr("核心按键映射");color:Palette.text;font-size:16px;font-weight:700;vertical-alignment:center;min-width:0px;overflow:elide;}
+            Action {text:@tr("恢复默认");width:92px;height:44px;clicked=>{root.reset();}}
+        }
+        Text {text:@tr("选择原按键，再选择发送给游戏的功能。立即生效并保存。");color:Palette.muted;font-size:12px;wrap:word-wrap;vertical-stretch:0;}
+        Rectangle {height:34px;border-radius:8px;background:Palette.raised;
+            Text {x:12px;width:parent.width - 24px;height:parent.height;text:root.changed-count==0 ? @tr("全部按键使用默认映射") : @tr("已修改 {0} 个按键",root.changed-count);color:root.changed-count>0 ? Palette.accent : Palette.muted;font-size:11px;vertical-alignment:center;}
+        }
+        ScrollView {mouse-drag-pan-enabled:true;horizontal-scrollbar-policy:ScrollBarPolicy.always-off;
+            content-y<=>RowScroll.mapping-position;changed content-height=>{RowScroll.mapping-content=self.content-height;}changed visible-height=>{RowScroll.mapping-extent=self.visible-height;}
+            VBox {spacing:8px;padding-bottom:12px;
+                SectionTitle {text:@tr("方向与操作");}
+                for row in (root.action-columns==4 ? 2 : 4): HBox {spacing:8px;for col in root.action-columns: MappingCard {binding:root.keys[row*root.action-columns+col];activated=>{root.selected=row*root.action-columns+col;}}}
+                SectionTitle {text:@tr("数字与符号");}
+                for row in (root.number-columns==6 ? 2 : 4): HBox {spacing:8px;for col in root.number-columns: MappingCard {binding:root.keys[8+row*root.number-columns+col];activated=>{root.selected=8+row*root.number-columns+col;}}}
+                Text {text:@tr("支持多个按键映射到同一功能；方向键随画面旋转。");color:Palette.subtle;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
+            }
+        }
+    }
+    if root.selected>=0: Rectangle {
+        background:#0009;
+        TouchArea {clicked=>{root.selected=-1;}}
+        Rectangle {x:8px;y:parent.height - self.height - 8px;width:parent.width - 16px;height:min(parent.height - 16px,520px);border-radius:16px;background:Palette.panel;border-width:1px;border-color:Palette.line;
+            TouchArea {}
+            VBox {padding:12px;spacing:10px;
+                HBox {height:44px;spacing:8px;
+                    VBox {alignment:center;spacing:3px;
+                        Text {text:@tr("映射 {0}",root.keys[root.selected].label);color:Palette.text;font-size:16px;font-weight:700;vertical-stretch:0;}
+                        Text {text:@tr("当前：{0}",root.keys[root.selected].target-label);color:Palette.muted;font-size:11px;vertical-stretch:0;overflow:elide;}
+                    }
+                    IconButton {icon:"close";clicked=>{root.selected=-1;}}
+                }
+                SegmentedBar {labels:[@tr("方向"),@tr("数字"),@tr("功能"),@tr("手柄")];current:root.category;activated(i)=>{root.category=i;}}
+                ScrollView {mouse-drag-pan-enabled:true;horizontal-scrollbar-policy:ScrollBarPolicy.always-off;
+                    content-y<=>RowScroll.mapping-choice-position;changed content-height=>{RowScroll.mapping-choice-content=self.content-height;}changed visible-height=>{RowScroll.mapping-choice-extent=self.visible-height;}
+                    VBox {spacing:8px;
+                        for row in ceil(root.category-count/root.target-columns): HBox {spacing:8px;
+                            for col in root.target-columns: option := Rectangle {
+                                property<int> offset:root.category==0 ? 0 : root.category==1 ? 8 : root.category==2 ? 20 : 34;
+                                property<int> count:root.category-count;
+                                property<int> at:row*root.target-columns+col;
+                                property<MappingTarget> target:root.targets[self.offset+min(self.at,self.count - 1)];
+                                property<bool> chosen:root.keys[root.selected].target==self.target.value;
+                                height:66px;border-radius:10px;background:self.chosen ? Palette.raised : Palette.bg;border-width:1px;border-color:self.chosen ? Palette.accent : Palette.line;opacity:self.at<self.count ? 1 : 0;
+                                VBox {padding:6px;spacing:4px;alignment:center;
+                                    Text {text:option.target.glyph;color:option.chosen ? Palette.accent : Palette.text;font-size:15px;font-weight:700;horizontal-alignment:center;vertical-stretch:0;}
+                                    Text {text:option.target.label;color:Palette.muted;font-size:10px;horizontal-alignment:center;overflow:elide;vertical-stretch:0;}
+                                }
+                                RowTouch {channel:3;enabled:option.at<option.count;activated=>{root.assign(root.selected,option.target.value);root.selected=-1;}}
+                            }
+                        }
+                    }
+                }
+                HBox {height:44px;spacing:8px;
+                    Action {text:@tr("恢复此键");clicked=>{root.restore(root.selected);root.selected=-1;}}
+                    Action {text:@tr("禁用此键");danger:true;clicked=>{root.assign(root.selected,42);root.selected=-1;}}
+                }
+            }
+        }
+    }
+}

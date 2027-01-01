@@ -17,19 +17,21 @@ slint::include_modules!();
 mod game_import;
 mod display;
 mod input;
+mod key_mapping;
 mod pad_layout;
 mod session_menu;
 mod ui_layout;
 mod library_backup;
 mod library_state;
 mod execution;
+mod resolution;
 mod diagnostics;
 mod resources;
 mod i18n;
 #[derive(Clone)]
 struct LaunchOptions {
     device: i32,
-    resolution: i32,
+    screen: Option<(u16,u16)>,
     font: i32,
     platform: i32,
     carrier: i32,
@@ -107,6 +109,11 @@ fn pad_button(index: usize, key: &pad_layout::Key) -> PadKey {
 fn show_pad_layout(ui: &MobileWindow, layouts: &pad_layout::Layouts, screen: usize) {
     ui.set_pad_buttons(ModelRc::new(VecModel::from(layouts.screens[screen].iter().enumerate().map(|(i,k)|pad_button(i,k)).collect::<Vec<_>>())));
 }
+fn show_live_pad_layout(ui: &MobileWindow) {
+    let layouts=pad_layout::Layouts::load(&controller_settings(ui));
+    let keys=layouts.active(usize::from(ui.get_landscape()),ui.get_pad_layout(),ui.get_pad_scale(),ui.get_pad_opacity());
+    ui.set_pad_buttons(ModelRc::new(VecModel::from(keys.iter().enumerate().map(|(i,k)|pad_button(i,k)).collect::<Vec<_>>())));
+}
 fn selected_pad_key(ui: &MobileWindow, layouts: &pad_layout::Layouts) {
     let i=ui.get_pad_selected().clamp(0,19) as usize;
     let key=&layouts.screens[ui.get_pad_orientation().clamp(0,1) as usize][i];
@@ -115,8 +122,29 @@ fn selected_pad_key(ui: &MobileWindow, layouts: &pad_layout::Layouts) {
 fn update_pad_button(ui: &MobileWindow, index: usize, key: &pad_layout::Key) {
     if let Some(model)=ui.get_pad_buttons().as_any().downcast_ref::<VecModel<PadKey>>() {model.set_row_data(index,pad_button(index,key));}
 }
+fn show_key_mapping(ui:&MobileWindow,map:Vec<i32>) {
+    let keys=key_mapping::SOURCES.iter().enumerate().map(|(slot,code)| {
+        let original=key_mapping::target(*code).expect("phone key in target catalog");
+        let index=map.get(slot).copied().unwrap_or_else(||key_mapping::identity(slot));
+        let target=&key_mapping::TARGETS[index as usize];
+        MappingKey {slot:slot as i32,label:i18n::text(original.label).into(),glyph:original.glyph.into(),target:index,target_label:i18n::text(target.label).into(),target_glyph:target.glyph.into(),group:target.group,changed:index!=key_mapping::identity(slot)}
+    }).collect::<Vec<_>>();
+    ui.set_mapping_changed_count(keys.iter().filter(|key|key.changed).count() as i32);
+    ui.set_mapping_keys(ModelRc::new(VecModel::from(keys)));
+    ui.set_mapping_targets(ModelRc::new(VecModel::from(key_mapping::DISPLAY_ORDER.iter().map(|i| {
+        let target=&key_mapping::TARGETS[*i];
+        MappingTarget {value:*i as i32,group:target.group,label:i18n::text(target.label).into(),glyph:target.glyph.into()}
+    }).collect::<Vec<_>>())));
+    ui.set_key_map(ModelRc::new(VecModel::from(map)));
+}
+fn read_resolution(value:&serde_json::Value,fallback:resolution::Selection)->resolution::Selection {
+    resolution::Selection::load(value["resolution"].as_i64(),value["customWidth"].as_i64(),value["customHeight"].as_i64(),fallback)
+}
+fn screen_settings(ui:&MobileWindow)->resolution::Selection {
+    resolution::Selection::load(Some(ui.get_resolution() as i64),Some(ui.get_custom_width() as i64),Some(ui.get_custom_height() as i64),resolution::Selection::default())
+}
 fn settings(ui: &MobileWindow) -> serde_json::Value {
-    serde_json::json!({"managerLayoutVersion":2,"uiDensity":ui.get_density_mode(),"controller":controller_settings(ui),"muted":ui.get_muted(),"privacy":ui.get_privacy(),"volume":ui.get_volume(),"menuOpacity":ui.get_menu_opacity(),"language":i18n::preference(ui.get_language()),"fontResource":ui.get_font_resource().to_string(),"bankResource":ui.get_bank_resource().to_string(),"theme":ui.get_theme(),"view":ui.get_library_view(),"platform":ui.get_platform(),"carrier":ui.get_carrier(),"depth":ui.get_color_depth(),"execution":ui.get_execution_mode(),"filter":ui.get_display_filter(),"smooth":ui.get_smooth(),"integer":ui.get_integer_scale(),"device":ui.get_device(),"resolution":ui.get_resolution(),"font":ui.get_font_region(),"rotation":ui.get_rotation(),"pad":ui.get_pad_visible(),"keys":ui.get_show_keys(),"hud":ui.get_hud(),"haptic":ui.get_pad_haptic(),"layout":ui.get_pad_layout(),"opacity":ui.get_pad_opacity(),"scale":ui.get_pad_scale(),"mapping":ui.get_key_map().iter().collect::<Vec<_>>()})
+    serde_json::json!({"managerLayoutVersion":2,"uiDensity":ui.get_density_mode(),"controller":controller_settings(ui),"muted":ui.get_muted(),"privacy":ui.get_privacy(),"volume":ui.get_volume(),"menuOpacity":ui.get_menu_opacity(),"language":i18n::preference(ui.get_language()),"fontResource":ui.get_font_resource().to_string(),"bankResource":ui.get_bank_resource().to_string(),"theme":ui.get_theme(),"view":ui.get_library_view(),"platform":ui.get_platform(),"carrier":ui.get_carrier(),"depth":ui.get_color_depth(),"execution":ui.get_execution_mode(),"filter":ui.get_display_filter(),"smooth":ui.get_smooth(),"integer":ui.get_integer_scale(),"device":ui.get_device(),"resolution":ui.get_resolution(),"customWidth":ui.get_custom_width(),"customHeight":ui.get_custom_height(),"font":ui.get_font_region(),"rotation":ui.get_rotation(),"pad":ui.get_pad_visible(),"keys":ui.get_show_keys(),"hud":ui.get_hud(),"haptic":ui.get_pad_haptic(),"layout":ui.get_pad_layout(),"padMode":ui.get_pad_mode(),"opacity":ui.get_pad_opacity(),"scale":ui.get_pad_scale(),"mapping":ui.get_key_map().iter().collect::<Vec<_>>()})
 }
 fn apply_settings(ui: &MobileWindow, p: &serde_json::Value) {
     let index = |k: &str, max: i32| p[k].as_i64().unwrap_or(0).clamp(0, max as i64) as i32;
@@ -136,7 +164,8 @@ fn apply_settings(ui: &MobileWindow, p: &serde_json::Value) {
     ui.set_display_filter(index("filter", 4));
     ui.set_smooth(p["smooth"].as_bool().unwrap_or(false));
     ui.set_integer_scale(p["integer"].as_bool().unwrap_or(false));
-    ui.set_resolution(index("resolution", 4));
+    let screen=read_resolution(p,resolution::Selection::default());
+    ui.set_resolution(screen.mode);ui.set_custom_width(screen.width);ui.set_custom_height(screen.height);
     ui.set_font_region(index("font", 4));
     ui.set_font_resource(p["fontResource"].as_str().unwrap_or("").into());
     ui.set_bank_resource(p["bankResource"].as_str().unwrap_or("").into());
@@ -149,19 +178,12 @@ fn apply_settings(ui: &MobileWindow, p: &serde_json::Value) {
     ui.set_pad_layout(index("layout", 2));
     ui.set_pad_scale(p["scale"].as_f64().unwrap_or(100.).clamp(80., 130.) as f32);
     ui.set_pad_opacity(p["opacity"].as_f64().unwrap_or(100.).clamp(40., 100.) as f32);
-    let map: Vec<i32> = (0..8)
-        .map(|i| {
-            p["mapping"][i]
-                .as_i64()
-                .filter(|v| (0..16).contains(v))
-                .unwrap_or(i as i64) as i32
-        })
-        .collect();
-    ui.set_key_map(ModelRc::new(VecModel::from(map)));
+    show_key_mapping(ui,key_mapping::load(|i|p["mapping"][i].as_i64()));
     let controller=pad_layout::Layouts::load(&p["controller"]);
     ui.set_custom_pad(controller.enabled);
     ui.set_pad_config(controller.save().to_string().into());
-    show_pad_layout(ui,&controller,usize::from(ui.get_landscape()));
+    ui.set_pad_mode(pad_layout::display_mode(p["padMode"].as_i64(),controller.enabled));
+    show_live_pad_layout(ui);
 }
 
 fn show_resources(ui:&MobileWindow,catalog:&resources::Catalog) {
@@ -181,6 +203,7 @@ fn select_ui_language(ui:&MobileWindow) {
     if let Err(error)=slint::select_bundled_translation(locale){eprintln!("Interface translation unavailable: {error}");}
     #[cfg(target_os="android")]android_host::set_language(locale);
     ui.set_diagnostic_metrics(empty_diagnostic_rows());
+    show_key_mapping(ui,ui.get_key_map().iter().collect());
 }
 fn save_resource_selection(ui:&MobileWindow,catalog:&resources::Catalog) {
     let id=|kind,index:i32|catalog.list(kind).get(index.saturating_sub(1) as usize).filter(|_|index>0).map(|item|item.id.as_str()).unwrap_or("");
@@ -401,7 +424,7 @@ fn worker(
                 };
                 let session=log.next_session();
                 let boot_began=Instant::now();
-                log.record("info","launch",format!("session={session} requested={} device={} resolution={} platform={} carrier={} font={}",options.execution,options.device,options.resolution,options.platform,options.carrier,options.font));
+                log.record("info","launch",format!("session={session} requested={} device={} resolution={:?} platform={} carrier={} font={}",options.execution,options.device,options.screen,options.platform,options.carrier,options.font));
                 log.persist();
                 let resolve=|kind,id:&str|->Result<Option<PathBuf>,String>{if id.is_empty(){Ok(None)}else{resources::path(root.parent().unwrap(),kind,id).map(Some).ok_or_else(||"所选资源已不存在，请重新选择或恢复内置资源".into())}};
                 let (font_path,bank_path)=match resolve(resources::Kind::Font,&options.font_resource).and_then(|f|resolve(resources::Kind::Bank,&options.bank_resource).map(|b|(f,b))) {Ok(paths)=>paths,Err(error)=>{let _=tx.send(Reply::Failure("resource",error));let _=tx.send(Reply::Ended);continue;}};
@@ -416,13 +439,7 @@ fn worker(
                             _ => 8,
                         };
                     }
-                    let screen = match options.resolution {
-                        1 => Some((240, 320)),
-                        2 => Some((320, 240)),
-                        3 => Some((240, 400)),
-                        4 => Some((176, 220)),
-                        _ => entry.screen,
-                    };
+                    let screen = options.screen.or(entry.screen);
                     quoin::library::boot_at_with_spec_with(
                         entry,
                         screen,
@@ -526,14 +543,18 @@ fn worker(
                     let finished=run.finish();
                     let cpu=&finished.rt.cpu;
                     log.record("info","session",format!("ended: reason={:?} clockMs={} steps={} hle={} blocks={:?}",finished.why,finished.rt.clock_ms,cpu.steps,cpu.hle_calls,cpu.jit_cached_blocks()));
+                    log.record("info","graphics",finished.rt.gl.diagnostic_state());
+                    let (capacity,available,largest)=cpu.mem.heap_ram_stats();
+                    log.record("info","heap",format!("capacity={capacity} available={available} largest={largest} failures={} max_refused={}",cpu.mem.alloc_fails,cpu.mem.alloc_fail_max));
                     if let Some(error)=finished.error.as_ref().filter(|_|finished.why!=quoin::session::End::Cancelled) {
                         log.record("error","guest",error);
                         let (pc,regs,cpsr,thumb)=if let Some(crash)=finished.rt.crash.as_ref(){(crash.pc,&crash.regs,crash.cpsr,crash.thumb)}else{(cpu.pc,&cpu.r,cpu.cpsr,cpu.cpsr & quoin::cpu::FLAG_T != 0)};
                         let instruction=if thumb{cpu.mem.read_u16(pc).ok()}else{cpu.mem.read_u32(pc).ok()}.map(|word|format!("{word:#010x}"));
                         log.record("error","cpu",format!("faultSnapshot={} pc={pc:#010x} mode={} instruction={instruction:?} cpsr={cpsr:#010x} lastFaultAddress={:?}",finished.rt.crash.is_some(),if thumb{"Thumb"}else{"ARM"},finished.rt.last_fault));
                         log.record("error","registers",regs.iter().enumerate().map(|(i,r)|format!("r{i}={r:#010x}")).collect::<Vec<_>>().join(" "));
+                        log.record("error","fault-context",finished.rt.fault_context_report());
                         let calls=finished.rt.hle.calls();
-                        for call in calls.iter().rev().take(16).rev(){log.record("info","hle-tail",format!("{} id={:#x} this={:#010x} retval={:#010x} steps={}",call.label,call.id,call.this,call.retval,call.steps));}
+                        for call in calls.iter().rev().take(64).rev(){log.record("info","hle-tail",format!("{} id={:#x} this={:#010x} args={:08x?} retval={:#010x} steps={}",call.label,call.id,call.this,call.args.as_slice(),call.retval,call.steps));}
                         let _=tx.send(Reply::Failure("guest",error.clone()));
                     }
                     log.persist();
@@ -726,7 +747,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                         platform: ui.get_platform(),
                         carrier: ui.get_carrier(),
                         depth: ui.get_color_depth(),
-                        resolution: setting("resolution", ui.get_resolution(), 4),
+                        screen: if config["enabled"].as_bool().unwrap_or(false) {read_resolution(config,screen_settings(&ui))} else {screen_settings(&ui)}.screen(),
                         font: setting("font", ui.get_font_region(), 4),
                         execution: selected_execution,
                         font_resource:ui.get_font_resource().to_string(),
@@ -749,20 +770,10 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                     return;
                 }
                 let source=input::slot(slot as u32,owner as u32);
-                if down && !run.paused() && !ui.get_session_menu() && !ui.get_pad_editing() && ui.get_confirm_action().is_empty() && !ui.get_run_settings() && !ui.get_run_diagnostics() {
+                if down && !run.paused() && !ui.get_session_menu() && !ui.get_pad_editing() && !ui.get_key_mapping_open() && ui.get_confirm_action().is_empty() && !ui.get_run_settings() && !ui.get_run_diagnostics() {
                     let key = slot as u32;
                     let mapping = ui.get_key_map();
-                    let codes = [
-                        0xe031, 0xe032, 0xe033, 0xe034, 0xe035, 0xe030, 0xe036, 0xe037, 0xe023,
-                        0xe025, 0xe027, 0xe029, 0xe026, 0xe021, 0xe02b, 0xe02c,
-                    ];
-                    let mapped = input::KEYS
-                        .iter()
-                        .position(|&c| c == key)
-                        .and_then(|i| mapping.row_data(i))
-                        .and_then(|i| codes.get(i as usize))
-                        .copied()
-                        .unwrap_or(key);
+                    let Some(mapped)=key_mapping::mapped(key,|i|mapping.row_data(i)) else {return;};
                     let guest = input::rotate(mapped, ui.get_rotation());
                     if held.borrow_mut().press(source, guest) {
                         run.press(guest);
@@ -803,7 +814,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
         let weak=ui.as_weak();let shared=shared.clone();let held=held.clone();
         ui.on_session_action(move|action| {
             let Some(ui)=weak.upgrade() else{return};
-            if !ui.get_playing() || ui.get_pad_editing(){return;}
+            if !ui.get_playing() || ui.get_pad_editing() || ui.get_key_mapping_open(){return;}
             let paused=shared.borrow().as_ref().map(|run|run.paused()).unwrap_or(ui.get_paused());
             ui.set_paused(paused);
             let Some(decision)=session_menu::decide(action,ui.get_session_menu(),paused) else{return};
@@ -830,6 +841,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
         ui.on_navigate_back(move||{
             let Some(ui)=weak.upgrade() else{return};
             if ui.get_pad_editing(){if ui.get_pad_panel()!=0{ui.set_pad_panel(0);}else{ui.invoke_pad_action(2,0);}}
+            else if ui.get_key_mapping_open(){if ui.get_mapping_selected()>=0 {ui.set_mapping_selected(-1);}else{ui.set_key_mapping_open(false);}}
             else if !ui.get_confirm_action().is_empty(){
                 let target=if ui.get_confirm_action()=="choice"{ui.get_choice_return()}else{"".into()};ui.set_confirm_action(target);
             }
@@ -1033,7 +1045,8 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                 let meta=metadata.borrow();let config=&meta[e.mod_path.to_string_lossy().as_ref()]["config"];
                 ui.set_game_config_enabled(config["enabled"].as_bool().unwrap_or(false));
                 ui.set_game_device(config["device"].as_i64().unwrap_or(ui.get_device() as i64).clamp(0,4) as i32);
-                ui.set_game_resolution(config["resolution"].as_i64().unwrap_or(ui.get_resolution() as i64).clamp(0,4) as i32);
+                let screen=read_resolution(config,screen_settings(&ui));
+                ui.set_game_resolution(screen.mode);ui.set_game_custom_width(screen.width);ui.set_game_custom_height(screen.height);
                 ui.set_game_font(config["font"].as_i64().unwrap_or(ui.get_font_region() as i64).clamp(0,4) as i32);
                 ui.set_game_execution(if execution::AVAILABLE {execution::override_index(config["execution"].as_i64())} else {0});
                 ui.set_game_config_note("".into());
@@ -1044,16 +1057,20 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
     }
     {
         let weak = ui.as_weak();
-        ui.on_map_key(move |slot, target| {
-            if let Some(ui) = weak.upgrade() {
-                let mut map: Vec<_> = ui.get_key_map().iter().collect();
-                if let Some(value) = map.get_mut(slot as usize) {
-                    *value = target.clamp(0, 15);
+        ui.on_map_key(move |slot,target| {
+            if let Some(ui)=weak.upgrade() {
+                let mut map:Vec<_>=ui.get_key_map().iter().collect();
+                if let Some(value)=map.get_mut(slot as usize) {
+                    if target == -1 {*value=key_mapping::identity(slot as usize);}
+                    else if (0..key_mapping::TARGETS.len() as i32).contains(&target) {*value=target;}
+                    else {return;}
+                    show_key_mapping(&ui,map);ui.invoke_save_settings();
                 }
-                ui.set_key_map(ModelRc::new(VecModel::from(map)));
-                ui.invoke_save_settings();
             }
         });
+        let weak=ui.as_weak();
+        ui.on_reset_key_map(move||{if let Some(ui)=weak.upgrade(){show_key_mapping(&ui,key_mapping::load(|_|None));ui.invoke_save_settings();}});
+
     }
     {
         let weak = ui.as_weak();
@@ -1199,7 +1216,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
         let file = metadata_path.clone();
         let dirty = model_dirty.clone();
         ui.on_save_game_config(move||{if let (Some(ui),Some(path))=(weak.upgrade(),path.borrow().as_ref()){
-        metadata.borrow_mut()[path.to_string_lossy().as_ref()]["config"]=serde_json::json!({"enabled":ui.get_game_config_enabled(),"device":ui.get_game_device(),"resolution":ui.get_game_resolution(),"font":ui.get_game_font(),"execution":execution::override_value(ui.get_game_execution())});
+        metadata.borrow_mut()[path.to_string_lossy().as_ref()]["config"]=serde_json::json!({"enabled":ui.get_game_config_enabled(),"device":ui.get_game_device(),"resolution":ui.get_game_resolution(),"customWidth":ui.get_game_custom_width(),"customHeight":ui.get_game_custom_height(),"font":ui.get_game_font(),"execution":execution::override_value(ui.get_game_execution())});
         if library_state::save(&file,&metadata.borrow()).is_ok(){ui.set_game_config_note(i18n::text("已保存，下次启动生效").into());ui.set_status(i18n::text("应用独立配置已保存，下次启动生效").into());}else{ui.set_game_config_note(i18n::text("保存失败，仅本次生效").into());ui.set_status(i18n::text("独立配置保存失败，仅本次生效").into());}dirty.set(true);
     }});
     }
@@ -1261,7 +1278,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                 0 => {
                     release(&shared,&held);
                     if let Some(run)=shared.borrow().as_ref(){run.set_paused(true);ui.set_paused(true);}
-                    let layouts=pad_layout::Layouts::load(&controller_settings(&ui));
+                    let layouts=pad_layout::Layouts::load(&controller_settings(&ui)).editor_draft(ui.get_pad_layout(),ui.get_pad_scale(),ui.get_pad_opacity());
                     ui.set_pad_error("".into());ui.set_pad_panel(0);
                     ui.set_pad_orientation(i32::from(ui.get_landscape()));ui.set_pad_selected(0);
                     show_pad_layout(&ui,&layouts,ui.get_pad_orientation() as usize);selected_pad_key(&ui,&layouts);
@@ -1282,8 +1299,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                     }
                     draft.borrow_mut().take();
                     ui.set_pad_panel(0);ui.set_pad_editing(false);
-                    let layouts=pad_layout::Layouts::load(&controller_settings(&ui));
-                    show_pad_layout(&ui,&layouts,usize::from(ui.get_landscape()));
+                    show_live_pad_layout(&ui);
                 }
                 3 => if let Some(layouts)=draft.borrow_mut().as_mut(){
                     let screen=ui.get_pad_orientation().clamp(0,1) as usize;
@@ -1322,7 +1338,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
             // The menu sits above editable overlay keys. Its actual rendered rectangle wins,
             // including when a second finger opens it while a game button is still held.
             if (action==0 || action==5) && ui.get_playing() && !ui.get_pad_editing()
-                && !ui.get_run_settings() && !ui.get_run_diagnostics() && ui.get_confirm_action().is_empty() {
+                && !ui.get_key_mapping_open() && !ui.get_run_settings() && !ui.get_run_diagnostics() && ui.get_confirm_action().is_empty() {
                 let menu_hit=points.get(index).is_some_and(|(_,x,y)|regions.borrow().get(&u32::MAX)
                     .is_some_and(|(r,_)|*x>=r.x&&*y>=r.y&&*x<r.x+r.w&&*y<r.y+r.h));
                 if menu_hit {
@@ -1332,12 +1348,12 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                 }
             }
             let pad=if ui.get_playing() && !ui.get_pad_editing() && !ui.get_paused() && ui.get_pad_visible()
-                && !ui.get_run_settings() && !ui.get_run_diagnostics() && ui.get_confirm_action().is_empty() {
+                && !ui.get_key_mapping_open() && !ui.get_run_settings() && !ui.get_run_diagnostics() && ui.get_confirm_action().is_empty() {
                 let shown:BTreeSet<u32>=ui.get_pad_buttons().iter().filter(|b|b.shown).map(|b|b.code as u32).collect();
                 let regions=regions.borrow();
                 let epoch=regions.values().map(|(_,e)|*e).max().unwrap_or(0);
                 pad_touch::Pad::new(pad_layout::CODES.iter().rev()
-                    .filter(|c|!ui.get_custom_pad() || shown.contains(*c))
+                    .filter(|c|shown.contains(*c))
                     .filter_map(|c|regions.get(c).filter(|(_,e)|*e==epoch).map(|(r,_)|(*c,*r))).collect())
             }else{None};
             let edges=touches.borrow_mut().handle(pad,action,index,&points);
@@ -1359,7 +1375,7 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
     let ending = std::cell::Cell::new(false);
 
     let previous_query = RefCell::new(String::new());
-    let pad_orientation = std::cell::Cell::new(-1);
+    let pad_state = RefCell::new(None);
     timer.start(
         slint::TimerMode::Repeated,
         Duration::from_millis(16),
@@ -1448,8 +1464,8 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                         logs.record("info","session",format!("started requested={requested} engine={} audioConnected={output_available}",ui.get_cpu_engine()));
                     }
                     Reply::Status(text, safe) => {
-                        let text=if ui.get_privacy(){safe}else{text};
                         logs.record("info","frontend",&text);
+                        let text=if ui.get_privacy(){safe}else{text};
                         ui.set_status(i18n::text(&text).into());
                         busy.set(false);
                     }
@@ -1481,10 +1497,14 @@ pub fn run(root: Option<PathBuf>) -> Result<(), Box<dyn std::error::Error>> {
                     }
                 }
             }
-            let screen=i32::from(ui.get_landscape());
-            if !ui.get_pad_editing() && pad_orientation.replace(screen)!=screen {
-                release(&shared,&held);
-                show_pad_layout(&ui,&pad_layout::Layouts::load(&controller_settings(&ui)),screen as usize);
+            if !ui.get_pad_editing() {
+                let state=(ui.get_landscape(),ui.get_custom_pad(),ui.get_pad_mode(),ui.get_pad_layout(),ui.get_pad_scale(),ui.get_pad_opacity(),ui.get_pad_visible(),ui.get_pad_config());
+                if pad_state.borrow().as_ref()!=Some(&state) {
+                    release(&shared,&held);
+                    show_live_pad_layout(&ui);
+                    logs.record("info","input",format!("controller layout: mode={} source={} orientation={} preset={} scale={} opacity={}",if state.2==1 {"overlay"} else {"separate"},if state.1 {"custom"} else {"preset"},if state.0 {"landscape"} else {"portrait"},state.3,state.4,state.5));
+                    *pad_state.borrow_mut()=Some(state);
+                }
             }
             ui.global::<PadRegistry>().set_tick(ui.global::<PadRegistry>().get_tick().wrapping_add(1));ui.set_working(busy.get());ui.set_pixel_ratio(ui.window().scale_factor());
             ui.set_selected_count(selected.borrow().len() as i32);
@@ -1762,8 +1782,8 @@ pub extern "system" fn Java_org_quoin_mobile_QuoinActivity_suspendSession(
     ANDROID_BACKGROUND.store(true, std::sync::atomic::Ordering::Relaxed);
     if let Ok(slot) = ANDROID_SESSION.lock() {
         if let Some(run) = slot.as_ref().and_then(|s| s.upgrade()) {
-            for code in 0xe020..=0xe040 {
-                run.release(code);
+            for target in key_mapping::TARGETS.iter().filter(|target|target.code!=0) {
+                run.release(target.code);
             }
             run.set_paused(true);
         }

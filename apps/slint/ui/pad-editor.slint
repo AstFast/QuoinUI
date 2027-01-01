@@ -32,6 +32,7 @@ component KeyInspector inherits Rectangle {
 
 export component PadEditor inherits Rectangle {
     in property<[PadKey]> keys;in property<image> frame;
+    in property<bool> show-frame:true;
     in property<length> reference-width;
     in property<length> reference-height;
     in property<int> frame-width:1;
@@ -73,6 +74,7 @@ export component PadEditor inherits Rectangle {
             height:root.reference-height*self.preview-scale;
             x:(parent.width - self.width)/2;y:24px+(parent.height - 24px - self.height)/2;background:#0a1220;border-radius:8px;
             Image {
+                visible:root.show-frame;
                 property<float> fit-scale:min(root.reference-width/1px/(mod(root.rotation,2)==1 ? root.frame-height : root.frame-width),root.reference-height/1px/(mod(root.rotation,2)==1 ? root.frame-width : root.frame-height));
                 property<float> draw-scale:root.integer-scale && self.fit-scale*root.pixel-ratio>=1 ? floor(self.fit-scale*root.pixel-ratio)/root.pixel-ratio : self.fit-scale;
                 source:root.frame;width:root.frame-width*self.draw-scale*area.preview-scale*1px;height:root.frame-height*self.draw-scale*area.preview-scale*1px;

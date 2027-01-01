@@ -148,3 +148,22 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path="../../../src/key_mapping.rs"]
+mod key_mapping;
+#[cfg(test)]
+#[path="../../../src/input.rs"]
+mod input;
+#[cfg(test)]
+#[path="../../../src/resolution.rs"]
+mod resolution;
+#[cfg(test)]
+mod mapping_ui;
+
+#[cfg(test)]
+mod full_pad;
+
+#[cfg(test)]
+#[path="../../../src/pad_layout.rs"]
+mod pad_layout;

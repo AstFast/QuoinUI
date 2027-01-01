@@ -22,6 +22,7 @@ class QQuickItem;
 
 struct quoin_demo;
 struct quoin_session;
+struct quoin_log_filter;
 
 class Bridge : public QObject {
     Q_OBJECT
@@ -131,6 +132,8 @@ public:
     bool logPrivacy() const;
     void setLogPrivacy(bool enabled);
     Q_INVOKABLE QString filterLogText(const QString &text) const;
+    Q_INVOKABLE void resetLogFilter();
+    Q_INVOKABLE int logTextBytes(const QString &text) const { return int(text.toUtf8().size()); }
     Q_SIGNAL void logPrivacyChanged();
     Q_INVOKABLE QString configureLibrary(const QString &path, bool builtin);
     Q_INVOKABLE QString libraryFolderError(const QString &path, bool builtin) const;
@@ -409,6 +412,7 @@ signals:
     void languageChanged();
 
 private:
+    quoin_log_filter *m_logFilter = nullptr;
     std::thread m_gameImportWorker;
     bool m_importingGames = false;
     void tick();

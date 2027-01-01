@@ -162,15 +162,27 @@ ApplicationWindow {
     }
 
     property double logStartedAt: Date.now()
-    Connections { target: bridge; function onLogPrivacyChanged() { logModel.clear(); window.logStartedAt = Date.now() } }
+    property int logBytes: 0
+    function clearLogs() {
+        logModel.clear()
+        logBytes = 0
+        logStartedAt = Date.now()
+        bridge.resetLogFilter()
+    }
+    Connections { target: bridge; function onLogPrivacyChanged() { window.clearLogs() } }
     function pushLog(level, message) {
         var now = new Date()
         var stamp = pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds())
-        logModel.append({ t: bridge.logPrivacy ? "+" + ((Date.now() - logStartedAt) / 1000).toFixed(1) + "s" : stamp, lvl: level, msg: bridge.filterLogText(String(message)) })
+        var safe = bridge.filterLogText(String(message))
+        var size = bridge.logTextBytes(safe) + 128
+        logModel.append({ t: bridge.logPrivacy ? "+" + ((Date.now() - logStartedAt) / 1000).toFixed(3) + "s" : stamp, lvl: level, msg: safe, bytes: size })
+        logBytes += size
         // Deep enough to hold a whole session's worth of a talkative pack; the view filters and
         // exports whatever is here.
-        if (logModel.count > 1000)
+        while (logModel.count > 1000 || logBytes > 256 * 1024) {
+            logBytes -= logModel.get(0).bytes
             logModel.remove(0)
+        }
     }
 
     function hashOf(text) {
@@ -901,13 +913,17 @@ ApplicationWindow {
 
         if (window.devLogTest) {
             // Synthetic view fixtures bypass runtime filtering; no game data is used.
-            logModel.clear()
+            window.clearLogs()
             for (var fixture of [
                 {lvl: "INFO", msg: "log-test needle one"},
                 {lvl: "WARN", msg: "log-test warning"},
                 {lvl: "ERR", msg: "log-test error"},
                 {lvl: "OK", msg: "log-test needle two"}
-            ]) logModel.append({t: "+0.0s", lvl: fixture.lvl, msg: fixture.msg})
+            ]) {
+                var fixtureBytes = bridge.logTextBytes(fixture.msg) + 128
+                logModel.append({t: "+0.0s", lvl: fixture.lvl, msg: fixture.msg, bytes: fixtureBytes})
+                logBytes += fixtureBytes
+            }
         }
 
         if (window.devLaunchDemo) {
@@ -1396,7 +1412,7 @@ ApplicationWindow {
                         visible: window.view === "log"
                         sourceModel: logModel
                         onClear: {
-                            logModel.clear()
+                            window.clearLogs()
                             window.pushLog("INFO", "Log cleared")
                         }
                     }

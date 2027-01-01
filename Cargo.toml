@@ -6,7 +6,7 @@ members = ["crates/libretro", "apps/cli", "apps/egui", "crates/audio", "crates/f
 exclude = ["apps/web", "apps/qt/bridge", "apps/slint"]
 
 [workspace.package]
-version = "0.0.2"
+version = "0.0.3"
 license = "GPL-2.0-or-later"
 
 [profile.release]

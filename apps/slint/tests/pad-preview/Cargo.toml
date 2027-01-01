@@ -10,7 +10,11 @@ publish = false
 debug = 0
 
 [dependencies]
+serde_json = "1"
 slint = { version = "=1.19.0", default-features = false, features = ["std", "renderer-software", "compat-1-2"] }
+
+# Render the same embedded SVG assets and dynamic font labels as the mobile frontend.
+i-slint-core = { version = "=1.19.0", default-features = false, features = ["image-decoders", "svg"] }
 
 [build-dependencies]
 slint-build = "=1.19.0"

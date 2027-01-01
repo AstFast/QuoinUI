@@ -1,0 +1,19 @@
+import {SpinBox} from "std-widgets.slint";
+import {Palette,Metrics,HBox} from "components.slint";
+
+export component ResolutionEditor inherits VerticalLayout {
+    in-out property<int> pixel-width:240;
+    in-out property<int> pixel-height:320;
+    callback edited();
+    padding-left:12px;padding-right:12px;padding-top:8px;padding-bottom:12px;spacing:8px;
+    horizontal-stretch:1;vertical-stretch:0;
+    HBox {height:48px;spacing:12px;
+        Text {text:@tr("宽度（像素）");color:Palette.text;font-size:Metrics.body-font;vertical-alignment:center;horizontal-stretch:1;}
+        SpinBox {minimum:1;maximum:4096;value<=>root.pixel-width;height:44px;edited(value)=>{root.edited();}}
+    }
+    HBox {height:48px;spacing:12px;
+        Text {text:@tr("高度（像素）");color:Palette.text;font-size:Metrics.body-font;vertical-alignment:center;horizontal-stretch:1;}
+        SpinBox {minimum:1;maximum:4096;value<=>root.pixel-height;height:44px;edited(value)=>{root.edited();}}
+    }
+    Text {text:@tr("宽、高各 1–4096 像素，下次启动生效。");color:Palette.subtle;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
+}

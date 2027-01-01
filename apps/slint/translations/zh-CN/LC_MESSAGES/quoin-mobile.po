@@ -873,3 +873,135 @@ msgstr "此构建不包含原生 JIT，已使用解释器"
 
 msgid "尚无运行记录\n启动游戏后会记录必要状态与错误。"
 msgstr "尚无运行记录\n启动游戏后会记录必要状态与错误。"
+
+msgid "自定义"
+msgstr "自定义"
+
+msgid "宽度（像素）"
+msgstr "宽度（像素）"
+
+msgid "高度（像素）"
+msgstr "高度（像素）"
+
+msgid "宽、高各 1–4096 像素，下次启动生效。"
+msgstr "宽、高各 1–4096 像素，下次启动生效。"
+
+msgid "选择原按键，再选择发送给游戏的功能。立即生效并保存。"
+msgstr "选择原按键，再选择发送给游戏的功能。立即生效并保存。"
+
+msgid "全部按键使用默认映射"
+msgstr "全部按键使用默认映射"
+
+msgid "已修改 {0} 个按键"
+msgstr "已修改 {0} 个按键"
+
+msgid "方向与操作"
+msgstr "方向与操作"
+
+msgid "数字与符号"
+msgstr "数字与符号"
+
+msgid "支持多个按键映射到同一功能；方向键随画面旋转。"
+msgstr "支持多个按键映射到同一功能；方向键随画面旋转。"
+
+msgid "映射 {0}"
+msgstr "映射 {0}"
+
+msgid "当前：{0}"
+msgstr "当前：{0}"
+
+msgid "方向"
+msgstr "方向"
+
+msgid "数字"
+msgstr "数字"
+
+msgid "功能"
+msgstr "功能"
+
+msgid "手柄"
+msgstr "手柄"
+
+msgid "恢复此键"
+msgstr "恢复此键"
+
+msgid "禁用此键"
+msgstr "禁用此键"
+
+msgid "禁用"
+msgstr "禁用"
+
+msgid "编辑按键映射"
+msgstr "编辑按键映射"
+
+msgid "20 个按键 · 全部使用默认映射"
+msgstr "20 个按键 · 全部使用默认映射"
+
+msgid "20 个按键 · 已修改 {0} 个"
+msgstr "20 个按键 · 已修改 {0} 个"
+
+msgid "软键 3"
+msgstr "软键 3"
+
+msgid "软键 4"
+msgstr "软键 4"
+
+msgid "拨号键"
+msgstr "拨号键"
+
+msgid "挂机键"
+msgstr "挂机键"
+
+msgid "菜单键"
+msgstr "菜单键"
+
+msgid "信息键"
+msgstr "信息键"
+
+msgid "音量加"
+msgstr "音量加"
+
+msgid "音量减"
+msgstr "音量减"
+
+msgid "功能键 1"
+msgstr "功能键 1"
+
+msgid "功能键 2"
+msgstr "功能键 2"
+
+msgid "功能键 3"
+msgstr "功能键 3"
+
+msgid "功能键"
+msgstr "功能键"
+
+msgid "相机键"
+msgstr "相机键"
+
+msgid "电源键"
+msgstr "电源键"
+
+msgid "恢复默认"
+msgstr "恢复默认"
+
+msgid "按键显示方式"
+msgstr "按键显示方式"
+
+msgid "独立区域（老布局）"
+msgstr "独立区域（老布局）"
+
+msgid "悬浮覆盖画面"
+msgstr "悬浮覆盖画面"
+
+msgid "按键位于画面下方，占用独立区域。"
+msgstr "按键位于画面下方，占用独立区域。"
+
+msgid "按键悬浮在画面上，游戏使用完整显示区域。"
+msgstr "按键悬浮在画面上，游戏使用完整显示区域。"
+
+msgid "关闭后使用布局预设"
+msgstr "关闭后使用布局预设"
+
+msgid "按键布局预设"
+msgstr "按键布局预设"

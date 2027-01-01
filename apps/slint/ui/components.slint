@@ -33,8 +33,13 @@ export global RowScroll {
     in-out property<length> extent;
     in-out property<bool> choosing;
     in-out property<length> choice-position;in-out property<length> choice-content;in-out property<length> choice-extent;
+    in-out property<bool> mapping;in-out property<bool> mapping-choosing;
+    in-out property<length> mapping-position;in-out property<length> mapping-content;in-out property<length> mapping-extent;
+    in-out property<length> mapping-choice-position;in-out property<length> mapping-choice-content;in-out property<length> mapping-choice-extent;
     public function pan(delta:float,channel:int) {
         if channel==0 && RowScroll.active {RowScroll.position=max(-max(0px,RowScroll.content - RowScroll.extent),min(0px,RowScroll.position+delta*1px));}
+        if channel==2 && RowScroll.mapping && !RowScroll.mapping-choosing {RowScroll.mapping-position=max(-max(0px,RowScroll.mapping-content - RowScroll.mapping-extent),min(0px,RowScroll.mapping-position+delta*1px));}
+        if channel==3 && RowScroll.mapping && RowScroll.mapping-choosing {RowScroll.mapping-choice-position=max(-max(0px,RowScroll.mapping-choice-content - RowScroll.mapping-choice-extent),min(0px,RowScroll.mapping-choice-position+delta*1px));}
         if channel==1 && RowScroll.choosing {RowScroll.choice-position=max(-max(0px,RowScroll.choice-content - RowScroll.choice-extent),min(0px,RowScroll.choice-position+delta*1px));}
     }
 }
@@ -48,7 +53,7 @@ export component RowTouch inherits TouchArea {
     pointer-event(e)=>{if e.kind==PointerEventKind.down {
         self.start-x=self.absolute-position.x+self.mouse-x;self.start-y=self.absolute-position.y+self.mouse-y;self.previous-y=self.start-y;self.scrolling=false;
     }}
-    moved=>{if self.pressed && (root.channel==1 ? RowScroll.choosing : RowScroll.active) {
+    moved=>{if self.pressed && (root.channel==1 ? RowScroll.choosing : root.channel==2 ? RowScroll.mapping && !RowScroll.mapping-choosing : root.channel==3 ? RowScroll.mapping && RowScroll.mapping-choosing : RowScroll.active) {
         let x=self.absolute-position.x+self.mouse-x;let y=self.absolute-position.y+self.mouse-y;
         if self.scrolling || (abs(y - self.start-y)>12px && abs(y - self.start-y)>abs(x - self.start-x)) {
             self.scrolling=true;RowScroll.pan((y - self.previous-y)/1px,root.channel);

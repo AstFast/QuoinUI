@@ -1,40 +1,21 @@
-use regex::Regex;
+#[path = "../../../shared/log-privacy.rs"]
+mod privacy;
+use privacy::{Filter, truncate, MAX_LINE};
 use serde_json::{json, Value};
 use std::{
     collections::VecDeque,
     path::PathBuf,
-    sync::{Arc, Mutex, OnceLock},
+    sync::{Arc, Mutex},
     time::Instant,
 };
 
 const MAX_ROWS: usize = 1000;
 const MAX_BYTES: usize = 256 * 1024;
-const MAX_LINE: usize = 16384;
 
 /// Keep guest addresses and instruction words. Remove paths, network identifiers,
 /// credentials and host pointers before storing a line when privacy filtering is on.
 pub fn redact(text: &str) -> String {
-    static RULES: OnceLock<Vec<(Regex, &'static str)>> = OnceLock::new();
-    let rules = RULES.get_or_init(|| vec![
-        (Regex::new(r#"(?i)(?:https?|wss?|ftp)://[^\s<>"']+"#).unwrap(), "<url>"),
-        (Regex::new(r#"(?i)["'](?:[a-z]:[\\/]|/)[^"'\r\n]*["']"#).unwrap(), "\"<path>\""),
-        (Regex::new(r#"(?i)(?:\b[a-z]:[\\/]|/(?:data|sdcard|storage|mnt|home|users|tmp|private|var|proc|sys|fs|mod|mif)(?:[\\/]|:))[^\r\n"'<>;]*"#).unwrap(), "<path>"),
-        (Regex::new(r#"(?i)\b(?:authorization|cookie|set-cookie|x-api-key)\s*[:=][^\r\n]*"#).unwrap(), "<credentials>"),
-        (Regex::new(r#"(?i)\b(?:password|passwd|token|secret|api[_-]?key)\s*[:=]\s*(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\s,;]+)"#).unwrap(), "<credentials>"),
-        (Regex::new(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}").unwrap(), "<email>"),
-        (Regex::new(r"\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b").unwrap(), "<ip>"),
-        (Regex::new(r"(?i)\b0x[0-9a-f]{9,}\b").unwrap(), "<host-address>"),
-        (Regex::new(r#"(?i)[^\s\\/"'<>;:,()]+\.(?:mod|mif|bar|sig|dat|sav|save|zip|bbf|json|lua|png|jpg|mp3|wav|mmf)\b"#).unwrap(), "<file>"),
-    ]);
-    let mut value: String = text
-        .chars()
-        .take(MAX_LINE)
-        .filter(|c| !c.is_control() || *c == '\n' || *c == '\t')
-        .collect();
-    for (rule, replacement) in rules {
-        value = rule.replace_all(&value, *replacement).into_owned();
-    }
-    value
+    Filter::default().redact(text)
 }
 
 #[derive(Clone)]
@@ -62,6 +43,7 @@ struct State {
     session: u64,
     revision: u64,
     previous: Option<Value>,
+    filter: Filter,
 }
 struct Inner {
     started: Instant,
@@ -95,6 +77,7 @@ impl Log {
                 session: 0,
                 revision: 0,
                 previous,
+                filter: Filter::default(),
             }),
         }))
     }
@@ -106,9 +89,9 @@ impl Log {
     pub fn record(&self, level: &'static str, source: &'static str, message: impl AsRef<str>) {
         let mut s = self.0.state.lock().unwrap_or_else(|e| e.into_inner());
         let message = if s.privacy {
-            redact(message.as_ref())
+            s.filter.redact(message.as_ref())
         } else {
-            message.as_ref().chars().take(MAX_LINE).collect()
+            truncate(message.as_ref())
         };
         if message.trim().is_empty() {
             return;
@@ -158,6 +141,7 @@ impl Log {
         s.rows.clear();
         s.bytes = 0;
         s.previous = None;
+        s.filter.clear();
         s.revision += 1;
         drop(s);
         let temp = self.0.path.with_extension("new");
@@ -266,12 +250,15 @@ impl Log {
 }
 
 fn previous_report(value: &Value, privacy: bool) -> Value {
+    let mut filter = Filter::default();
+    let mut bytes = 0;
     let rows=value["entries"].as_array().into_iter().flatten().rev().take(MAX_ROWS).map(|r|json!({
         "elapsedMs":r["elapsedMs"].as_u64().unwrap_or(0),"session":r["session"].as_u64().unwrap_or(0),
         "level":match r["level"].as_str(){Some("error")=>"error",Some("warn")=>"warn",_=>"info"},
         "source":"previous","count":r["count"].as_u64().unwrap_or(1).min(u32::MAX as u64),
-        "message":if privacy {redact(r["message"].as_str().unwrap_or(""))}else{r["message"].as_str().unwrap_or("").chars().take(MAX_LINE).collect::<String>()}
-    })).collect::<Vec<_>>();
+        "lastElapsedMs":r["lastElapsedMs"].as_u64().unwrap_or_else(||r["elapsedMs"].as_u64().unwrap_or(0)),
+        "message":if privacy {filter.redact(r["message"].as_str().unwrap_or(""))}else{truncate(r["message"].as_str().unwrap_or(""))}
+    })).take_while(|row| {bytes += row["message"].as_str().unwrap_or("").len() + 96; bytes <= MAX_BYTES}).collect::<Vec<_>>();
     json!({"privacyFiltered":privacy,"entries":rows.into_iter().rev().collect::<Vec<_>>()})
 }
 
@@ -289,9 +276,9 @@ fn read_stream(mut input: impl std::io::Read, log: Log) {
         };
         for &byte in &chunk[..n] {
             if byte == b'\n' {
-                let mut text = String::from_utf8_lossy(&line).into_owned();
+                let mut text = stream_text(&line, truncated);
                 if truncated {
-                    text.push_str(" [truncated]");
+                    text.push_str("\n[truncated]");
                 }
                 log.core_line(&text);
                 line.clear();
@@ -304,8 +291,22 @@ fn read_stream(mut input: impl std::io::Read, log: Log) {
         }
     }
     if !line.is_empty() {
-        log.core_line(&String::from_utf8_lossy(&line));
+        let mut text = stream_text(&line, truncated);
+        if truncated { text.push_str("\n[truncated]"); }
+        log.core_line(&text);
     }
+}
+
+fn stream_text(bytes: &[u8], truncated: bool) -> String {
+    // A byte budget can cut through a valid UTF-8 character. Do not manufacture
+    // a replacement character merely because our reader stopped storing bytes.
+    let bytes = if truncated {
+        match std::str::from_utf8(bytes) {
+            Err(error) if error.error_len().is_none() => &bytes[..error.valid_up_to()],
+            _ => bytes,
+        }
+    } else { bytes };
+    String::from_utf8_lossy(bytes).into_owned()
 }
 
 #[cfg(target_os = "android")]
@@ -391,6 +392,47 @@ mod tests {
     fn fault_details_survive_filtering() {
         let s = "guest fault: unimplemented Thumb BLX 0xe12fff20 at 0x10001234 (ARM)";
         assert_eq!(redact(s), s);
+    }
+    #[test]
+    fn path_does_not_swallow_fault_fields() {
+        let clean = redact("open C:\\Users\\Alice\\Private Game\\data.dat pc=0x10001234 failed_hle=IFile_Read result=-1");
+        assert!(clean.contains("pc=0x10001234 failed_hle=IFile_Read result=-1"), "{clean}");
+        assert!(!clean.contains("Alice") && !clean.contains("Private Game"));
+    }
+    #[test]
+    fn eof_truncation_is_visible() {
+        let l = log();
+        read_stream(std::io::Cursor::new("x".repeat(MAX_LINE * 2)), l.clone());
+        assert!(l.text().contains("[truncated]"));
+    }
+    #[test]
+    fn stream_truncation_marker_survives_credentials_and_utf8() {
+        for text in [format!("password=\"{}", "private ".repeat(MAX_LINE)), "字".repeat(MAX_LINE)] {
+            let l = log();
+            read_stream(std::io::Cursor::new(text), l.clone());
+            let clean = l.text();
+            assert!(clean.contains("[truncated]"));
+            assert!(!clean.contains("private") && !clean.contains('\u{fffd}'));
+        }
+    }
+    #[test]
+    fn resources_are_not_merged_and_clear_resets_aliases() {
+        let l = log();
+        let session = l.next_session();
+        l.record("error", "test", "missing alpha.dat pc=0x10001234");
+        l.record("error", "test", "missing alpha.dat pc=0x10001234");
+        l.record("error", "test", "missing beta.dat pc=0x10001234");
+        let rows = l.entries();
+        assert_eq!(rows[0]["session"], session);
+        assert_eq!(rows[0]["count"], 2);
+        assert_eq!(l.len(), 2);
+        assert_ne!(rows[0]["message"], rows[1]["message"]);
+        let revision = l.revision();
+        l.clear();
+        assert!(l.privacy() && l.revision() > revision);
+        l.record("error", "test", "missing beta.dat pc=0x10001234");
+        assert_eq!(l.entries()[0]["message"], rows[0]["message"]);
+        let _ = std::fs::remove_file(&l.0.path);
     }
     #[test]
     fn complete_debug_fault_report_is_retained_within_the_log_budget() {

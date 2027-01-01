@@ -1,0 +1,11 @@
+[package]
+name = "quoin-log-tests"
+version = "0.0.1"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+regex = "1"
+serde_json = "1"

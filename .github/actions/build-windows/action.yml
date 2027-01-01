@@ -83,6 +83,20 @@ runs:
         ctest --test-dir out/qt --build-config Release --output-on-failure
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+    - name: Test native log privacy and Android recorder
+      working-directory: BREW/QuoinUI
+      shell: pwsh
+      run: |
+        cargo test --manifest-path apps/slint/tests/diagnostics/Cargo.toml --lib --locked
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Test mobile keypad geometry and mappings
+      working-directory: BREW/QuoinUI
+      shell: pwsh
+      run: |
+        cargo test --manifest-path apps/slint/tests/pad-preview/Cargo.toml --lib --locked
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
     - name: Test release archive boundaries
       working-directory: BREW/QuoinUI
       shell: pwsh

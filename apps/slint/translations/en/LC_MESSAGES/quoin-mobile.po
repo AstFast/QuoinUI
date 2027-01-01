@@ -873,3 +873,135 @@ msgstr "This build has no native JIT. Using the interpreter."
 
 msgid "尚无运行记录\n启动游戏后会记录必要状态与错误。"
 msgstr "No log entries yet\nEssential status and errors are recorded after a game starts."
+
+msgid "自定义"
+msgstr "Custom"
+
+msgid "宽度（像素）"
+msgstr "Width (pixels)"
+
+msgid "高度（像素）"
+msgstr "Height (pixels)"
+
+msgid "宽、高各 1–4096 像素，下次启动生效。"
+msgstr "Width and height: 1–4096 pixels each. Applies on next launch."
+
+msgid "选择原按键，再选择发送给游戏的功能。立即生效并保存。"
+msgstr "Choose a source key, then its in-game action. Changes apply and save immediately."
+
+msgid "全部按键使用默认映射"
+msgstr "All keys use their default mappings"
+
+msgid "已修改 {0} 个按键"
+msgstr "{0} keys remapped"
+
+msgid "方向与操作"
+msgstr "Direction and action keys"
+
+msgid "数字与符号"
+msgstr "Numbers and symbols"
+
+msgid "支持多个按键映射到同一功能；方向键随画面旋转。"
+msgstr "Multiple keys may share an action. Direction keys follow screen rotation."
+
+msgid "映射 {0}"
+msgstr "Map {0}"
+
+msgid "当前：{0}"
+msgstr "Current: {0}"
+
+msgid "方向"
+msgstr "Directions"
+
+msgid "数字"
+msgstr "Numbers"
+
+msgid "功能"
+msgstr "Functions"
+
+msgid "手柄"
+msgstr "Gamepad"
+
+msgid "恢复此键"
+msgstr "Reset this key"
+
+msgid "禁用此键"
+msgstr "Disable this key"
+
+msgid "禁用"
+msgstr "Disabled"
+
+msgid "编辑按键映射"
+msgstr "Edit key mappings"
+
+msgid "20 个按键 · 全部使用默认映射"
+msgstr "20 keys · Default mappings"
+
+msgid "20 个按键 · 已修改 {0} 个"
+msgstr "20 keys · {0} remapped"
+
+msgid "软键 3"
+msgstr "Soft key 3"
+
+msgid "软键 4"
+msgstr "Soft key 4"
+
+msgid "拨号键"
+msgstr "Send / call"
+
+msgid "挂机键"
+msgstr "End call"
+
+msgid "菜单键"
+msgstr "Menu"
+
+msgid "信息键"
+msgstr "Info"
+
+msgid "音量加"
+msgstr "Volume up"
+
+msgid "音量减"
+msgstr "Volume down"
+
+msgid "功能键 1"
+msgstr "Function 1"
+
+msgid "功能键 2"
+msgstr "Function 2"
+
+msgid "功能键 3"
+msgstr "Function 3"
+
+msgid "功能键"
+msgstr "Function"
+
+msgid "相机键"
+msgstr "Camera"
+
+msgid "电源键"
+msgstr "Power"
+
+msgid "恢复默认"
+msgstr "Reset all"
+
+msgid "按键显示方式"
+msgstr "Keypad display mode"
+
+msgid "独立区域（老布局）"
+msgstr "Separate area (legacy)"
+
+msgid "悬浮覆盖画面"
+msgstr "Floating over game"
+
+msgid "按键位于画面下方，占用独立区域。"
+msgstr "Keys occupy a separate area below the game."
+
+msgid "按键悬浮在画面上，游戏使用完整显示区域。"
+msgstr "Keys float over the game, leaving the full display area available."
+
+msgid "关闭后使用布局预设"
+msgstr "Use a layout preset when disabled"
+
+msgid "按键布局预设"
+msgstr "Keypad layout preset"

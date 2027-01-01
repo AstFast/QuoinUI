@@ -22,3 +22,17 @@ export component PadPreviewTestWindow inherits Window {
         reference-height:GameLayout.viewport-height(root.landscape==(root.orientation==1) ? root.height : root.width,0px,0px,root.show-input);
     }
 }
+
+import {KeyMappingEditor,MappingKey,MappingTarget} from "../../../ui/key-mapping.slint";
+export {MappingKey,MappingTarget} from "../../../ui/key-mapping.slint";
+export {RowScroll} from "../../../ui/components.slint";
+import "../../../../../assets/fonts/mobile/NotoSansCJKsc-Regular.otf";
+export component KeyMappingTestWindow inherits Window {
+    preferred-width:420px;preferred-height:860px;default-font-family:"Noto Sans CJK SC";
+    in property<[MappingKey]> keys;in property<[MappingTarget]> targets;
+    in property<int> changed-count;in-out property<int> selected:-1;
+    callback assign(int,int);callback restore(int);callback reset();
+    KeyMappingEditor {keys:root.keys;targets:root.targets;changed-count:root.changed-count;selected<=>root.selected;assign(a,b)=>{root.assign(a,b);}restore(a)=>{root.restore(a);}reset=>{root.reset();}}
+}
+
+export {MobileWindow} from "../../../ui/mobile.slint";

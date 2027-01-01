@@ -93,7 +93,7 @@ impl Holds {
                 0xe021..=0xe02a => (c - 0xe021).to_string(),
                 0xe02b => "*".into(),
                 0xe02c => "#".into(),
-                _ => format!("{c:x}"),
+                _ => crate::key_mapping::target(c).map(|key|key.glyph.to_owned()).unwrap_or_else(||format!("{c:x}")),
             })
             .collect::<Vec<_>>()
             .join("  ")

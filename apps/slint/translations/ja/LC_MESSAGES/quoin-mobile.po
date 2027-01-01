@@ -873,3 +873,135 @@ msgstr "このビルドにはネイティブJITがないため、インタープ
 
 msgid "尚无运行记录\n启动游戏后会记录必要状态与错误。"
 msgstr "ログはまだありません\nゲーム起動後に必要な状態とエラーを記録します。"
+
+msgid "自定义"
+msgstr "カスタム"
+
+msgid "宽度（像素）"
+msgstr "幅（ピクセル）"
+
+msgid "高度（像素）"
+msgstr "高さ（ピクセル）"
+
+msgid "宽、高各 1–4096 像素，下次启动生效。"
+msgstr "幅・高さはそれぞれ 1～4096 ピクセル。次回起動時に適用します。"
+
+msgid "选择原按键，再选择发送给游戏的功能。立即生效并保存。"
+msgstr "元のキーを選び、ゲームに送る機能を選択します。変更はすぐに適用・保存されます。"
+
+msgid "全部按键使用默认映射"
+msgstr "すべてのキーが既定の割り当てです"
+
+msgid "已修改 {0} 个按键"
+msgstr "{0} 個のキーを変更済み"
+
+msgid "方向与操作"
+msgstr "方向・操作キー"
+
+msgid "数字与符号"
+msgstr "数字・記号"
+
+msgid "支持多个按键映射到同一功能；方向键随画面旋转。"
+msgstr "複数のキーに同じ機能を割り当てられます。方向キーは画面の回転に従います。"
+
+msgid "映射 {0}"
+msgstr "{0} の割り当て"
+
+msgid "当前：{0}"
+msgstr "現在：{0}"
+
+msgid "方向"
+msgstr "方向"
+
+msgid "数字"
+msgstr "数字"
+
+msgid "功能"
+msgstr "機能"
+
+msgid "手柄"
+msgstr "ゲームパッド"
+
+msgid "恢复此键"
+msgstr "このキーを戻す"
+
+msgid "禁用此键"
+msgstr "このキーを無効化"
+
+msgid "禁用"
+msgstr "無効"
+
+msgid "编辑按键映射"
+msgstr "キー割り当てを編集"
+
+msgid "20 个按键 · 全部使用默认映射"
+msgstr "20 キー · すべて既定の割り当て"
+
+msgid "20 个按键 · 已修改 {0} 个"
+msgstr "20 キー · {0} 個を変更済み"
+
+msgid "软键 3"
+msgstr "ソフトキー 3"
+
+msgid "软键 4"
+msgstr "ソフトキー 4"
+
+msgid "拨号键"
+msgstr "発信キー"
+
+msgid "挂机键"
+msgstr "終話キー"
+
+msgid "菜单键"
+msgstr "メニューキー"
+
+msgid "信息键"
+msgstr "情報キー"
+
+msgid "音量加"
+msgstr "音量を上げる"
+
+msgid "音量减"
+msgstr "音量を下げる"
+
+msgid "功能键 1"
+msgstr "機能キー 1"
+
+msgid "功能键 2"
+msgstr "機能キー 2"
+
+msgid "功能键 3"
+msgstr "機能キー 3"
+
+msgid "功能键"
+msgstr "機能キー"
+
+msgid "相机键"
+msgstr "カメラキー"
+
+msgid "电源键"
+msgstr "電源キー"
+
+msgid "恢复默认"
+msgstr "リセット"
+
+msgid "按键显示方式"
+msgstr "キーパッドの表示方式"
+
+msgid "独立区域（老布局）"
+msgstr "独立領域（従来の配置）"
+
+msgid "悬浮覆盖画面"
+msgstr "ゲーム画面に重ねる"
+
+msgid "按键位于画面下方，占用独立区域。"
+msgstr "ゲーム画面の下に専用の操作領域を設けます。"
+
+msgid "按键悬浮在画面上，游戏使用完整显示区域。"
+msgstr "キーをゲーム画面に重ね、表示領域全体をゲームに使います。"
+
+msgid "关闭后使用布局预设"
+msgstr "オフの場合はプリセットを使用"
+
+msgid "按键布局预设"
+msgstr "キーパッドのプリセット"

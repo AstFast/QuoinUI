@@ -115,6 +115,7 @@ constexpr qint64 kPointerMoveInterval = 16;
 constexpr int kRecentLimit = 8;
 
 Bridge::Bridge(QObject *parent) : QObject(parent) {
+    m_logFilter = quoin_log_filter_new();
     m_instanceName = qEnvironmentVariable("QUOIN_INSTANCE_NAME");
     if (m_instanceName.isEmpty())
         m_instanceName = QStringLiteral("QuoinHLE");
@@ -145,7 +146,7 @@ Bridge::Bridge(QObject *parent) : QObject(parent) {
     connect(&m_fontPoll, &QTimer::timeout, this, &Bridge::pollFontImport);
 }
 
-Bridge::~Bridge() { shutdown(); }
+Bridge::~Bridge() { shutdown(); quoin_log_filter_free(m_logFilter); }
 
 QString Bridge::releaseNoticeSource() const {
     QFile file(QStringLiteral(":/release/release-notice.json"));
@@ -217,21 +218,18 @@ bool Bridge::logPrivacy() const { return QSettings().value("privacy/logFilter", 
 void Bridge::setLogPrivacy(bool enabled) {
     if (logPrivacy() == enabled) return;
     QSettings settings; settings.setValue("privacy/logFilter", enabled); settings.sync();
+    resetLogFilter();
     emit logPrivacyChanged();
 }
 QString Bridge::filterLogText(const QString &text) const {
-    if (!logPrivacy()) return text.left(16384);
-    static const QRegularExpression fault(QStringLiteral("instruction fetch from (0x[0-9a-fA-F]{1,8}) at (0x[0-9a-fA-F]{1,8}) \\((ARM|Thumb)\\)"));
-    const auto match = fault.match(text);
-    if (match.hasMatch()) return QStringLiteral("Guest instruction fault: address=%1 pc=%2 mode=%3").arg(match.captured(1), match.captured(2), match.captured(3));
-    if (text.startsWith("Starting ")) return QStringLiteral("Session starting");
-    if (text.startsWith("Guest session started:") || text.startsWith("HLE core took over:")) return QStringLiteral("Guest session started");
-    if (text.startsWith("Game exited:") || text == "The game has ended" || text == "Game exited") return QStringLiteral("Guest session ended");
-    if (text == "Simulation paused" || text == "Simulation resumed") return text;
-    if (text.contains("guest fault", Qt::CaseInsensitive)) return QStringLiteral("Guest fault (details filtered)");
-    if (text.contains("Screenshot", Qt::CaseInsensitive)) return QStringLiteral("Screenshot event (details filtered)");
-    return QStringLiteral("Runtime event (details filtered)");
+    const auto utf8 = text.toUtf8();
+    char *filtered = quoin_log_filter_text(m_logFilter,
+        reinterpret_cast<const uint8_t *>(utf8.constData()), static_cast<size_t>(utf8.size()), logPrivacy());
+    const QString result = filtered ? QString::fromUtf8(filtered) : QStringLiteral("[log filtering failed]");
+    quoin_string_free(filtered);
+    return result;
 }
+void Bridge::resetLogFilter() { quoin_log_filter_reset(m_logFilter); }
 
 QString Bridge::libraryFolderError(const QString &path, bool builtin) const {
     const QString folder = builtin ? defaultLibraryRoot() : path.trimmed();
@@ -287,7 +285,7 @@ void Bridge::resetPreferences(bool appearanceOnly) {
     emit appearanceChanged();
     emit settingsChanged();
     emit languageChanged();
-    if (!appearanceOnly) emit logPrivacyChanged();
+    if (!appearanceOnly) { resetLogFilter(); emit logPrivacyChanged(); }
 }
 
 void Bridge::setAppearance(const QVariantMap &value) {

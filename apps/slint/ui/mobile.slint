@@ -1,9 +1,12 @@
+export {MappingKey,MappingTarget} from "key-mapping.slint";
+import {MappingKey,MappingTarget,KeyMappingEditor} from "key-mapping.slint";
 export {PadRegistry} from "components.slint";
 export {PadKey,PadEditorRegistry} from "pad-surface.slint";
 import {PadKey,PadSurface,GameLayout} from "pad-surface.slint";
 import {PadEditor} from "pad-editor.slint";
 import {SessionMenu,GameMenuButton} from "session-menu.slint";
 import {DiagnosticsPage,DiagnosticMetric} from "diagnostics.slint";
+import {ResolutionEditor} from "resolution.slint";
 import {CompactVolume} from "compact-volume.slint";
 import "../../../assets/fonts/mobile/NotoSansCJKsc-Regular.otf";
 import {ScrollView} from "std-widgets.slint";
@@ -22,6 +25,7 @@ export component MobileWindow inherits Window {
     in-out property <float> volume: 80; in-out property <int> theme;
     in-out property <int> platform; in-out property <int> carrier; in-out property <int> color-depth;
     in-out property <int> device; in-out property <int> resolution; in-out property <int> font-region;
+    in-out property<int> custom-width:240; in-out property<int> custom-height:320;
     in-out property <int> execution-mode; in property<bool> jit-available;
     in property<int> session-execution;
     in-out property <int> display-filter; in-out property <bool> smooth; in-out property <bool> integer-scale;
@@ -29,6 +33,7 @@ export component MobileWindow inherits Window {
     in-out property <int> rotation; in-out property <bool> pad-visible: true;
     in-out property <bool> show-keys: true; in-out property <bool> hud: true;
     in-out property <bool> pad-haptic: true; in-out property <int> pad-layout;
+    in-out property<int> pad-mode; // 0: separate control area; 1: floating overlay
     in-out property <float> pad-opacity: 100; in-out property <float> pad-scale: 100;
     in-out property<float> menu-opacity:75;
     in-out property<int> language;
@@ -57,6 +62,7 @@ export component MobileWindow inherits Window {
     in property <string> game-config-note;
     in-out property <bool> game-config-enabled;
     in-out property <int> game-device; in-out property <int> game-resolution; in-out property <int> game-font;
+    in-out property<int> game-custom-width:240; in-out property<int> game-custom-height:320;
     in-out property<int> game-execution;
     callback save-game-config();
     callback launch(int); callback refresh(); callback import-game(string); callback key-edge(int,bool,int);
@@ -64,6 +70,10 @@ export component MobileWindow inherits Window {
     callback backup-library(); callback restore-library(); callback discard-recovery();
     callback toggle-favorite(int); callback select-game(int); callback select-all(); callback delete-selected();
     callback export-selected(); callback undo-delete(); callback empty-trash(); callback show-details(int); callback reset-settings();
+    in property<[MappingKey]> mapping-keys;in property<[MappingTarget]> mapping-targets;in property<int> mapping-changed-count;
+    in-out property<bool> key-mapping-open;in-out property<int> mapping-selected:-1;
+    changed key-mapping-open=>{RowScroll.mapping=root.key-mapping-open;RowScroll.mapping-choosing=false;root.mapping-selected=-1;if root.key-mapping-open{RowScroll.mapping-position=0px;}}
+    callback reset-key-map();
     callback clear-logs(); callback map-key(int,int); callback rotate-game(); callback screenshot();
     callback pointer(int,float,float,float,float); callback host-key(string,bool);
 
@@ -71,7 +81,7 @@ export component MobileWindow inherits Window {
     in-out property<int> density-mode;
     property<int> library-columns:max(2,min(5,floor((root.width/1px - 24)/152)));
     changed density-mode=>{Metrics.comfortable=root.density-mode==1;}
-    property<bool> row-scroll-active:((!root.playing && root.page==1) || (root.playing && root.run-settings)) && !root.pad-editing && !root.session-menu && root.confirm-action=="";
+    property<bool> row-scroll-active:((!root.playing && root.page==1) || (root.playing && root.run-settings)) && !root.pad-editing && !root.key-mapping-open && !root.session-menu && root.confirm-action=="";
     changed row-scroll-active=>{RowScroll.active=root.row-scroll-active;}
     property<bool> choice-scroll-active:root.confirm-action=="choice" && !root.pad-editing;
     changed choice-scroll-active=>{RowScroll.choosing=root.choice-scroll-active;if root.choice-scroll-active{RowScroll.choice-position=0px;}}
@@ -105,7 +115,7 @@ export component MobileWindow inherits Window {
     function choose(value:int){
         if root.choice-id==1{root.device=value;}if root.choice-id==2{root.platform=value;}if root.choice-id==3{root.carrier=value;}if root.choice-id==4{root.color-depth=value;}
         if root.choice-id==5{root.display-filter=value;}if root.choice-id==6{root.resolution=value;}if root.choice-id==7{root.font-region=value;}if root.choice-id==8{root.theme=value;}if root.choice-id==10{root.density-mode=value;}if root.choice-id==9{root.pad-layout=value;}
-        if root.choice-id==11{root.execution-mode=value;}if root.choice-id==33{root.game-execution=value;}
+        if root.choice-id==15{root.pad-mode=value;}if root.choice-id==11{root.execution-mode=value;}if root.choice-id==33{root.game-execution=value;}
         if root.choice-id==14{root.language=value;}if root.choice-id==12{root.font-selection=value;}if root.choice-id==13{root.bank-selection=value;}
         if root.choice-id==30{root.game-device=value;}if root.choice-id==31{root.game-resolution=value;}if root.choice-id==32{root.game-font=value;}
         if root.choice-id==40{root.sort-order=value;}if root.choice-id>=100{root.map-key(root.choice-id - 100,value);}
@@ -116,7 +126,7 @@ export component MobileWindow inherits Window {
         width:parent.width;height:parent.height;
         key-pressed(event)=>{if root.navigation-key(event.text,true){accept}else if root.playing && !root.session-menu && !root.pad-editing && !root.run-settings && !root.run-diagnostics && root.confirm-action==""{root.host-key(event.text,true);accept}else{reject}}
         key-released(event)=>{if root.navigation-key(event.text,false){accept}else if root.playing && !root.run-settings && !root.run-diagnostics{root.host-key(event.text,false);accept}else{reject}}
-        VBox {x:0px;y:0px;width:parent.width;height:parent.height;padding-top:root.safe-area-insets.top + (root.playing && !root.run-settings && !root.run-diagnostics ? GameLayout.top-padding : 8px);padding-bottom:root.safe-area-insets.bottom + GameLayout.bottom-padding;padding-left:root.playing && !root.run-settings && !root.run-diagnostics ? GameLayout.side-padding : 12px;padding-right:self.padding-left;spacing:8px;
+        VBox {x:0px;y:0px;width:parent.width;height:parent.height;padding-top:root.safe-area-insets.top + (root.playing && !root.run-settings && !root.run-diagnostics ? GameLayout.top-padding : 8px);padding-bottom:root.safe-area-insets.bottom + GameLayout.bottom-padding;padding-left:root.safe-area-insets.left + (root.playing && !root.run-settings && !root.run-diagnostics ? GameLayout.side-padding : 12px);padding-right:root.safe-area-insets.right + (root.playing && !root.run-settings && !root.run-diagnostics ? GameLayout.side-padding : 12px);spacing:8px;
             if !root.playing || root.run-settings || root.run-diagnostics: HBox {height:44px;spacing:8px;
                 if !root.playing: Rectangle {width:24px;Image {source:@image-url("../../../assets/app-icon.png");width:24px;height:24px;y:(parent.height - self.height)/2;image-fit:contain;}}
                 if root.playing: IconButton {icon:"back";width:40px;height:40px;clicked=>{root.navigate-back();}}
@@ -204,7 +214,8 @@ export component MobileWindow inherits Window {
                             SelectRow {label:@tr("BREW 平台");setting-id:2;options:[@tr("按机型自动"),"Classic 1.1","Classic 1.2.3","Classic 2.0","Classic 3.1.2","Classic 4.0.2","MP 7.12.5"];index:root.platform;}
                             SelectRow {label:@tr("运营商接口");setting-id:3;options:[@tr("按机型自动"),@tr("通用"),"KDDI","KTF","Zeebo"];index:root.carrier;}
                             SelectRow {label:@tr("报告色深");setting-id:4;options:[@tr("跟随机型"),@tr("16 位"),@tr("32 位"),@tr("8 位")];index:root.color-depth;}
-                            SelectRow {label:@tr("游戏分辨率");setting-id:6;options:[@tr("自动识别"),"240 × 320","320 × 240","240 × 400","176 × 220"];index:root.resolution;}
+                            SelectRow {label:@tr("游戏分辨率");setting-id:6;options:[@tr("自动识别"),"240 × 320","320 × 240","240 × 400","176 × 220",@tr("自定义")];index:root.resolution;}
+                            if root.resolution==5: ResolutionEditor {pixel-width<=>root.custom-width;pixel-height<=>root.custom-height;edited=>{root.save-settings();}}
                         }
                         Text {text:@tr("下次启动生效；应用详情可单独覆盖执行方式、机型、分辨率与字库。JIT 异常时可切回解释器。");color:Palette.subtle;font-size:10px;wrap:word-wrap;vertical-stretch:0;}
                         SectionTitle {text:@tr("音频");}
@@ -240,24 +251,18 @@ export component MobileWindow inherits Window {
                         SectionTitle {text:@tr("触屏控制器");}
                         Group {
                             ToggleRow {label:@tr("显示触屏键盘");checked<=>root.pad-visible;changed=>{root.save-settings();}}
+                            SelectRow {label:@tr("按键显示方式");hint:root.pad-mode==0 ? @tr("按键位于画面下方，占用独立区域。") : @tr("按键悬浮在画面上，游戏使用完整显示区域。");setting-id:15;options:[@tr("独立区域（老布局）"),@tr("悬浮覆盖画面")];index:root.pad-mode;}
                             LinkRow {label:@tr("按键自定义");hint:@tr("拖动、微调与隐藏，分别保存横竖屏");icon:"gamepad";blocked:root.working;clicked=>{root.pad-action(0,0);}}
-                            ToggleRow {label:@tr("使用自由布局");hint:@tr("关闭后使用下方固定键盘");checked<=>root.custom-pad;changed=>{root.save-settings();}}
-                            if !root.custom-pad: SelectRow {label:@tr("固定键盘布局");setting-id:9;options:[@tr("完整手机键盘"),@tr("方向与操作键"),@tr("左手数字区")];index:root.pad-layout;}
+                            ToggleRow {label:@tr("使用自由布局");hint:@tr("关闭后使用布局预设");checked<=>root.custom-pad;changed=>{root.save-settings();}}
+                            if !root.custom-pad: SelectRow {label:@tr("按键布局预设");setting-id:9;options:[@tr("完整手机键盘"),@tr("方向与操作键"),@tr("左手数字区")];index:root.pad-layout;}
                             if !root.custom-pad: RangeRow {label:@tr("按键尺寸");minimum:80;maximum:130;value<=>root.pad-scale;changed=>{root.save-settings();}}
                             if !root.custom-pad: RangeRow {label:@tr("按键不透明度");minimum:40;maximum:100;value<=>root.pad-opacity;changed=>{root.save-settings();}}
                             ToggleRow {label:@tr("触觉反馈");checked<=>root.pad-haptic;changed=>{root.save-settings();}}
                             ToggleRow {label:@tr("按键监视");hint:@tr("查看实际发送给游戏的按键");checked<=>root.show-keys;changed=>{root.save-settings();}}
                         }
                         SectionTitle {text:@tr("核心按键映射");}
-                        VBox {spacing:6px;for row in 4: HBox {spacing:6px;for col in 2: Rectangle {
-                            property<int> slot:row*2+col;
-                            height:Metrics.comfortable ? 52px : 44px;border-radius:10px;background:Palette.panel;border-width:1px;border-color:Palette.line;
-                            HBox {padding-left:12px;padding-right:12px;spacing:6px;
-                                Text {text:[@tr("上"),@tr("下"),@tr("左"),@tr("右"),@tr("确认"),@tr("清除"),@tr("左软键"),@tr("右软键")][row*2+col];color:Palette.text;font-size:12px;vertical-alignment:center;}
-                                Text {text:["↑","↓","←","→","OK","CLR","L","R","2","4","6","8","5","0","*","#"][root.key-map[row*2+col]];color:Palette.accent;font-size:13px;font-weight:600;vertical-alignment:center;horizontal-alignment:right;}
-                            }
-                            RowTouch {activated=>{Picker.open(100+parent.slot,[@tr("上"),@tr("下"),@tr("左"),@tr("右"),@tr("确认"),@tr("清除"),@tr("左软键"),@tr("右软键")][parent.slot],["↑","↓","←","→","OK","CLR","L","R","2","4","6","8","5","0","*","#"],root.key-map[parent.slot]);}}
-                        }}}
+                        Group {LinkRow {label:@tr("编辑按键映射");hint:root.mapping-changed-count==0 ? @tr("20 个按键 · 全部使用默认映射") : @tr("20 个按键 · 已修改 {0} 个",root.mapping-changed-count);icon:"keyboard";clicked=>{root.key-mapping-open=true;}}}
+
                     }
                     if root.settings-tab==3: VBox {spacing:8px;
                         SectionTitle {text:@tr("隐私");}
@@ -301,12 +306,19 @@ export component MobileWindow inherits Window {
                     }
                     if root.hud: Rectangle {x:64px;y:8px;width:parent.width - 72px;height:58px;border-radius:9px;background:#0b111ce6;Text {x:10px;y:7px;width:parent.width - 20px;height:parent.height - 14px;text:root.runtime-info;color:Palette.muted;font-size:9px;wrap:word-wrap;}}
                     if root.paused: Rectangle {width:190px;height:38px;x:(parent.width - self.width)/2;y:(parent.height - self.height)/2;border-radius:19px;background:#0b111ce6;border-width:1px;border-color:Palette.line;Text {text:@tr("已暂停 · 在菜单中继续");color:Palette.accent;font-size:13px;horizontal-alignment:center;vertical-alignment:center;}}
-                    if root.custom-pad && root.pad-visible: PadSurface {width:parent.width;height:parent.height;keys:root.pad-buttons;key-states:root.key-states;active:!root.paused && !root.session-menu;edge(c,d,f)=>{root.key-edge(c,d,f);}}
+                    if root.show-keys && root.pad-mode==1: Rectangle {
+                        x:8px;y:parent.height - self.height - 8px;width:parent.width - 16px;height:24px;background:#03060acc;border-radius:6px;
+                        HBox {padding-left:6px;padding-right:6px;Text {text:"INPUT";color:Palette.subtle;font-size:8px;letter-spacing:1px;}Text {text:root.monitor=="" ? "—" : root.monitor;color:Palette.accent;font-size:10px;horizontal-alignment:right;}}
+                    }
+                    if root.pad-mode==1 && root.pad-visible: PadSurface {width:parent.width;height:parent.height;keys:root.pad-buttons;key-states:root.key-states;active:!root.paused && !root.session-menu;edge(c,d,f)=>{root.key-edge(c,d,f);}}
                     GameMenuButton {x:12px;y:8px;opacity:root.menu-opacity/100;clicked=>{root.session-action(0);}}
                 }
-                if root.show-keys: HBox {height:GameLayout.input-height;Text {text:"INPUT";color:Palette.subtle;font-size:8px;letter-spacing:1px;}Text {text:root.monitor=="" ? "—" : root.monitor;color:Palette.accent;font-size:10px;horizontal-alignment:right;}}
-                if root.pad-visible && !root.custom-pad: pad-control := HBox {
-                    height:194px*root.pad-scale/100;spacing:12px;opacity:root.pad-opacity/100;
+                if root.show-keys && root.pad-mode==0: HBox {height:GameLayout.input-height;Text {text:"INPUT";color:Palette.subtle;font-size:8px;letter-spacing:1px;}Text {text:root.monitor=="" ? "—" : root.monitor;color:Palette.accent;font-size:10px;horizontal-alignment:right;}}
+                if root.pad-visible && root.pad-mode==0 && root.custom-pad: PadSurface {
+                    height:GameLayout.control-height;keys:root.pad-buttons;key-states:root.key-states;active:!root.paused && !root.session-menu;edge(c,d,f)=>{root.key-edge(c,d,f);}
+                }
+                if root.pad-visible && root.pad-mode==0 && !root.custom-pad: pad-control := HBox {
+                    height:GameLayout.control-height*root.pad-scale/100;spacing:12px;opacity:root.pad-opacity/100;
                     if root.pad-layout==2: VBox {spacing:6px;for row in 4: HBox {spacing:6px;for col in 3: Key {text:row==3 ? col==0 ? "*" : col==1 ? "0" : "#" : "\{row*3+col+1}";code:row==3 ? col==0 ? 57387 : col==1 ? 57377 : 57388 : 57378+row*3+col;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}}}
                     VBox {spacing:6px;
                         HBox {spacing:6px;Key {text:"L";code:57398;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}Key {text:"R";code:57399;active:!root.paused && !root.session-menu;external-pressed:root.key-states[self.code - 57377];edge(c,d,f)=>{root.key-edge(c,d,f);}}}
@@ -356,7 +368,8 @@ export component MobileWindow inherits Window {
                             Group {ToggleRow {label:@tr("使用独立配置");checked<=>root.game-config-enabled;}}
                             if root.game-config-enabled: Group {
                                 SelectRow {label:@tr("机型");setting-id:30;options:[@tr("标准机型"),"KDDI W53S","KTF KP2100","KDDI W61S","KDDI W42S"];index:root.game-device;}
-                                SelectRow {label:@tr("分辨率");setting-id:31;options:[@tr("自动识别"),"240 × 320","320 × 240","240 × 400","176 × 220"];index:root.game-resolution;}
+                                SelectRow {label:@tr("分辨率");setting-id:31;options:[@tr("自动识别"),"240 × 320","320 × 240","240 × 400","176 × 220",@tr("自定义")];index:root.game-resolution;}
+                                if root.game-resolution==5: ResolutionEditor {pixel-width<=>root.game-custom-width;pixel-height<=>root.game-custom-height;}
                                 SelectRow {label:@tr("字库");setting-id:32;options:[@tr("跟随机型"),@tr("中文"),@tr("英文"),@tr("日语"),@tr("韩语")];index:root.game-font;}
                                 SelectRow {label:@tr("执行方式");setting-id:33;options:root.jit-available ? [@tr("跟随全局设置"),@tr("解释器"),@tr("原生 JIT（实验性）")] : [@tr("跟随全局设置"),@tr("解释器")];index:root.game-execution;}
                             }
@@ -375,15 +388,21 @@ export component MobileWindow inherits Window {
         }
     }
     if root.pad-editing: PadEditor {
-        x:0px;y:root.safe-area-insets.top;width:parent.width;height:parent.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
-        keys:root.pad-buttons;frame:root.frame;selected:root.pad-selected;orientation:root.pad-orientation;error:root.pad-error;
-        reference-width:GameLayout.viewport-width(root.landscape==(root.pad-orientation==1) ? root.width : root.height);
-        reference-height:GameLayout.viewport-height(root.landscape==(root.pad-orientation==1) ? root.height : root.width,root.safe-area-insets.top,root.safe-area-insets.bottom,root.show-keys);
+        x:root.safe-area-insets.left;y:root.safe-area-insets.top;width:parent.width - root.safe-area-insets.left - root.safe-area-insets.right;height:parent.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
+        keys:root.pad-buttons;frame:root.frame;show-frame:root.pad-mode==1;selected:root.pad-selected;orientation:root.pad-orientation;error:root.pad-error;
+        reference-width:GameLayout.viewport-width(root.landscape==(root.pad-orientation==1) ? root.width - root.safe-area-insets.left - root.safe-area-insets.right : root.height - root.safe-area-insets.top - root.safe-area-insets.bottom);
+        reference-height:root.pad-mode==0 ? GameLayout.control-height : GameLayout.viewport-height(root.landscape==(root.pad-orientation==1) ? root.height : root.width,root.landscape==(root.pad-orientation==1) ? root.safe-area-insets.top : root.safe-area-insets.left,root.landscape==(root.pad-orientation==1) ? root.safe-area-insets.bottom : root.safe-area-insets.right,false);
         frame-width:root.frame-width;frame-height:root.frame-height;rotation:root.rotation;
         integer-scale:root.integer-scale;smooth:root.smooth;pixel-ratio:root.pixel-ratio;
         scale<=>root.selected-scale;alpha<=>root.selected-alpha;shown<=>root.selected-shown;
         panel<=>root.pad-panel;grid<=>root.pad-snap;edit-pointer(a,x,y)=>{root.pad-edit-pointer(a,x,y);}
         action(a,v)=>{root.pad-action(a,v);}reposition(i,x,y,s)=>{root.pad-reposition(i,x,y,s);}adjust(s,a,v)=>{root.pad-adjust(s,a,v);}
+    }
+
+    if root.key-mapping-open: KeyMappingEditor {
+        x:0px;y:root.safe-area-insets.top;width:parent.width;height:parent.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
+        keys:root.mapping-keys;targets:root.mapping-targets;changed-count:root.mapping-changed-count;selected<=>root.mapping-selected;
+        close=>{root.key-mapping-open=false;}assign(source,target)=>{root.map-key(source,target);}restore(source)=>{root.map-key(source,-1);}reset=>{root.reset-key-map();}
     }
 
 }

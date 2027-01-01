@@ -873,3 +873,135 @@ msgstr "이 빌드에는 네이티브 JIT가 없어 인터프리터를 사용합
 
 msgid "尚无运行记录\n启动游戏后会记录必要状态与错误。"
 msgstr "아직 로그가 없습니다\n게임을 시작하면 필요한 상태와 오류를 기록합니다."
+
+msgid "自定义"
+msgstr "사용자 지정"
+
+msgid "宽度（像素）"
+msgstr "너비 (픽셀)"
+
+msgid "高度（像素）"
+msgstr "높이 (픽셀)"
+
+msgid "宽、高各 1–4096 像素，下次启动生效。"
+msgstr "너비와 높이는 각각 1–4096픽셀입니다. 다음 실행부터 적용됩니다."
+
+msgid "选择原按键，再选择发送给游戏的功能。立即生效并保存。"
+msgstr "원래 키를 선택한 후 게임에 전달할 기능을 선택하세요. 변경은 즉시 적용되고 저장됩니다."
+
+msgid "全部按键使用默认映射"
+msgstr "모든 키가 기본 매핑을 사용합니다"
+
+msgid "已修改 {0} 个按键"
+msgstr "키 {0}개 변경됨"
+
+msgid "方向与操作"
+msgstr "방향 및 동작 키"
+
+msgid "数字与符号"
+msgstr "숫자 및 기호"
+
+msgid "支持多个按键映射到同一功能；方向键随画面旋转。"
+msgstr "여러 키에 같은 기능을 지정할 수 있습니다. 방향 키는 화면 회전을 따릅니다."
+
+msgid "映射 {0}"
+msgstr "{0} 매핑"
+
+msgid "当前：{0}"
+msgstr "현재: {0}"
+
+msgid "方向"
+msgstr "방향"
+
+msgid "数字"
+msgstr "숫자"
+
+msgid "功能"
+msgstr "기능"
+
+msgid "手柄"
+msgstr "게임패드"
+
+msgid "恢复此键"
+msgstr "이 키 초기화"
+
+msgid "禁用此键"
+msgstr "이 키 비활성화"
+
+msgid "禁用"
+msgstr "비활성화"
+
+msgid "编辑按键映射"
+msgstr "키 매핑 편집"
+
+msgid "20 个按键 · 全部使用默认映射"
+msgstr "키 20개 · 모두 기본 매핑"
+
+msgid "20 个按键 · 已修改 {0} 个"
+msgstr "키 20개 · {0}개 변경됨"
+
+msgid "软键 3"
+msgstr "소프트 키 3"
+
+msgid "软键 4"
+msgstr "소프트 키 4"
+
+msgid "拨号键"
+msgstr "통화 키"
+
+msgid "挂机键"
+msgstr "통화 종료 키"
+
+msgid "菜单键"
+msgstr "메뉴 키"
+
+msgid "信息键"
+msgstr "정보 키"
+
+msgid "音量加"
+msgstr "볼륨 높이기"
+
+msgid "音量减"
+msgstr "볼륨 낮추기"
+
+msgid "功能键 1"
+msgstr "기능 키 1"
+
+msgid "功能键 2"
+msgstr "기능 키 2"
+
+msgid "功能键 3"
+msgstr "기능 키 3"
+
+msgid "功能键"
+msgstr "기능 키"
+
+msgid "相机键"
+msgstr "카메라 키"
+
+msgid "电源键"
+msgstr "전원 키"
+
+msgid "恢复默认"
+msgstr "초기화"
+
+msgid "按键显示方式"
+msgstr "키패드 표시 방식"
+
+msgid "独立区域（老布局）"
+msgstr "별도 영역 (기존 배치)"
+
+msgid "悬浮覆盖画面"
+msgstr "게임 화면 위에 표시"
+
+msgid "按键位于画面下方，占用独立区域。"
+msgstr "게임 화면 아래의 별도 영역에 키를 표시합니다."
+
+msgid "按键悬浮在画面上，游戏使用完整显示区域。"
+msgstr "게임 화면 위에 키를 겹쳐 표시하여 전체 표시 영역을 게임에 사용합니다."
+
+msgid "关闭后使用布局预设"
+msgstr "끄면 사전 설정 배치 사용"
+
+msgid "按键布局预设"
+msgstr "키패드 배치 사전 설정"

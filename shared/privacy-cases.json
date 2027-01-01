@@ -1,0 +1,50 @@
+[
+  {
+    "name": "path with spaces before execution fields",
+    "input": "open C:\\Users\\Alice\\Private Game\\data.dat pc=0x10001234 failed_hle=IFile_Read result=-1",
+    "keep": [".dat>", "pc=0x10001234 failed_hle=IFile_Read result=-1"],
+    "hide": ["Alice", "Private Game", "data.dat"]
+  },
+  {
+    "name": "source locations and OS error reasons",
+    "input": "panic at C:\\Users\\Alice\\project\\runtime.rs:42:7: permission denied (os error 13)\nfailed /data/user/0/private/title.mod: No such file (os error 2)",
+    "keep": [".rs>:42:7: permission denied (os error 13)", ".mod>: No such file (os error 2)"],
+    "hide": ["Alice", "project", "runtime.rs", "/data", "private", "title.mod"]
+  },
+  {
+    "name": "UNC, quoted and content paths",
+    "input": "open \\\\personal-server\\Private Share\\save.dat pc=0x10001234\nload \"/home/Alice/Private Game/main.mod\" failed_hle=IShell_Load\ncontent://private.provider/tree/MyGame error=denied",
+    "keep": ["pc=0x10001234", "failed_hle=IShell_Load", "error=denied"],
+    "hide": ["personal-server", "Private Share", "Alice", "Private Game", "private.provider", "MyGame"]
+  },
+  {
+    "name": "network and credentials",
+    "input": "email=alice@example.test ip=192.168.1.4 ipv6=[2001:db8::1234] loopback=::1\n{\"password\":\"very private\",\"token\":\"secret-token\"}\nAuthorization: Bearer top-secret\npc=0x00001000 token=unquoted failed_hle=IFile_Read result=-1 https://private.test/?key=secret",
+    "keep": ["pc=0x00001000", "failed_hle=IFile_Read result=-1", "<credentials>", "<ip>", "<email>", "<url>"],
+    "hide": ["alice", "192.168", "2001:db8", "::1", "very private", "secret-token", "top-secret", "unquoted", "private.test"]
+  },
+  {
+    "name": "relative resources and rejected archive paths",
+    "input": "read Alice/Private/data.dat pc=0x10001234\nsource=src/private/runtime.rs:42:7\nunsafe path: Private Package/../entry pc=0x10001234\nlinked directory entry: Private Folder/inside\nfailed_hle=IFile_Read mode=ARM/Thumb",
+    "keep": [".dat>", "pc=0x10001234", ".rs>:42:7", "unsafe path: <path#", "failed_hle=IFile_Read mode=ARM/Thumb"],
+    "hide": ["Alice", "Private", "private/runtime", "../entry", "inside"]
+  },
+  {
+    "name": "multiple paths, brackets and incomplete quotes",
+    "input": "open C:/Users/Alice/a.mod next=D:/Private/b.dat pc=0x10001234\nsource:<C:/Users/Alice/project/runtime.rs:42:7>\nopen \"/home/Alice/Private Game/main.mod\nStarting <Private title>\nresource=<PrivateTitle.mod>\npassword=\"first \\\"very-private\\\" second\" pc=0x10001234\ntoken=\"truncated private token",
+    "keep": ["next=", "pc=0x10001234", ".rs>:42:7"],
+    "hide": ["Alice", "Private", "runtime.rs", "very-private", "first", "second", "truncated private token"]
+  },
+  {
+    "name": "debug evidence and zero extended guest pointers",
+    "input": "QuoinHLE debug diagnostics v1\nbackend=jit pc=0x0000000010001234 cpsr=0x60000030 mode=Thumb\nr0=0x10000000 r1=0x0000000010000000 ptr=0x00007fff12345678\nfailed_hle=IFile_Read stub=0x00001000 lr=0x10001234 sp=0x20001000 args=[0x12345678]\nheap available=1048576 largest=65536 audit=ok recent_hle=24\npc_bytes=[01 20 70 47] caller_bytes=[00 bf]",
+    "keep": ["QuoinHLE debug diagnostics v1", "pc=0x0000000010001234", "r1=0x0000000010000000", "mode=Thumb", "failed_hle=IFile_Read", "lr=0x10001234 sp=0x20001000", "heap available=1048576 largest=65536 audit=ok recent_hle=24", "pc_bytes=[01 20 70 47]"],
+    "hide": ["00007fff12345678"]
+  },
+  {
+    "name": "application titles and safe lifecycle details",
+    "input": "Starting Private title\nHLE core took over: Private title · 176×220\nGame exited: Private title\nScreenshot failed: no frame yet\nFrame budget exceeded: 22.4 ms of 16.7 ms\nSession ended: the guest called AEE_Exit",
+    "keep": ["Starting <application#", "176×220", "Screenshot failed: no frame yet", "Frame budget exceeded: 22.4 ms of 16.7 ms", "Session ended: the guest called AEE_Exit"],
+    "hide": ["Private title"]
+  }
+]

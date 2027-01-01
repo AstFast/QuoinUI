@@ -22,6 +22,7 @@ use std::time::Instant;
 use serde::Serialize;
 
 mod zip;
+mod log_privacy;
 
 mod game_import;
 #[cfg(debug_assertions)]

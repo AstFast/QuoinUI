@@ -9,11 +9,20 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 char *quoin_install_games(const char *paths_json, const char *root_utf8);
+
+/* A recorder-local privacy context. Use on one thread; reset when clearing logs
+ * or switching privacy modes. Free returned text with quoin_string_free(). */
+typedef struct quoin_log_filter quoin_log_filter;
+quoin_log_filter *quoin_log_filter_new(void);
+void quoin_log_filter_free(quoin_log_filter *filter);
+void quoin_log_filter_reset(quoin_log_filter *filter);
+char *quoin_log_filter_text(quoin_log_filter *filter, const uint8_t *text, size_t len, bool enabled);
 
 /* One animation frame. `format` is 0 for RGBA8888, the only spelling this
  * bridge produces today. */

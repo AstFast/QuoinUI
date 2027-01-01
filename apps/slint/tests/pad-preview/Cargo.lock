@@ -3033,6 +3033,8 @@ checksum = "a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3"
 name = "quoin-pad-preview-tests"
 version = "0.0.0"
 dependencies = [
+ "i-slint-core",
+ "serde_json",
  "slint",
  "slint-build",
 ]

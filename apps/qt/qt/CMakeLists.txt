@@ -69,6 +69,8 @@ add_custom_command(
     OUTPUT "${RUST_LIB}"
     COMMAND ${BRIDGE_BUILD_COMMAND}
     DEPENDS ${RUST_SOURCES} ${CORE_SOURCES} ${UI_FONT_ASSETS} ${UI_FONT_SOURCES}
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../../shared/log-privacy.rs"
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../../shared/privacy-cases.json"
             "${CMAKE_CURRENT_SOURCE_DIR}/../../../crates/fonts/Cargo.toml"
             "${RUST_DIR}/Cargo.toml" "${RUST_DIR}/Cargo.lock"
             "${QUOIN_ROOT}/Cargo.toml" "${QUOIN_ROOT}/Cargo.lock"

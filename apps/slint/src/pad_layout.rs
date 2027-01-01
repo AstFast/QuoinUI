@@ -93,7 +93,39 @@ fn number(value: &Value, fallback: f32, low: f32, high: f32) -> f32 {
         .unwrap_or(fallback)
 }
 
+/// Missing mode keeps the pre-option behavior: presets below, custom overlaid.
+pub fn display_mode(value: Option<i64>, custom: bool) -> i32 {
+    match value {
+        Some(0) => 0,
+        Some(1) => 1,
+        _ => i32::from(custom),
+    }
+}
+
 impl Layouts {
+    /// One effective model for floating presets and user layouts.
+    pub fn active(&self, screen: usize, kind: i32, scale: f32, opacity: f32) -> Vec<Key> {
+        if self.enabled {
+            return self.screens[screen.min(1)].clone();
+        }
+        let mut keys = preset(kind.clamp(0, 2), screen.min(1));
+        for key in &mut keys {
+            key.scale *= scale.clamp(80., 130.) / 100.;
+            key.opacity = opacity.clamp(40., 100.) / 100.;
+        }
+        keys
+    }
+
+    pub fn editor_draft(&self, kind: i32, scale: f32, opacity: f32) -> Self {
+        Self {
+            enabled: true,
+            screens: [
+                self.active(0, kind, scale, opacity),
+                self.active(1, kind, scale, opacity),
+            ],
+        }
+    }
+
     pub fn load(value: &Value) -> Self {
         let mut result = Self::default();
         if value["version"].as_u64() != Some(1) {
@@ -153,6 +185,41 @@ pub fn nudge_key(key: &mut Key, direction: i32, snap: bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn display_mode_migrates_both_old_behaviors_and_keeps_explicit_choice() {
+        assert_eq!(display_mode(None, false), 0);
+        assert_eq!(display_mode(None, true), 1);
+        assert_eq!(display_mode(Some(0), true), 0);
+        assert_eq!(display_mode(Some(1), false), 1);
+        assert_eq!(display_mode(Some(9), false), 0);
+    }
+    #[test]
+    fn editor_starts_from_effective_preset_and_roundtrips_without_global_double_scaling() {
+        let saved = Layouts::default();
+        for kind in 0..3 {
+            let draft = saved.editor_draft(kind, 120., 55.);
+            for screen in 0..2 {
+                let active = saved.active(screen, kind, 120., 55.);
+                assert_eq!(draft.screens[screen], active);
+                assert_eq!(draft.active(screen, 2, 80., 100.), active);
+                assert_eq!(
+                    active.iter().filter(|k| k.visible).count(),
+                    if kind == 1 { 8 } else { 20 }
+                );
+                assert!(active.iter().all(|k| (k.opacity - 0.55).abs() < 0.0001));
+            }
+            assert_eq!(Layouts::load(&draft.save()), draft);
+        }
+        assert_eq!(saved, Layouts::default());
+    }
+    #[test]
+    fn custom_editor_ignores_preset_controls_and_preserves_other_orientation() {
+        let mut saved = Layouts::default();
+        saved.enabled = true;
+        saved.screens[0][0].x = 0.6;
+        saved.screens[1][4].visible = false;
+        assert_eq!(saved.editor_draft(2, 130., 40.), saved);
+    }
     #[test]
     fn nudge_uses_grid_or_fine_steps_and_clamps_edges() {
         let mut key = preset(0, 0)[0].clone();

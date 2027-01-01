@@ -8,6 +8,7 @@ export global GameLayout {
     out property<length> bottom-padding:8px;
     out property<length> row-spacing:12px;
     out property<length> input-height:16px;
+    out property<length> control-height:194px;
     public pure function viewport-width(window-width:length)->length {
         return max(1px,window-width - 2*GameLayout.side-padding);
     }

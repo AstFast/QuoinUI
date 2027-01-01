@@ -29,7 +29,11 @@ inline int runBridgeSelfTest() {
     if (bridge.filterLogText(debugReport) != debugReport) return 84;
     if (bridge.filterLogText(QString(20000, QLatin1Char('x'))).size() != 16384) return 85;
     bridge.setLogPrivacy(true);
-    if (bridge.filterLogText(debugReport).contains("QuoinHLE debug diagnostics")) return 86;
+    if (bridge.filterLogText(debugReport) != debugReport) return 86;
+    const QString fault = bridge.filterLogText("open C:/Users/Alice/Private Game/data.dat pc=0x10001234 failed_hle=IFile_Read result=-1");
+    if (fault.contains("Alice") || !fault.contains("pc=0x10001234 failed_hle=IFile_Read result=-1")) return 87;
+    if (!bridge.filterLogText("Screenshot failed: no frame yet").contains("no frame yet")) return 88;
+    if (!bridge.filterLogText(QString(20000, QLatin1Char('x'))).contains("[truncated]")) return 89;
     if (!bridge.logPrivacy() || bridge.filterLogText(privateLog).contains("secret")) return 83;
     if (!bridge.releaseNoticeSource().trimmed().isEmpty() && !QJsonDocument::fromJson(bridge.releaseNoticeSource().toUtf8()).isObject()) return 70;
     const QString noticeState = QStringLiteral("{\"sequence\":1,\"lastShown\":0,\"disabled\":false}");
