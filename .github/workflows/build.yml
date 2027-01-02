@@ -42,7 +42,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: AstFast/QuoinHLE
-          ref: f620a5981027314b5e77544358cd21b4cba71945 # Compatible QuoinHLE revision
+          ref: 28eb10bdf8f8e35015c7bb856ead8abdb28496b3 # Compatible QuoinHLE revision
           path: BREW/QuoinHLE
           submodules: recursive
           persist-credentials: false

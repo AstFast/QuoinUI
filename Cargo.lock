@@ -2853,7 +2853,7 @@ dependencies = [
 
 [[package]]
 name = "quoin"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "ab_glyph_rasterizer",
  "android-activity",
@@ -2897,7 +2897,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-cli"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "image",
  "quoin",
@@ -2908,7 +2908,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-egui"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "eframe",
  "image",
@@ -2919,7 +2919,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-host-audio"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "cpal",
  "quoin",
@@ -2927,7 +2927,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-ui-fonts"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "quoin",
  "ttf-parser",
@@ -2935,7 +2935,7 @@ dependencies = [
 
 [[package]]
 name = "quoin_libretro"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "quoin",
  "quoin-ui-fonts",

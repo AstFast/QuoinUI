@@ -469,6 +469,8 @@ fn worker(
                             },
                         },
                         |rt| {
+                            #[cfg(debug_assertions)]
+                            rt.enable_gl_draw_log(128);
                             if let Some(message) = execution::configure(&mut rt.cpu, options.execution) {
                                 let _ = tx.send(Reply::Status(message.into(), message.into()));
                             }
@@ -544,6 +546,20 @@ fn worker(
                     let cpu=&finished.rt.cpu;
                     log.record("info","session",format!("ended: reason={:?} clockMs={} steps={} hle={} blocks={:?}",finished.why,finished.rt.clock_ms,cpu.steps,cpu.hle_calls,cpu.jit_cached_blocks()));
                     log.record("info","graphics",finished.rt.gl.diagnostic_state());
+                    #[cfg(debug_assertions)]
+                    {
+                        if finished.why == quoin::session::End::Cancelled {
+                            if let Some(report) = finished.rt.debug_report() {
+                                log.record("info", "debug-context", report);
+                            }
+                        }
+                        if let Some(draws) = finished.rt.gl_draw_log() {
+                            log.record("info", "gl-trace", format!("draws={} retained={}", draws.total(), draws.rows().len()));
+                            for row in draws.rows() {
+                                log.record("info", "gl-draw", row);
+                            }
+                        }
+                    }
                     let (capacity,available,largest)=cpu.mem.heap_ram_stats();
                     log.record("info","heap",format!("capacity={capacity} available={available} largest={largest} failures={} max_refused={}",cpu.mem.alloc_fails,cpu.mem.alloc_fail_max));
                     if let Some(error)=finished.error.as_ref().filter(|_|finished.why!=quoin::session::End::Cancelled) {

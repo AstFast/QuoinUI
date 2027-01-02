@@ -3821,7 +3821,7 @@ dependencies = [
 
 [[package]]
 name = "quoin"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "ab_glyph_rasterizer",
  "android-activity 0.6.2",
@@ -3863,7 +3863,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-host-audio"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "cpal",
  "quoin",
@@ -3871,7 +3871,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-mobile"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "i-slint-backend-android-activity",
  "jni 0.21.1",
@@ -3891,7 +3891,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-ui-fonts"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "quoin",
  "ttf-parser",

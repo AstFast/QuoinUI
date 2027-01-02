@@ -3,7 +3,7 @@
 # imports `./wasm/quoin_web.js`. A hyphenated name produced `quoin-web.js` once and the worker
 # asked for a file that did not exist, while the lib name below already was `quoin_web`.
 name = "quoin_web"
-version = "0.0.3"
+version = "0.0.4"
 edition = "2021"
 publish = false
 # A literal because this crate is excluded from the root workspace (wasm-pack builds it with its

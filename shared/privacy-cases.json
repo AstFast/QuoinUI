@@ -42,6 +42,12 @@
     "hide": ["00007fff12345678"]
   },
   {
+    "name": "qualified interface names are not partial IPv6 addresses",
+    "input": "AEEHelperFuncs::free AEEHelperFuncs::calloc IFile::Read IEGL::eglSwapBuffers std::vector core::fmt::Debug frame=0x20000100 ipv6=[2001:db8::1234] loopback=::1 mapped=::ffff:192.0.2.1 scope=fe80::abcd%wlan0",
+    "keep": ["AEEHelperFuncs::free", "AEEHelperFuncs::calloc", "IFile::Read", "IEGL::eglSwapBuffers", "std::vector", "core::fmt::Debug", "frame=0x20000100", "<ip>"],
+    "hide": ["2001:db8", "::1", "192.0.2.1", "fe80::abcd", "wlan0"]
+  },
+  {
     "name": "application titles and safe lifecycle details",
     "input": "Starting Private title\nHLE core took over: Private title · 176×220\nGame exited: Private title\nScreenshot failed: no frame yet\nFrame budget exceeded: 22.4 ms of 16.7 ms\nSession ended: the guest called AEE_Exit",
     "keep": ["Starting <application#", "176×220", "Screenshot failed: no frame yet", "Frame budget exceeded: 22.4 ms of 16.7 ms", "Session ended: the guest called AEE_Exit"],

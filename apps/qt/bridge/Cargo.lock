@@ -1105,7 +1105,7 @@ dependencies = [
 
 [[package]]
 name = "quoin"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "ab_glyph_rasterizer",
  "android-activity",
@@ -1147,7 +1147,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-host-audio"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "cpal",
  "quoin",
@@ -1155,7 +1155,7 @@ dependencies = [
 
 [[package]]
 name = "quoin-ui-fonts"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "quoin",
  "ttf-parser",
@@ -1163,7 +1163,7 @@ dependencies = [
 
 [[package]]
 name = "quoin_desktop_bridge"
-version = "0.0.3"
+version = "0.0.4"
 dependencies = [
  "flate2",
  "png",

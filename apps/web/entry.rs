@@ -133,6 +133,8 @@ impl WebSession {
         };
         let boot = || {
             quoin::library::boot_from_memory_with_compat(&pack, &compat, |rt| {
+                #[cfg(debug_assertions)]
+                rt.enable_gl_draw_log(128);
                 for (slot, face) in &faces {
                     rt.display.install_face(
                         *slot,
@@ -195,6 +197,54 @@ impl WebSession {
     #[wasm_bindgen(js_name = jitEnabled)]
     pub fn jit_enabled(&self) -> bool {
         self.jit
+    }
+
+    #[cfg(debug_assertions)]
+    #[wasm_bindgen(js_name = debugHeapBase)]
+    pub fn debug_heap_base(&self) -> u32 {
+        self.driver.as_ref().map_or(0, |driver| driver.diagnostic_heap_base())
+    }
+
+    #[cfg(debug_assertions)]
+    #[wasm_bindgen(js_name = debugHeap)]
+    pub fn debug_heap(&self) -> Result<Vec<u8>, JsValue> {
+        self.driver.as_ref().map_or_else(|| Ok(Vec::new()), |driver| {
+            driver.diagnostic_heap().map_err(|error| JsValue::from_str(&error))
+        })
+    }
+
+    #[cfg(debug_assertions)]
+    #[wasm_bindgen(js_name = debugGlTrace)]
+    pub fn debug_gl_trace(&self) -> String {
+        self.driver.as_ref().map(|driver| driver.diagnostic_gl_trace()).unwrap_or_default()
+    }
+
+    #[cfg(debug_assertions)]
+    #[wasm_bindgen(js_name = debugRenderState)]
+    pub fn debug_render_state(&self) -> String {
+        self.driver.as_ref().map(|driver| driver.diagnostic_render_state()).unwrap_or_default()
+    }
+
+    #[cfg(debug_assertions)]
+    #[wasm_bindgen(js_name = debugProbeRanges)]
+    pub fn debug_probe_ranges(&mut self, ranges: Vec<u32>) {
+        if let Some(driver) = self.driver.as_mut() {
+            driver.diagnostic_probe_ranges(&ranges);
+        }
+    }
+
+    #[cfg(debug_assertions)]
+    #[wasm_bindgen(js_name = debugWatchRanges)]
+    pub fn debug_watch_ranges(&mut self, ranges: Vec<u32>) {
+        if let Some(driver) = self.driver.as_mut() {
+            driver.diagnostic_watch_ranges(&ranges);
+        }
+    }
+
+    #[cfg(debug_assertions)]
+    #[wasm_bindgen(js_name = debugProbeRows)]
+    pub fn debug_probe_rows(&self) -> String {
+        self.driver.as_ref().map(|driver| driver.diagnostic_probe_rows()).unwrap_or_default()
     }
 
     /// Advance `ms` of virtual time. The page calls this once per animation frame.

@@ -19,6 +19,7 @@ struct Rules {
     email: Regex,
     ipv4: Regex,
     ipv6: Regex,
+    symbol: Regex,
     pointer: Regex,
     lifecycle: Regex,
     alias: Regex,
@@ -38,6 +39,7 @@ fn rules() -> &'static Rules {
         email: Regex::new(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}").unwrap(),
         ipv4: Regex::new(r"\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b").unwrap(),
         ipv6: Regex::new(r"[0-9a-fA-F:.]+(?:%[A-Za-z0-9_.-]+)?").unwrap(),
+        symbol: Regex::new(r"\b[A-Za-z_][A-Za-z_0-9]*(?:::[A-Za-z_][A-Za-z_0-9]*)+").unwrap(),
         pointer: Regex::new(r"(?i)\b0x[0-9a-f]{9,}\b").unwrap(),
         lifecycle: Regex::new(r"(?m)^(Starting |Guest session started: |HLE core took over: |Game exited: |Scanning the library: )([^\r\n]*)").unwrap(),
         alias: Regex::new(&format!(r"^<(?:path|file|application)#(?:[0-9]+|overflow)(?:\.(?:{EXT}))?>$")).unwrap(),
@@ -179,9 +181,22 @@ impl Filter {
         paths.push_str(&value[offset..]);
         value = paths;
         value = r.email.replace_all(&value, "<email>").into_owned();
+        // Qualified service names can contain valid IPv6 fragments such as `::f`.
+        // Only protect names with non-hex letters; actual hex-only addresses still redact.
+        let symbols: Vec<_> = r.symbol.find_iter(&value)
+            .filter(|m| m.as_str().bytes().any(|b| b != b':' && !b.is_ascii_hexdigit()))
+            .map(|m| m.range()).collect();
+        let mut symbol = 0;
         value = r
             .ipv6
             .replace_all(&value, |c: &Captures| {
+                let span = c.get(0).unwrap();
+                while symbols.get(symbol).is_some_and(|s| s.end <= span.start()) {
+                    symbol += 1;
+                }
+                if symbols.get(symbol).is_some_and(|s| s.start <= span.start() && span.end() <= s.end) {
+                    return c[0].to_owned();
+                }
                 let value = &c[0];
                 let address = value.split('%').next().unwrap_or(value);
                 if address.parse::<std::net::Ipv6Addr>().is_ok() {

@@ -101,3 +101,15 @@ runs:
       working-directory: BREW/QuoinUI
       shell: pwsh
       run: ./tools/tests/package-release.test.ps1
+
+    - name: Prepare distributable binaries
+      working-directory: BREW/QuoinUI
+      shell: pwsh
+      run: |
+        $strip = Join-Path $env:QUOIN_MINGW_HOME 'bin/strip.exe'
+        foreach ($binary in @('out/qt/quoin_desktop.exe',
+            'out/cargo/x86_64-pc-windows-gnu/release/quoin.exe',
+            'out/cargo/x86_64-pc-windows-gnu/release/quoin_libretro.dll')) {
+          & $strip --strip-debug $binary
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }

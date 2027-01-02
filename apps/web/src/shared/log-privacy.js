@@ -89,7 +89,15 @@ export function createLogFilter() {
     }
     value = paths + value.slice(offset);
     value = value.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '<email>');
-    value = value.replace(/[0-9a-fA-F:.]+(?:%[A-Za-z0-9_.-]+)?/g, text => isIPv6(text) ? '<ip>' : text);
+    // Do not mistake fragments of qualified service names for IPv6 addresses.
+    const symbols = [...value.matchAll(/\b[A-Za-z_][A-Za-z_0-9]*(?:::[A-Za-z_][A-Za-z_0-9]*)+/g)]
+      .filter(match => /[g-z_]/i.test(match[0])).map(match => [match.index, match.index + match[0].length]);
+    let symbol = 0;
+    value = value.replace(/[0-9a-fA-F:.]+(?:%[A-Za-z0-9_.-]+)?/g, (text, offset) => {
+      while (symbols[symbol]?.[1] <= offset) symbol++;
+      if (symbols[symbol]?.[0] <= offset && offset + text.length <= symbols[symbol][1]) return text;
+      return isIPv6(text) ? '<ip>' : text;
+    });
     value = value.replace(/\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b/g, '<ip>');
     value = value.replace(/\b0x[0-9a-f]{9,}\b/gi, text => text.slice(2).replace(/^0+/, '').length > 8 ? '<host-address>' : text);
     value = value.replace(files, text => text.startsWith('<') || !hasExtension.test(text) ? text : alias('file', text));
